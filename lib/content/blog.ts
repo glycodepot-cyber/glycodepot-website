@@ -1,3 +1,5 @@
+import { publishedPosts } from "./posts";
+
 export type ContentBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -18,7 +20,7 @@ export interface BlogPost {
   author: string;
 }
 
-export const blogPosts: BlogPost[] = [
+const legacyPosts: BlogPost[] = [
   {
     slug: "what-are-sugar-nucleotides",
     title: "What Are Sugar Nucleotides? A Researcher's Guide to Glycobiology Building Blocks",
@@ -841,6 +843,13 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+/**
+ * Newest first. Articles written from November 2026 on live in lib/content/posts/
+ * so a long one does not make this module unreadable. It is posts/index.ts that
+ * decides what ships: a file written but not listed there stays out of the build.
+ */
+export const blogPosts: BlogPost[] = [...publishedPosts, ...legacyPosts];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
