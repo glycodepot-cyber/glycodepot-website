@@ -43,6 +43,45 @@ function formatDate(iso: string) {
   });
 }
 
+/**
+ * Inline formatting for block text: **bold** and [label](href).
+ *
+ * Posts are authored in markdown, but the content file stores plain strings, so
+ * without this a link written in a paragraph printed as literal bracketed text.
+ * Only the two forms the posts actually use are parsed; everything else passes
+ * through untouched.
+ */
+function inline(text: string, keyPrefix = ""): React.ReactNode {
+  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  return tokens.map((token, i) => {
+    const key = `${keyPrefix}${i}`;
+    const bold = /^\*\*([^*]+)\*\*$/.exec(token);
+    if (bold) {
+      return (
+        <strong key={key} className="font-semibold text-[var(--color-foreground)]">
+          {bold[1]}
+        </strong>
+      );
+    }
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
+    if (link) {
+      const [, label, href] = link;
+      const className =
+        "font-medium text-[var(--color-brand)] underline underline-offset-2 hover:text-[var(--color-brand-hover)]";
+      return /^(https?:|mailto:|tel:)/.test(href) ? (
+        <a key={key} href={href} target="_blank" rel="noopener noreferrer" className={className}>
+          {label}
+        </a>
+      ) : (
+        <Link key={key} href={href} className={className}>
+          {label}
+        </Link>
+      );
+    }
+    return token;
+  });
+}
+
 function renderBlock(block: ContentBlock, i: number) {
   switch (block.type) {
     case "h2":
@@ -66,7 +105,7 @@ function renderBlock(block: ContentBlock, i: number) {
     case "p":
       return (
         <p key={i} className="mt-4 leading-relaxed text-[var(--color-muted-foreground)]">
-          {block.text}
+          {inline(block.text, `p${i}-`)}
         </p>
       );
     case "ul":
@@ -77,7 +116,7 @@ function renderBlock(block: ContentBlock, i: number) {
               key={j}
               className="list-disc leading-relaxed text-[var(--color-muted-foreground)]"
             >
-              {item}
+              {inline(item, `li${i}-${j}-`)}
             </li>
           ))}
         </ul>
@@ -105,7 +144,7 @@ function renderBlock(block: ContentBlock, i: number) {
           className="mt-8 rounded-[var(--radius-lg)] border border-[var(--color-brand)]/20 bg-[var(--color-brand-soft)] px-6 py-5"
         >
           <p className="text-sm leading-relaxed text-[var(--color-brand)]">
-            {block.text}
+            {inline(block.text, `c${i}-`)}
           </p>
         </div>
       );
