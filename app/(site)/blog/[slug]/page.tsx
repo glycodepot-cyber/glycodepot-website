@@ -49,7 +49,7 @@ function formatDate(iso: string) {
  * Posts are authored in markdown, but the content file stores plain strings, so
  * without this a link written in a paragraph printed as literal bracketed text.
  * Only the two forms the posts actually use are parsed; everything else passes
- * through untouched.
+ * through untouched. Captions go through it too, because they cite accessions.
  */
 function inline(text: string, keyPrefix = ""): React.ReactNode {
   const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
@@ -132,7 +132,7 @@ function renderBlock(block: ContentBlock, i: number) {
           />
           {block.caption ? (
             <figcaption className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)]">
-              {block.caption}
+              {inline(block.caption, `cap${i}-`)}
             </figcaption>
           ) : null}
         </figure>
