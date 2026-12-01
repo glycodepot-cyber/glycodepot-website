@@ -846,8 +846,8 @@ const legacyPosts: BlogPost[] = [
 
 /**
  * Newest first. Articles written from November 2026 on live in lib/content/posts/
- * so a long one does not make this module unreadable. It is posts/index.ts that
- * decides what ships: a file written but not listed there stays out of the build.
+ * so a long one does not make this module unreadable; the five inline posts below
+ * predate that split and are left exactly as they were.
  */
 export const blogPosts: BlogPost[] = [...publishedPosts, ...legacyPosts];
 

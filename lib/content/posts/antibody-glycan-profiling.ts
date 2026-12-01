@@ -18,187 +18,85 @@ export const antibodyGlycanProfiling: BlogPost = {
   readTime: 8,
   author: "GlycoDepot Editorial",
   body: [
-    {
-      type: "p",
-      text: "Monoclonal antibody glycan profiling reagents fall into three practical groups: enzymes that release the glycan from the protein, labels that make the released glycan visible to a detector, and standards that tell you which peak is which. Choosing well at each of those three decision points matters more than the instrument brand on the bench, because the label you pick decides whether your data stays fluorescence-only or carries over cleanly into mass spectrometry.",
-    },
-    {
-      type: "p",
-      text: "This guide walks through the three choices in the order a method is actually built.",
-    },
-    {
-      type: "h2",
-      text: "What glycan profiling reagents do in an antibody workflow",
-    },
-    {
-      type: "p",
-      text: "An IgG therapeutic carries a conserved N-glycan on each heavy chain, and the mix of structures at that site is one of the quality attributes sponsors are commonly asked to demonstrate similarity against for a reference product. The profiling workflow exists to measure that mix reproducibly, which means every reagent in the chain has to be doing a defined job.",
-    },
-    {
-      type: "ul",
-      items: [
-        "Release enzymes cut the whole glycan off the antibody so it can be analyzed free of the protein.",
-        "Labeling and derivatization reagents attach a fluorophore to the reducing end, giving signal for fluorescence detection and, with some chemistries, better ionization for MS.",
-        "Reference standards are structurally defined glycans and glycoforms used to anchor retention times, confirm identity and calibrate response. Sugar nucleotide donors matter when you build your own controls enzymatically.",
-      ],
-    },
-    {
-      type: "h2",
-      text: "Step 1: releasing N-glycans from the antibody",
-    },
-    {
-      type: "p",
-      text: "PNGase F is the default among N-glycan release reagents. It is an amidase that hydrolyzes the bond between the innermost GlcNAc and the asparagine side chain, releasing the glycan intact and converting the asparagine to aspartate. Because the glycan comes off whole, nothing about the branching, galactosylation or sialylation is decided for you before analysis. Our [glycoenzyme range](/products/glycoenzymes) includes PNGase F, PNGase A and linkage-selective sialidases.",
-    },
-    {
-      type: "image",
-      src: "https://cdn.marblism.com/ycvUPp988AX.png",
-      alt: "PNGase F releasing an intact core-fucosylated biantennary N-glycan from an IgG heavy chain, with the Asn-to-Asp conversion shown",
-      caption:
-        "PNGase F hydrolyzes the bond between the asparagine side-chain nitrogen and the innermost GlcNAc, so the glycan comes off whole and the residue becomes aspartate. The structure shown is the core-fucosylated biantennary glycan G2F, GlyTouCan [G78059CC](https://glytoucan.org/Structures/Glycans/G78059CC); core fucose is α1-6, and the antennae run through β1-2 GlcNAc to β1-4 galactose.",
-    },
-    {
-      type: "p",
-      text: "Two practical points decide whether the digest works. Denature the sample first, since native IgG buries its glycan at the CH2 interface, and confirm that any detergent used is compatible with the labeling chemistry that follows.",
-    },
-    {
-      type: "p",
-      text: "Also watch for core α1-3 fucose, which is common in plant and insect expression systems: PNGase F will not cleave it, so PNGase A is used instead.",
-    },
-    {
-      type: "h2",
-      text: "Step 2: choosing a labeling reagent",
-    },
-    {
-      type: "p",
-      text: "Released glycans have no useful chromophore, so labeling is not optional. Reductive amination labels such as 2-AB are the long-standing choice, with a large body of historical retention data behind them. Rapid tag chemistries react in minutes rather than hours and add a basic group that ionizes well, giving higher fluorescence and MS sensitivity.",
-    },
-    {
-      type: "ul",
-      items: [
-        "Reaction time: 2-AB labeling runs for hours, typically overnight; rapid tags finish in minutes.",
-        "Sample input: rapid tags suit small amounts, where 2-AB chemistry is less forgiving.",
-        "Fluorescence: both give signal, but rapid tags produce higher intensity for the same load.",
-        "MS compatibility: rapid tags ionize well and are designed for MS; 2-AB works but needs more material and gives weaker signal.",
-        "Library value: 2-AB has decades of published retention data, which counts for a lot when you are comparing against an established method.",
-      ],
-    },
-    {
-      type: "p",
-      text: "The decision rule is simple. Stay with 2-AB if you run fluorescence-only HILIC against an established in-house library, and switch to a rapid MS-optimized tag if you need mass spectrometry, fast turnaround or limited sample.",
-    },
-    {
-      type: "h2",
-      text: "Step 3: separating and detecting glycans",
-    },
-    {
-      type: "p",
-      text: "HILIC separates labeled glycans by how strongly they partition into the water layer held on a polar stationary phase. More hydroxyl groups and more sialic acid mean more retention, so structures elute roughly in order of size and charge. Fluorescence detection then gives linear quantitation of relative peak areas, which is what comparability tables are built from.",
-    },
-    {
-      type: "p",
-      text: "Mass spectrometry adds what fluorescence cannot: composition. An accurate mass confirms that a peak is a biantennary, core-fucosylated, mono-galactosylated species rather than something co-eluting with it.",
-    },
-    {
-      type: "p",
-      text: "One caveat on scope: there is no universal O-glycanase equivalent to PNGase F, so O-glycans are typically released by chemical methods or analyzed at the glycopeptide level. An IgG profiling method built around PNGase F is an N-glycan method.",
-    },
-    {
-      type: "h2",
-      text: "Why reference glycan standards are the step most workflows skip",
-    },
-    {
-      type: "p",
-      text: "Most labs assign peaks by expected elution order, which works until something co-elutes, a column ages, or a new expression system shifts the profile. Authentic standards remove the guesswork by anchoring identity to a measurement instead of an assumption.",
-    },
-    {
-      type: "p",
-      text: "The common IgG glycoform standards are G0F, G1F, G2F and their afucosylated counterparts. They matter because core fucose changes how an antibody engages Fc gamma receptor IIIa, and therefore its effector function. Misassigning a fucosylation state is exactly the kind of error that makes a comparability package hard to defend.",
-    },
-    {
-      type: "image",
-      src: "https://cdn.marblism.com/EbcTHg0La7y.png",
-      alt: "The three IgG glycoform standards G0F, G1F and G2F drawn side by side in SNFG notation, differing only in their terminal galactose count",
-      caption:
-        "G0F, G1F and G2F differ only in terminal galactose: none, one and two. Each structure is drawn from its GlyTouCan record with every linkage labeled. G0F, Hex3HexNAc4dHex1, [G80858MF](https://glytoucan.org/Structures/Glycans/G80858MF). G1F, Hex4HexNAc4dHex1, [G58667NI](https://glytoucan.org/Structures/Glycans/G58667NI), which is one positional isomer since the single galactose can sit on either antenna. G2F, Hex5HexNAc4dHex1, [G78059CC](https://glytoucan.org/Structures/Glycans/G78059CC). In all three, core fucose is α1-6 on the reducing-end GlcNAc and terminal galactose is β1-4.",
-    },
-    {
-      type: "p",
-      text: "Building an in-house standard set is straightforward with defined materials. GlycoDepot's structurally defined [N-glycan oligosaccharides](/products/n-glycans) cover a range of compositions and linkages for retention-time anchoring, and [sugar nucleotide donors](/products/sugar-nucleotides) such as GDP-L-fucose and CMP-Neu5Ac support enzymatic synthesis of your own glycoform controls.",
-    },
-    {
-      type: "h2",
-      text: "Matching reagents to comparability work",
-    },
-    {
-      type: "p",
-      text: "Reagent quality carries straight into that filing. Enzyme lot consistency, label purity, and standards with batch tracking and a certificate of analysis are what make a method transferable between sites and defensible in review.",
-    },
-    {
-      type: "p",
-      text: "If the profiling itself is the bottleneck, our team runs [glycosylation analysis and glycoprofiling](/services) on LC-MS/MS platforms, and can take a method from feasibility through to a validated transfer.",
-    },
-    {
-      type: "h2",
-      text: "Practical checklist",
-    },
-    {
-      type: "ul",
-      items: [
-        "Denature the antibody before PNGase F, and check detergent compatibility with the label.",
-        "Choose the label first, not last: it decides whether your method can carry into MS.",
-        "Run authentic G0F, G1F and G2F standards alongside samples at least once per column lifetime, not once per project.",
-        "Confirm the fucosylation state of any novel peak against a standard rather than against expected elution order.",
-        "Keep lot records for enzyme, label and standards together, because comparability review asks for all three.",
-      ],
-    },
-    {
-      type: "h2",
-      text: "FAQs about antibody glycan profiling",
-    },
-    {
-      type: "h3",
-      text: "Why does PNGase F not release all N-glycans?",
-    },
-    {
-      type: "p",
-      text: "The common exception is core α1-3 fucose, which occurs in plant and insect expression systems but not in typical mammalian IgG. On those substrates PNGase F is blocked, and PNGase A is the release enzyme of choice.",
-    },
-    {
-      type: "h3",
-      text: "How do I choose between 2-AB and a rapid MS tag?",
-    },
-    {
-      type: "p",
-      text: "Choose 2-AB if you are running fluorescence-only HILIC against a library of historical retention times. Choose a rapid MS-optimized tag if you need mass confirmation, faster turnaround, or you are working with limited sample.",
-    },
-    {
-      type: "h3",
-      text: "Do I need authentic glycan standards if I have an in-house library?",
-    },
-    {
-      type: "p",
-      text: "An in-house library tells you where peaks have appeared before. Standards tell you what a peak is on the day you run it. Column ageing, method transfer and new expression systems are the three situations where the library alone tends to fail.",
-    },
-    {
-      type: "h3",
-      text: "Can I profile O-glycans on an antibody the same way?",
-    },
-    {
-      type: "p",
-      text: "Not with a PNGase F-based workflow. There is no universal O-glycanase comparable to PNGase F, so O-glycans are released chemically or analyzed at the glycopeptide level, which is a different method with different controls.",
-    },
-    {
-      type: "h3",
-      text: "Is core fucose worth resolving separately from galactose?",
-    },
-    {
-      type: "p",
-      text: "Yes, if effector function is part of the question. Core fucose and terminal galactose are independent features that shift retention differently, and afucosylated species are usually reported as their own peaks rather than summed with their fucosylated counterparts.",
-    },
-    {
-      type: "callout",
-      text: "GlycoDepot supplies research-grade N-glycan standards, sugar nucleotide donors and glycoenzymes, and runs glycosylation analysis with lot-specific documentation. For pricing, pack sizes or a method discussion, [request a quote](/quote-request). Products and services are for research use only.",
-    },
+      {
+        type: "image",
+        src: "https://cdn.marblism.com/ycvUPp988AX.png",
+        alt: "PNGase F releasing an intact core-fucosylated biantennary N-glycan from an IgG heavy chain, with the Asn-to-Asp conversion shown",
+        caption: "PNGase F hydrolyses the bond between the asparagine side-chain nitrogen and the innermost GlcNAc, so the glycan comes off whole and the residue becomes aspartate. The structure is the core-fucosylated biantennary glycan G2F, GlyTouCan [G78059CC](https://glytoucan.org/Structures/Glycans/G78059CC); core fucose is α1-6 and the antennae run through β1-2 GlcNAc with β1-4 galactose.",
+      },
+      { type: "p", text: "Monoclonal antibody glycan profiling depends on three main reagent choices: how to release N-glycans from the antibody, how to label them for detection, and which standards to use for peak identification. PNGase F, fluorescent tags such as 2-AB or rapid MS-compatible labels, and structurally defined glycan references are common tools in this workflow. The best combination depends on your analytical method, sample amount, and need to compare results with existing data." },
+      { type: "h2", text: "What glycan profiling reagents do in an antibody workflow" },
+      { type: "p", text: "IgG antibodies typically carry an N-glycan at a conserved site in each heavy chain\u2019s Fc region. The glycan profile can vary with the antibody and its production process, so characterization is often part of analytical assessment. In biosimilar development, sponsors are commonly asked to compare relevant quality attributes with a reference product; the specific analytical plan depends on the product and program." },
+      { type: "p", text: "Three reagent groups support a released-glycan workflow:" },
+      {
+        type: "ul",
+        items: [
+          "**Release enzymes** remove N-glycans from the protein so they can be analyzed separately.",
+          "**Labeling reagents** attach a fluorescent or MS-compatible tag to the glycan\u2019s reducing end.",
+          "**Reference materials** help assess retention, composition, and identity. Depending on the method, these may be defined glycans, glycopeptides, or intact glycoprotein controls.",
+        ],
+      },
+      { type: "p", text: "Each group addresses a different source of uncertainty. A successful release does not establish peak identity, and an accurate mass does not by itself resolve every structural isomer." },
+      { type: "h2", text: "Step 1: Releasing N-glycans from the antibody" },
+      { type: "p", text: "PNGase F is widely used to release N-linked glycans. It hydrolyzes the bond between the side-chain nitrogen of asparagine and the innermost GlcNAc. The glycan is released intact, while the modified asparagine residue is converted to aspartate." },
+      { type: "p", text: "For reliable release, follow the enzyme supplier\u2019s protocol for denaturation, buffer, incubation, and enzyme amount. Native IgG can limit access to the Fc glycan, so denaturation is commonly used. Check that detergents, chaotropes, salts, or other sample components are compatible with both the enzyme and the downstream labeling reaction. A small pilot digest can help establish whether the sample preparation gives complete release." },
+      { type: "p", text: "PNGase F has a defined limitation: it generally does not release N-glycans bearing core α1-3-linked fucose. This modification is relevant to some plant- and insect-derived glycoproteins. PNGase A can be used for suitable substrates with this feature, often after proteolysis because the glycopeptide is more accessible than the intact protein. Confirm substrate compatibility before choosing the enzyme." },
+      { type: "p", text: "Useful controls include a known N-glycoprotein processed alongside the sample, an enzyme-free control, and a check for residual glycopeptide or incompletely digested protein when the result matters. For enzyme sourcing, GlycoDepot\u2019s [glycoenzyme category](https://www.glycodepot.com/products/glycoenzymes) is a starting point; confirm current availability and activity specifications for PNGase F, PNGase A, or sialidases before ordering." },
+      { type: "h2", text: "Step 2: Choosing a labeling reagent" },
+      { type: "p", text: "Released glycans have limited intrinsic signal for routine fluorescence detection. Labeling the reducing end makes fluorescence analysis practical, and some tags are designed to improve MS response as well. Two common choices are 2-aminobenzamide (2-AB), a reductive-amination label, and rapid tags such as RapiFluor-MS." },
+      { type: "p", text: "When comparing 2-AB with a rapid MS tag, consider:" },
+      {
+        type: "ul",
+        items: [
+          "**Reaction and preparation time:** 2-AB reductive amination is a well-established workflow but typically involves longer reaction and cleanup steps. Rapid tag kits can shorten labeling time; follow the specific kit protocol.",
+          "**Detection needs:** Both approaches can support fluorescence detection. MS-oriented tags are designed to improve ionization and can be useful when fluorescence and MS data are collected together.",
+          "**Existing method history:** 2-AB has extensive use in established fluorescence-based methods. If your lab relies on historical retention data, changing labels may require method bridging.",
+          "**Sample amount and throughput:** A rapid workflow may be attractive for limited sample or higher throughput, but actual sensitivity depends on the full preparation and instrument method.",
+          "**Comparability:** Retention times and MS response depend on the tag and method. Avoid comparing peak areas from different labeling chemistries as if they were directly interchangeable.",
+        ],
+      },
+      { type: "p", text: "The practical decision is to keep 2-AB when a validated fluorescence method and its reference library meet the project need. Consider a rapid MS-compatible label when mass spectrometry, faster preparation, or low-input analysis is important, then verify performance using your own controls and standards." },
+      { type: "h2", text: "Step 3: Separating and detecting glycans with HILIC and MS" },
+      { type: "p", text: "Hydrophilic interaction liquid chromatography (HILIC) separates labeled glycans on a polar stationary phase, typically with a high-organic mobile phase. Glycans partition into the water-rich layer at the stationary surface. Retention reflects multiple features, including hydrophilicity, composition, and structure; it is not a simple readout of size alone. Sialylation, method pH, column chemistry, and gradient conditions can also affect separation." },
+      { type: "p", text: "Fluorescence detection is commonly used to compare relative peak areas within a consistently prepared sample set. Interpret those areas in light of labeling efficiency, sample recovery, and method repeatability. For stronger comparisons, include process controls and reference material in the same analytical sequence." },
+      { type: "p", text: "MS adds information about molecular composition. Accurate mass can support an assignment such as a fucosylated, mono-galactosylated biantennary glycan, but mass alone does not distinguish all structures with the same composition. Use MS/MS, chromatographic behavior, enzymatic treatments, or authentic standards as appropriate to support structural identification." },
+      { type: "p", text: "O-glycans require a different strategy. There is no single broadly applicable O-glycanase equivalent to PNGase F for the diverse range of O-linked structures. Researchers may use chemical release methods, suitably specific enzyme mixtures, or glycopeptide-level analysis. The choice affects what structural and site-specific information the experiment retains." },
+      { type: "h2", text: "Why reference glycan standards matter" },
+      { type: "p", text: "Peak assignments based only on expected elution order can become uncertain when peaks co-elute, a column changes, or a new expression system produces a different profile. A structurally defined reference provides an experimental point of comparison. It can support retention-time checks and help test whether a proposed assignment is consistent with the method." },
+      { type: "p", text: "G0F, G1F, and G2F are commonly used names for core-fucosylated biantennary IgG-type glycans with zero, one, or two terminal galactose residues, respectively. In SNFG notation, the shared core includes a red fucose triangle linked α1-6 to the reducing-end GlcNAc; the antennae extend through GlcNAc β1-2, with terminal galactose linked β1-4. G1F can occur as positional isomers, so a single G1F reference does not necessarily represent every antenna arrangement." },
+      {
+        type: "image",
+        src: "https://cdn.marblism.com/EbcTHg0La7y.png",
+        alt: "The three IgG glycoform standards G0F, G1F and G2F drawn side by side in SNFG notation, differing only in their terminal galactose count",
+        caption: "G0F, G1F and G2F differ only in terminal galactose: none, one, and two. Each structure is drawn from its GlyTouCan record with the linkages labelled. G0F, Hex3HexNAc4dHex1, [G80858MF](https://glytoucan.org/Structures/Glycans/G80858MF). G1F, Hex4HexNAc4dHex1, [G58667NI](https://glytoucan.org/Structures/Glycans/G58667NI); this is one positional isomer, since the single galactose can sit on either antenna. G2F, Hex5HexNAc4dHex1, [G78059CC](https://glytoucan.org/Structures/Glycans/G78059CC). In all three, core fucose is α1-6 on the reducing-end GlcNAc, the antennae extend through β1-2 GlcNAc, and terminal galactose is β1-4.",
+      },
+      { type: "p", text: "When selecting references, check the full structure, including branch placement and linkage, rather than relying on a short name or composition alone. GlycoDepot\u2019s [N-glycan standards](https://www.glycodepot.com/products/n-glycans) page provides a starting point for exploring structures and discussing specific targets. If you are building glycoform controls enzymatically, [GDP-L-fucose and CMP-Neu5Ac donors](https://www.glycodepot.com/products/sugar-nucleotides) may be relevant to fucosyltransferase or sialyltransferase reactions, respectively." },
+      { type: "h2", text: "Matching reagents to comparability needs" },
+      { type: "p", text: "For a method intended to support product comparison, reagent consistency is part of the analytical design. Track enzyme lot, sample denaturation and digestion conditions, label lot and purity, cleanup steps, column chemistry, and system suitability results. Keep lot-specific documentation and define acceptance criteria for controls and standards before running a comparison." },
+      { type: "p", text: "Sponsors are commonly asked to characterize relevant product quality attributes and assess similarity in biosimilar programs. A well-controlled glycan profiling method can contribute analytical evidence, but no single reagent set or assay guarantees a regulatory outcome. GlycoDepot\u2019s [services team](https://www.glycodepot.com/services) can discuss glycosylation analysis and method needs for research projects." },
+      { type: "h2", text: "Practical checklist" },
+      {
+        type: "ul",
+        items: [
+          "Confirm that PNGase F is suitable for the sample\u2019s core-fucose type and expression context.",
+          "Denature and digest using conditions compatible with downstream labeling; verify completeness where needed.",
+          "Choose 2-AB or an MS-oriented rapid tag based on detection, sample amount, and existing method history.",
+          "Use HILIC with controls, and do not treat accurate mass alone as proof of a unique glycan structure.",
+          "Check reference accessions against structure and linkage records, not just glycan shorthand.",
+          "Record reagent lots, certificates of analysis, sample preparation, and instrument conditions.",
+        ],
+      },
+      { type: "h2", text: "Frequently asked questions" },
+      { type: "h3", text: "Why does PNGase F not release all N-glycans?" },
+      { type: "p", text: "PNGase F generally does not cleave N-glycans bearing core α1-3-linked fucose. PNGase A may be suitable for those substrates, often after proteolysis. Check the glycan context and enzyme instructions before switching enzymes." },
+      { type: "h3", text: "How do I choose between 2-AB and a rapid MS tag?" },
+      { type: "p", text: "Choose 2-AB when your established fluorescence workflow and historical retention data are central. A rapid MS-compatible tag may suit workflows that need MS response, shorter preparation, or low-input analysis. Validate the selected chemistry with appropriate controls." },
+      { type: "h3", text: "Do I need authentic glycan standards if I have an in-house library?" },
+      { type: "p", text: "A library is useful, but authentic standards can test assignments and expose co-elution or retention shifts. Their value depends on the method, the consequence of a wrong assignment, and whether relevant standards are available." },
+      { type: "h3", text: "Can I profile O-glycans on an antibody the same way?" },
+      { type: "p", text: "Not usually. PNGase F is for N-glycans, and O-glycans do not have one universal enzymatic release reagent. Chemical release, enzyme mixtures, or glycopeptide-level analysis may be more appropriate, depending on the target and analytical goal." },
+      { type: "h3", text: "Does accurate mass confirm a glycan structure?" },
+      { type: "p", text: "Accurate mass supports a composition, but different structures can share the same composition. Use complementary evidence (such as MS/MS, chromatographic comparison, enzymatic treatment, and reference standards) to support structural assignments." },
+      { type: "callout", text: "**Research Use Only.** These materials and information are intended for research use only and are not intended for diagnostic or clinical use. To discuss a target structure, reagent specification, or analytical requirement, [contact GlycoDepot through the quote request page](https://www.glycodepot.com/quote-request)." },
   ],
 };
