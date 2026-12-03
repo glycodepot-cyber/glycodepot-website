@@ -16,6 +16,29 @@ function configuredEmails(
 
 export type StaffRole = "admin" | "product_manager";
 
+export async function currentEmail(): Promise<{ userId: string; email: string } | null> {
+  const { userId } = await auth();
+  if (!userId) return null;
+  const user = await currentUser();
+  const email =
+    user?.emailAddresses.find((item) => item.id === user.primaryEmailAddressId)
+      ?.emailAddress ?? user?.emailAddresses[0]?.emailAddress;
+  return email ? { userId, email: email.toLowerCase() } : null;
+}
+
+/** The signed-in staff member, or null. Never redirects. */
+export async function getStaff(): Promise<{
+  userId: string;
+  email: string;
+  role: StaffRole;
+} | null> {
+  const who = await currentEmail();
+  if (!who) return null;
+  if (configuredEmails("ADMIN_EMAILS").has(who.email)) return { ...who, role: "admin" };
+  if (configuredEmails("PRODUCT_MANAGER_EMAILS").has(who.email)) return { ...who, role: "product_manager" };
+  return null;
+}
+
 export async function requireStaff(): Promise<{
   userId: string;
   email: string;
@@ -23,19 +46,9 @@ export async function requireStaff(): Promise<{
 }> {
   const { userId } = await auth();
   if (!userId) redirect("/my-account");
-  const user = await currentUser();
-  const email =
-    user?.emailAddresses.find((item) => item.id === user.primaryEmailAddressId)
-      ?.emailAddress ?? user?.emailAddresses[0]?.emailAddress;
-  const normalizedEmail = email?.toLowerCase();
-  if (!email || !normalizedEmail) redirect("/");
-  if (configuredEmails("ADMIN_EMAILS").has(normalizedEmail)) {
-    return { userId, email, role: "admin" };
-  }
-  if (configuredEmails("PRODUCT_MANAGER_EMAILS").has(normalizedEmail)) {
-    return { userId, email, role: "product_manager" };
-  }
-  redirect("/");
+  const staff = await getStaff();
+  if (!staff) redirect("/");
+  return staff;
 }
 
 export async function requireAdmin(): Promise<{

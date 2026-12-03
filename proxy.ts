@@ -2,7 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { blogPosts } from "@/lib/content/blog";
 
-const isProtectedRoute = createRouteMatcher(["/my-account/dashboard(.*)", "/admin(.*)"]);
+const isProtectedRoute = createRouteMatcher(["/my-account/dashboard(.*)", "/admin(.*)", "/vendor(.*)"]);
 
 const handleClerk = clerkMiddleware(async (auth, req) => {
   if (isProtectedRoute(req)) {
@@ -38,7 +38,7 @@ export default function proxy(req: NextRequest, event: NextFetchEvent) {
   const publicRead = req.method === "GET" || req.method === "HEAD";
   const pathname = req.nextUrl.pathname;
   const legacy = /^\/(product|product-category|product-tag|shop)(\/|$)/.test(pathname);
-  const privatePath = /^\/(api|admin|my-account|checkout)(\/|$)/.test(pathname);
+  const privatePath = /^\/(api|admin|vendor|my-account|checkout)(\/|$)/.test(pathname);
   if (publicRead && !privatePath) {
     const target = req.nextUrl.clone();
     if (["glycodepot.com", "shukkoor.glycodepot.com"].includes(target.hostname)) {

@@ -23,7 +23,7 @@ export default async function AdminLayout({
             <Link href="/admin/products" className="text-sm font-medium">
               Products
             </Link>
-            {staff.role === "admin" ? <><Link href="/admin/orders" className="text-sm font-medium">Orders</Link><Link href="/admin/quotes" className="text-sm font-medium">Quote requests</Link></> : null}
+            {staff.role === "admin" ? <><Link href="/admin/vendors" className="text-sm font-medium">Vendors</Link><Link href="/admin/orders" className="text-sm font-medium">Orders</Link><Link href="/admin/quotes" className="text-sm font-medium">Quote requests</Link></> : null}
             <Link href="/admin/categories" className="text-sm font-medium">
               Categories
             </Link>

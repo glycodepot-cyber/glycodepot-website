@@ -111,3 +111,23 @@ never trusted. Leave `CHECKOUT_PROVIDER=bysonhub` until these values exist.
 - CSP lives in `next.config.ts`. It must allow Clerk's custom domains and
   `worker-src 'self' blob:` — Cloudflare Turnstile spawns its bot-check worker
   from a `blob:` URL, and without it sign-up silently fails.
+
+## Vendors (multivendor back office)
+
+Every product has an owner: `products.vendor_id` → `vendors`. `NULL` means
+GlycoDepot (admin); all products that existed before vendors stay that way.
+New supplier listings are assigned to a vendor (GlycoNovo is seeded as
+`vnd_glyconovo`). This is back-office only — the storefront still sells
+everything as GlycoDepot.
+
+- `/admin/vendors` (admins): create vendors, add dashboard users by email,
+  assign listings by SKU, preview a vendor's dashboard.
+- `/admin/products`: filter by owner, bulk "Assign owner", owner field on the
+  product editor and on new-product / CSV import forms.
+- `/vendor`: the vendor dashboard. A user whose sign-in email is listed in
+  `vendor_users` sees and edits only that vendor's listings (descriptions,
+  pack sizes, prices, stock, tags). Names, SKUs, categories, SEO and
+  visibility stay with staff.
+
+Schema: `db/migrations/0006_vendors.sql`. The same DDL runs lazily from
+`lib/vendors/schema.ts` on first use if the migration has not been applied.

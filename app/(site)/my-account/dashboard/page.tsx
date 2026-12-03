@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { Container, Section } from "@/components/primitives";
 import { PageHero } from "@/components/site/PageHero";
 import { AccountDashboard } from "@/components/site/account/AccountDashboard";
+import { isDatabaseConfigured } from "@/lib/db";
+import { vendorForEmail } from "@/lib/vendors/store";
 
 export const metadata: Metadata = {
   title: "My account",
@@ -34,6 +36,10 @@ export default async function AccountDashboardPage() {
     email && productManagerEmails.includes(email.toLowerCase()),
   );
   const isStaff = isAdmin || isProductManager;
+  const vendor =
+    email && isDatabaseConfigured()
+      ? await vendorForEmail(email).catch(() => null)
+      : null;
 
   return (
     <>
@@ -54,6 +60,16 @@ export default async function AccountDashboardPage() {
                 className="inline-flex rounded-full bg-[var(--color-brand)] px-5 py-3 font-semibold text-white"
               >
                 Open {isAdmin ? "Admin" : "Product Manager"} Dashboard
+              </Link>
+            </div>
+          ) : null}
+          {vendor && vendor.status === "active" ? (
+            <div className="mb-6 flex justify-end">
+              <Link
+                href="/vendor"
+                className="inline-flex rounded-full border border-[var(--color-brand)] px-5 py-3 font-semibold text-[var(--color-brand)]"
+              >
+                Open {vendor.name} Vendor Hub
               </Link>
             </div>
           ) : null}
