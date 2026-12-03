@@ -5,6 +5,7 @@ import { getStripe, isStripeConfigured } from "@/lib/payments/stripe";
 import { sendSalesNotification } from "@/lib/email/notifications";
 import { captureWebsiteOrder, salesSyncEnabled, drainWebsiteSales } from "@/lib/crm/sales";
 import { after } from "next/server";
+import { markOrderPaid } from "@/lib/payments/paid";
 
 export const runtime = "nodejs";
 
@@ -33,9 +34,13 @@ export async function POST(request: Request) {
       const status = event.type === "checkout.session.expired" ? "expired" : paid ? "paid" : "pending_payment";
       const paymentIntent = typeof session.payment_intent === "string" ? session.payment_intent : null;
       const sql = getDb();
-      await sql`UPDATE orders SET status = ${status}, stripe_payment_intent_id = ${paymentIntent},
-                updated_at = now() WHERE id = ${orderId}::uuid AND (status != 'paid' OR ${paid})`;
-      if (paid && salesSyncEnabled()) await captureWebsiteOrder(orderId, true);
+      if (paid) {
+        await markOrderPaid(orderId, paymentIntent);
+        if (salesSyncEnabled()) await captureWebsiteOrder(orderId, true);
+      } else {
+        await sql`UPDATE orders SET status = ${status}, stripe_payment_intent_id = ${paymentIntent},
+                  updated_at = now() WHERE id = ${orderId}::uuid AND status != 'paid'`;
+      }
     }
   }
 
@@ -45,16 +50,21 @@ export async function POST(request: Request) {
     if (orderId) {
       const status = event.type === "payment_intent.succeeded" ? "paid" : "payment_failed";
       const sql = getDb();
-      await sql`UPDATE orders SET status = ${status}, stripe_payment_intent_id = ${intent.id},
-                updated_at = now() WHERE id = ${orderId}::uuid AND (status != 'paid' OR ${status} = 'paid')`;
-      if (status === "paid" && salesSyncEnabled()) await captureWebsiteOrder(orderId, true);
+      if (status === "paid") {
+        await markOrderPaid(orderId, intent.id);
+        if (salesSyncEnabled()) await captureWebsiteOrder(orderId, true);
+      } else {
+        // A declined card keeps the checkout open; it is followed up if never paid.
+        await sql`UPDATE orders SET status = 'payment_failed', stripe_payment_intent_id = ${intent.id},
+                  updated_at = now() WHERE id = ${orderId}::uuid AND status IN ('pending_payment', 'payment_failed')`;
+      }
       if (event.type === "payment_intent.succeeded" && !salesSyncEnabled()) {
-        const orders = await sql`SELECT customer_name, customer_email FROM orders WHERE id = ${orderId}::uuid`;
-        const order = (orders as unknown as Array<{ customer_name: string; customer_email: string }>)[0];
+        const orders = await sql`SELECT customer_name, customer_email, order_number FROM orders WHERE id = ${orderId}::uuid`;
+        const order = (orders as unknown as Array<{ customer_name: string; customer_email: string; order_number: string | null }>)[0];
         const amount = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
           .format(intent.amount_received / 100);
         await sendSalesNotification({
-          subject: `Paid GlycoDepot order #${orderId}`,
+          subject: `Paid GlycoDepot order #${order?.order_number ?? orderId}`,
           replyTo: order?.customer_email,
           text:
             `A customer completed payment.\n\n` +

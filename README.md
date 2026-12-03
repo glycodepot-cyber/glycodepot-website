@@ -135,7 +135,7 @@ quote request and order is POSTed as JSON (`lib/crm/webhook-event.ts`):
 
 | Field | Meaning |
 | --- | --- |
-| `event` | `quote.received`, `order.created` or `order.paid` |
+| `event` | `quote.received` or `order.paid` (unpaid checkouts are never sent as orders) |
 | `customer`, `quote`, `order`, `product_details`, `notes`, `admin_url` | the request |
 | `has_vendor_requests`, `vendor_request_count` | branch on these in the CRM |
 | `vendor_email`, `vendor_cc`, `vendor_company`, `vendor_subject`, `vendor_body` | first vendor draft that has an email, flattened for simple automations |
@@ -149,3 +149,25 @@ Enabling the webhook never replays quotes/orders saved before it existed.
 
 Schema: `db/migrations/0006_vendors.sql`; the same DDL runs lazily from
 `lib/vendors/schema.ts`, and webhook columns from `lib/crm/webhook.ts`.
+
+## Checkout: paid-only orders and abandoned checkouts
+
+- Starting checkout creates a **checkout** (ref `GD-CO-XXXXXXXX`), not an order.
+  It gets an order number (#10010, …), appears under Admin → Orders, joins the
+  customer's order history and reaches the CRM **only when Stripe confirms
+  payment** (webhook, success page, or the sweep below — whichever is first).
+- Going back and continuing again reuses the same checkout and payment
+  (no duplicate orders).
+- Every 15 minutes (`/api/ghl/sync` cron) checkouts unpaid for 30+ minutes
+  (last 7 days) are checked with Stripe: a missed payment becomes a paid order;
+  a checkout replaced by a newer one from the same email is marked
+  *superseded*; the rest become **abandoned**.
+- Each abandoned checkout is sent once to `CRM_WEBHOOK_URL` as
+  `checkout.abandoned` (customer, cart, total, `recovery_url`,
+  `followup_subject`, `followup_body`) and emailed to the sales inbox.
+- `recovery_url` (`/checkout/resume/<id>?t=…`, valid 30 days, signed with
+  `CHECKOUT_RECOVERY_SECRET` or `STRIPE_WEBHOOK_SECRET`) opens the payment form
+  for that exact checkout. If they pay, the order is flagged *Recovered*.
+- Admin → Orders has **Paid orders** and **Abandoned checkouts** tabs; the
+  abandoned tab shows follow-up status, whether the link was opened, and the
+  link itself.

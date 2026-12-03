@@ -4,24 +4,28 @@ import {getDb} from '@/lib/db';
 import {ensureSalesSchema} from '@/lib/crm/sales';
 import type {SalesPayload} from '@/lib/crm/client';
 import {isOrderId} from './order-format';
+import {ensureOrderSchema} from '@/lib/payments/checkout';
 export type AdminOrder = {
  id:string;order_number?:string|null;customer_name:string;customer_email:string;status:string;
  subtotal_cents:number;shipping_cents:number;tax_cents:number;total_cents:number;currency:string;
  created_at:string;updated_at:string;shipping_address:Record<string,unknown>;billing_address?:Record<string,unknown>;
  requires_dry_ice?:boolean;stripe_payment_intent_id?:string|null;stripe_checkout_session_id?:string|null;
- item_count?:number;
+ item_count?:number;customer_phone?:string|null;abandoned_at?:string|null;recovered_at?:string|null;
+ recovery_notified_at?:string|null;recovery_clicked_at?:string|null;recovery_error?:string|null;
 };
 export type AdminOrderItem={id:number;name:string;sku:string|null;quantity:number;unit_price_cents:number;line_total_cents:number};
 export type AdminQuote={id:string;payload:SalesPayload;created_at:string;version:number;delivered_version:number;ghl_opportunity_id:string|null;webhook_delivered_version?:number;webhook_error?:string|null};
 const PAGE_SIZE=25;
-export async function listAdminOrders(search='',status='',page=1){
- await requireAdmin();const sql=getDb();const q=`%${search.trim().replace(/^#(?=\d)/,'')}%`;const offset=(Math.max(1,page)-1)*PAGE_SIZE;
+/** Unpaid checkout states. Everything else is a real (paid) order. */
+export const CHECKOUT_STATUSES=['pending_payment','payment_failed','abandoned','superseded','checkout_failed','expired'];
+export async function listAdminOrders(search='',status='',page=1,view:'orders'|'abandoned'='orders'){
+ await requireAdmin();await ensureOrderSchema();const sql=getDb();const checkouts=view==='abandoned';const q=`%${search.trim().replace(/^#(?=\d)/,'')}%`;const offset=(Math.max(1,page)-1)*PAGE_SIZE;
  const whereSearch=search.trim()==='';
  const [rows,counts]=await Promise.all([
   sql`SELECT o.*, (SELECT count(*)::int FROM order_items i WHERE i.order_id=o.id) AS item_count FROM orders o
    WHERE (${whereSearch} OR o.customer_name ILIKE ${q} OR o.customer_email ILIKE ${q} OR o.id::text ILIKE ${q} OR coalesce(to_jsonb(o)->>'order_number','') ILIKE ${q})
-   AND (${status===''} OR o.status=${status}) ORDER BY o.created_at DESC,o.id DESC LIMIT ${PAGE_SIZE} OFFSET ${offset}`,
-  sql`SELECT count(*)::int AS total FROM orders o WHERE (${whereSearch} OR o.customer_name ILIKE ${q} OR o.customer_email ILIKE ${q} OR o.id::text ILIKE ${q} OR coalesce(to_jsonb(o)->>'order_number','') ILIKE ${q}) AND (${status===''} OR o.status=${status})`,
+   AND (${status===''} OR o.status=${status}) AND ((o.status = ANY(${CHECKOUT_STATUSES})) = ${checkouts}) ORDER BY o.created_at DESC,o.id DESC LIMIT ${PAGE_SIZE} OFFSET ${offset}`,
+  sql`SELECT count(*)::int AS total FROM orders o WHERE (${whereSearch} OR o.customer_name ILIKE ${q} OR o.customer_email ILIKE ${q} OR o.id::text ILIKE ${q} OR coalesce(to_jsonb(o)->>'order_number','') ILIKE ${q}) AND (${status===''} OR o.status=${status}) AND ((o.status = ANY(${CHECKOUT_STATUSES})) = ${checkouts})`,
  ]);
  return {rows:rows as AdminOrder[],total:Number(counts[0].total),page,pageSize:PAGE_SIZE};
 }

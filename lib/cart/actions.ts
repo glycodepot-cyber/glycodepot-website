@@ -77,7 +77,7 @@ export interface SubmitOrderInput {
 }
 
 export type PreparePaymentResult =
-  | { ok: true; orderId: string; orderNumber:string; clientSecret: string; subtotal: number; shipping:number; total: number; requiresDryIce:boolean }
+  | { ok: true; orderId: string; checkoutRef: string; clientSecret: string; subtotal: number; shipping:number; total: number; requiresDryIce:boolean }
   | { ok: false; error: string };
 
 export async function preparePayment(

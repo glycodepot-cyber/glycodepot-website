@@ -8,6 +8,7 @@ export function orderStatus(status: string): string {
   const labels: Record<string,string> = {
     paid: 'Paid', pending_payment: 'Awaiting payment', pending: 'Pending',
     payment_failed: 'Payment failed', checkout_failed: 'Checkout failed', expired: 'Expired',
+    abandoned: 'Abandoned — follow-up', superseded: 'Replaced by newer checkout',
     processing: 'Processing', shipped: 'Shipped', completed: 'Completed', cancelled: 'Cancelled', refunded: 'Refunded',
   };
   return labels[status] ?? status.replaceAll('_', ' ');

@@ -3,6 +3,9 @@ import Script from "next/script";
 import { Check } from "lucide-react";
 import { CheckoutSuccessClient } from "@/components/site/cart/CheckoutSuccessClient";
 import { purchaseFromReturn } from "@/lib/payments/purchaseReturn";
+import { confirmPaidOrder } from "@/lib/payments/confirmed-order";
+
+export const dynamic = "force-dynamic";
 
 export default async function CheckoutSuccessPage({
   searchParams,
@@ -12,9 +15,12 @@ export default async function CheckoutSuccessPage({
   const params = await searchParams;
   const orderId = params.order_id;
   const purchase = await purchaseFromReturn(orderId, params.payment_intent, params.payment_intent_client_secret);
+  const order = purchase && orderId && params.payment_intent
+    ? await confirmPaidOrder(orderId, params.payment_intent).catch(() => null)
+    : null;
   return (
     <main className="mx-auto max-w-xl px-6 py-24 text-center">
-      <CheckoutSuccessClient purchase={purchase} />
+      <CheckoutSuccessClient purchase={purchase} order={order} />
       {purchase ? (
         <Script
           async
@@ -28,7 +34,7 @@ export default async function CheckoutSuccessPage({
           <Check className="size-6" aria-hidden />
         </span>
         <h1 className="mt-5 type-h2">{purchase ? "Payment received" : "Check your payment confirmation"}</h1>
-        {orderId ? <p className="mt-2 font-semibold">Order #{orderId}</p> : null}
+        {order ? <p className="mt-2 font-semibold">Order #{order.orderNumber}</p> : null}
         <p className="mt-3 text-[var(--color-muted-foreground)]">
           {purchase ? "Thank you. A confirmation and order details will be sent to your email." : "Your email confirmation will show the payment status. Contact info@glycodepot.com if you need help."}
         </p>

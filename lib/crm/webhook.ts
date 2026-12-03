@@ -46,6 +46,35 @@ export async function ensureWebhookColumns(): Promise<void> {
     WHERE webhook_delivered_version = 0`;
 }
 
+/** POSTs one signed event. Throws "CRM webhook HTTP <status>" or a network error. */
+export async function postToCrmWebhook(
+  url: string,
+  secret: string | undefined,
+  eventName: string,
+  deliveryId: string,
+  event: unknown,
+): Promise<void> {
+  const body = JSON.stringify(event);
+  const timestamp = Math.floor(Date.now() / 1000).toString();
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "User-Agent": "GlycoDepot-Webhook/1",
+    "X-GlycoDepot-Event": eventName,
+    "X-GlycoDepot-Delivery": deliveryId,
+    "X-GlycoDepot-Timestamp": timestamp,
+  };
+  if (secret) {
+    headers["X-GlycoDepot-Signature"] = `sha256=${createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex")}`;
+  }
+  const response = await fetch(url, { method: "POST", headers, body, signal: AbortSignal.timeout(10_000) });
+  if (!response.ok) throw new Error(`CRM webhook HTTP ${response.status}`);
+}
+
+export function webhookErrorLabel(error: unknown): string {
+  // Status code only: provider response bodies may echo customer data.
+  return error instanceof Error && /^CRM webhook HTTP \d+$/.test(error.message) ? error.message : "CRM webhook unreachable";
+}
+
 export async function drainCrmWebhook(limit = 5) {
   const url = process.env.CRM_WEBHOOK_URL?.trim();
   if (!url) return { delivered: 0, failed: 0 };
@@ -66,28 +95,14 @@ export async function drainCrmWebhook(limit = 5) {
   type Row = { id: string; payload: SalesPayload; version: number; created_at: string; webhook_attempts: number };
   for (const row of rows as Row[]) {
     const event = crmWebhookEvent(row, row.payload, siteUrl);
-    const body = JSON.stringify(event);
-    const timestamp = Math.floor(Date.now() / 1000).toString();
-    const headers: Record<string, string> = {
-      "Content-Type": "application/json",
-      "User-Agent": "GlycoDepot-Webhook/1",
-      "X-GlycoDepot-Event": event.event,
-      "X-GlycoDepot-Delivery": `${row.id}:${row.version}`,
-      "X-GlycoDepot-Timestamp": timestamp,
-    };
-    if (secret) {
-      headers["X-GlycoDepot-Signature"] = `sha256=${createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex")}`;
-    }
     try {
-      const response = await fetch(url, { method: "POST", headers, body, signal: AbortSignal.timeout(10_000) });
-      if (!response.ok) throw new Error(`CRM webhook HTTP ${response.status}`);
+      await postToCrmWebhook(url, secret, event.event, `${row.id}:${row.version}`, event);
       await sql`UPDATE website_sales_requests SET webhook_delivered_version = ${row.version},
           webhook_lease = NULL, webhook_locked_until = NULL, webhook_error = NULL, webhook_delivered_at = now()
         WHERE id = ${row.id}::uuid AND webhook_lease = ${lease}::uuid`;
       delivered++;
     } catch (error) {
-      // Status code only: provider response bodies may echo customer data.
-      const label = error instanceof Error && /^CRM webhook HTTP \d+$/.test(error.message) ? error.message : "CRM webhook unreachable";
+      const label = webhookErrorLabel(error);
       await sql`UPDATE website_sales_requests SET webhook_lease = NULL, webhook_locked_until = NULL,
           webhook_error = ${label},
           webhook_next_at = now() + ${Math.min(3600, 60 * 2 ** Math.min(row.webhook_attempts, 6))} * interval '1 second'

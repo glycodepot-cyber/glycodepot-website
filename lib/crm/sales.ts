@@ -214,6 +214,9 @@ export async function captureWebsiteOrder(orderId: string, paid = false): Promis
     stripe_payment_intent_id: string | null; updated_at: string };
   const order = (orders as OrderRow[])[0];
   if (!order) throw new Error("Website order was not found");
+  // Only paid orders reach the CRM. Unpaid checkouts are followed up as
+  // abandoned checkouts instead (lib/payments/abandoned.ts).
+  if (!paid && order.status !== "paid") return;
   const items = await sql`SELECT i.product_id, i.name, i.sku, i.quantity, i.unit_price_cents,
       coalesce(p.tags, '{}') AS tags
     FROM order_items i LEFT JOIN products p ON p.id = i.product_id
@@ -273,7 +276,7 @@ async function requeueRecentOrders(syncFrom: string | undefined) {
   // succeeded. Orders are already durable; their delivery can be recreated.
   const unqueued = await sql`SELECT o.id FROM orders o
     LEFT JOIN website_sales_requests s ON s.source_key = 'order:' || o.id::text
-    WHERE o.created_at >= ${syncFrom}::timestamptz AND o.status IN ('pending_payment', 'paid')
+    WHERE o.created_at >= ${syncFrom}::timestamptz AND o.status = 'paid'
       AND (o.stripe_payment_intent_id IS NOT NULL OR o.stripe_checkout_session_id IS NOT NULL)
       AND (s.id IS NULL OR (o.status = 'paid' AND s.payload->>'paid' != 'true') OR s.payload->'orderDetails' IS NULL)
     ORDER BY o.created_at LIMIT 3`;

@@ -85,7 +85,9 @@ export function useLocalOrders(): LocalOrder[] {
 }
 
 export function appendOrder(order: LocalOrder): LocalOrder[] {
-  const orders = readFromStorage();
+  const orders = readFromStorage().filter(
+    (o) => !(order.internalOrderId && o.internalOrderId === order.internalOrderId),
+  );
   orders.unshift(order);
   // Keep last 50.
   if (orders.length > 50) orders.length = 50;
