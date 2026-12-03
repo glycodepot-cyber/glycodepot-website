@@ -112,22 +112,40 @@ never trusted. Leave `CHECKOUT_PROVIDER=bysonhub` until these values exist.
   `worker-src 'self' blob:` — Cloudflare Turnstile spawns its bot-check worker
   from a `blob:` URL, and without it sign-up silently fails.
 
-## Vendors (multivendor back office)
+## Vendors (admin-only back office)
 
 Every product has an owner: `products.vendor_id` → `vendors`. `NULL` means
 GlycoDepot (admin); all products that existed before vendors stay that way.
 New supplier listings are assigned to a vendor (GlycoNovo is seeded as
-`vnd_glyconovo`). This is back-office only — the storefront still sells
-everything as GlycoDepot.
+`vnd_glyconovo`). Vendors have no login; the storefront is unchanged.
 
-- `/admin/vendors` (admins): create vendors, add dashboard users by email,
-  assign listings by SKU, preview a vendor's dashboard.
-- `/admin/products`: filter by owner, bulk "Assign owner", owner field on the
-  product editor and on new-product / CSV import forms.
-- `/vendor`: the vendor dashboard. A user whose sign-in email is listed in
-  `vendor_users` sees and edits only that vendor's listings (descriptions,
-  pack sizes, prices, stock, tags). Names, SKUs, categories, SEO and
-  visibility stay with staff.
+- `/admin/vendors` (admins): company name, purchasing email (+ CC), assign
+  listings by SKU. `/admin/products` has an owner filter, bulk "Assign owner",
+  and an owner field on the editor, new-product form and CSV import.
+- Vendor drafts: when a quote request, or a **paid** order, contains a vendor's
+  products, the sales payload gets one draft email per vendor
+  (`vendorRequests`: to, cc, subject, body, items). Drafts carry products,
+  quantities and destination country only — never the customer's identity.
+  They show on the admin quote/order pages with an "Open in email" button.
 
-Schema: `db/migrations/0006_vendors.sql`. The same DDL runs lazily from
-`lib/vendors/schema.ts` on first use if the migration has not been applied.
+### CRM webhook
+
+Set `CRM_WEBHOOK_URL` (and optionally `CRM_WEBHOOK_SECRET`) in Vercel. Every
+quote request and order is POSTed as JSON (`lib/crm/webhook-event.ts`):
+
+| Field | Meaning |
+| --- | --- |
+| `event` | `quote.received`, `order.created` or `order.paid` |
+| `customer`, `quote`, `order`, `product_details`, `notes`, `admin_url` | the request |
+| `has_vendor_requests`, `vendor_request_count` | branch on these in the CRM |
+| `vendor_email`, `vendor_cc`, `vendor_company`, `vendor_subject`, `vendor_body` | first vendor draft that has an email, flattened for simple automations |
+| `vendor_requests[]` | every vendor draft (`to`, `cc`, `subject`, `body`, `ready`, `items`) |
+
+Headers: `X-GlycoDepot-Event`, `X-GlycoDepot-Delivery` (`<id>:<version>`, use
+for de-duplication), `X-GlycoDepot-Timestamp`, and with a secret
+`X-GlycoDepot-Signature: sha256=HMAC_SHA256(secret, "<timestamp>.<body>")`.
+Posts go out right after capture and retry with backoff from the hourly sync.
+Enabling the webhook never replays quotes/orders saved before it existed.
+
+Schema: `db/migrations/0006_vendors.sql`; the same DDL runs lazily from
+`lib/vendors/schema.ts`, and webhook columns from `lib/crm/webhook.ts`.

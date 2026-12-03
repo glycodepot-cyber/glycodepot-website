@@ -7,8 +7,9 @@ import { createVendorAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminVendorsPage() {
+export default async function AdminVendorsPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   await requireAdmin();
+  const { error } = await searchParams;
   const vendors = await listVendors();
   const [owned] = await getDb()`SELECT count(*) FILTER (WHERE vendor_id IS NULL)::int AS admin_count FROM products`;
 
@@ -17,14 +18,17 @@ export default async function AdminVendorsPage() {
       <h1 className="text-3xl font-bold">Vendors</h1>
       <p className="mt-1 text-sm text-[var(--color-muted)]">
         Each listing belongs to one owner. GlycoDepot (admin) owns every product that existed before vendors;
-        new supplier listings are assigned to a vendor. Back office only — the storefront does not change.
+        new supplier listings are assigned to a vendor. When a quote request or paid order includes a vendor&apos;s
+        products, a draft email to that vendor is added to the admin record and sent to the CRM webhook.
+        Vendors have no login.
       </p>
+      {error ? <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-red-800">{error}</p> : null}
 
       <div className="mt-6 overflow-x-auto rounded-xl border bg-white">
         <table className="w-full text-left text-sm">
           <thead className="bg-[var(--color-surface)]">
             <tr>
-              {["Vendor", "Status", "Listings", "Visible", "Dashboard users", "Contact", ""].map((h) => (
+              {["Vendor", "Status", "Listings", "Visible", "Purchasing email", ""].map((h) => (
                 <th key={h} className="px-4 py-3">{h}</th>
               ))}
             </tr>
@@ -38,7 +42,7 @@ export default async function AdminVendorsPage() {
                   {Number(owned.admin_count).toLocaleString()}
                 </Link>
               </td>
-              <td className="px-4 py-3" colSpan={4}>Managed by staff</td>
+              <td className="px-4 py-3" colSpan={3}>No vendor email</td>
             </tr>
             {vendors.map((v) => (
               <tr key={v.id} className="border-t">
@@ -57,8 +61,9 @@ export default async function AdminVendorsPage() {
                   <Link className="text-[var(--color-brand)]" href={`/admin/products?vendor=${v.id}`}>{v.product_count}</Link>
                 </td>
                 <td className="px-4 py-3">{v.active_count}</td>
-                <td className="px-4 py-3">{v.user_count}</td>
-                <td className="px-4 py-3">{v.contact_email ?? "—"}</td>
+                <td className="px-4 py-3">
+                  {v.contact_email ?? <span className="font-semibold text-amber-700">Missing — drafts have no recipient</span>}
+                </td>
                 <td className="px-4 py-3">
                   <Link className="font-semibold text-[var(--color-brand)]" href={`/admin/vendors/${v.id}`}>Manage</Link>
                 </td>

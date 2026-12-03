@@ -9,6 +9,9 @@ import { GhlSalesClient, type SalesPayload } from "./client";
 import { MetisSalesClient, type MetisSyncResult } from "./metis";
 import { drainSalesNotifications } from "@/lib/email/sales-outbox";
 import { drainDraftEstimates } from "@/lib/crm/estimates";
+import { vendorDraftsFor } from "@/lib/vendors/requests";
+import { quoteReference } from "@/lib/vendors/drafts";
+import { drainCrmWebhook, crmWebhookEnabled, ensureWebhookColumns } from "./webhook";
 
 export function directSalesEnabled(): boolean {
   return process.env.GHL_DIRECT_ENABLED === "true";
@@ -19,9 +22,9 @@ export function metisSalesEnabled(): boolean {
   return Boolean(process.env.METIS_API_KEY?.trim());
 }
 
-/** True when any CRM delivery (MetisSuite or the legacy GoHighLevel path) is configured. */
+/** True when any CRM delivery (MetisSuite, the CRM webhook or the legacy GoHighLevel path) is configured. */
 export function salesSyncEnabled(): boolean {
-  return metisSalesEnabled() || directSalesEnabled();
+  return metisSalesEnabled() || directSalesEnabled() || crmWebhookEnabled();
 }
 
 // Defaults: the GlycoDepot MetisSuite "Sales" pipeline and its stages.
@@ -73,6 +76,7 @@ export function ensureSalesSchema(): Promise<void> {
         ADD COLUMN IF NOT EXISTS metis_lead_id text,
         ADD COLUMN IF NOT EXISTS metis_invoice_id text,
         ADD COLUMN IF NOT EXISTS metis_payment_recorded boolean NOT NULL DEFAULT false`;
+      await ensureWebhookColumns();
     }).catch((error: unknown) => {
       schemaReady = undefined;
       throw error;
@@ -132,6 +136,10 @@ export async function captureWebsiteQuote(request: QuoteRequest, files: Prepared
     minute: Math.floor(Date.now() / 60_000),
   })).digest("hex");
   const id = randomUUID();
+  const vendorRequests = await vendorDraftsFor(
+    items.map((item) => ({ productId: item.productId, name: item.name, sku: item.sku, quantity: item.quantity, requiresDryIce: item.requiresDryIce })),
+    { kind: "quote", reference: quoteReference(id), destinationCountry: customer.country },
+  );
   const payload: SalesPayload = {
     reference: id,
     kind: "quote",
@@ -151,6 +159,7 @@ export async function captureWebsiteQuote(request: QuoteRequest, files: Prepared
       request.meta?.googleAdsAdGroup ? `Google Ads ad group: ${request.meta.googleAdsAdGroup}` : undefined,
       request.meta?.gclid ? `Google Ads click ID: ${request.meta.gclid}` : undefined,
       request.meta?.landingPageUrl ? `Landing page: ${request.meta.landingPageUrl}` : undefined].filter(Boolean).join("\n"),
+    ...(vendorRequests.length ? { vendorRequests } : {}),
   };
   // Persist the request and its files atomically before confirming receipt.
   const rows = await sql`WITH stored AS (
@@ -193,7 +202,7 @@ function normalizeAddress(a: AnyAddress | null | undefined, fallbackName: string
 }
 
 export async function captureWebsiteOrder(orderId: string, paid = false): Promise<void> {
-  if (!directSalesEnabled() && !metisSalesEnabled()) return;
+  if (!salesSyncEnabled()) return;
   await ensureSalesSchema();
   const sql = getDb();
   const orders = await sql`SELECT id, order_number, customer_name, customer_email, subtotal_cents, shipping_cents, tax_cents,
@@ -205,11 +214,22 @@ export async function captureWebsiteOrder(orderId: string, paid = false): Promis
     stripe_payment_intent_id: string | null; updated_at: string };
   const order = (orders as OrderRow[])[0];
   if (!order) throw new Error("Website order was not found");
-  const items = await sql`SELECT name, sku, quantity, unit_price_cents FROM order_items WHERE order_id = ${orderId}::uuid ORDER BY id`;
-  const lines = items as Array<{ name: string; sku: string | null; quantity: number; unit_price_cents: number }>;
+  const items = await sql`SELECT i.product_id, i.name, i.sku, i.quantity, i.unit_price_cents,
+      coalesce(p.tags, '{}') AS tags
+    FROM order_items i LEFT JOIN products p ON p.id = i.product_id
+    WHERE i.order_id = ${orderId}::uuid ORDER BY i.id`;
+  const lines = items as Array<{ product_id: string | null; name: string; sku: string | null; quantity: number; unit_price_cents: number; tags: string[] }>;
   const shipping = normalizeAddress(order.shipping_address, order.customer_name);
   const billing = order.billing_address ? normalizeAddress(order.billing_address, order.customer_name) : { ...shipping };
   const isPaid = paid || order.status === "paid";
+  // Vendors are only asked to supply once the customer has paid.
+  const vendorRequests = isPaid
+    ? await vendorDraftsFor(
+        lines.map((i) => ({ productId: i.product_id, name: i.name, sku: i.sku, quantity: i.quantity,
+          requiresDryIce: (i.tags ?? []).some((tag) => /dry.?ice/i.test(tag)) })),
+        { kind: "order", reference: order.order_number ? `#${order.order_number}` : order.id.slice(0, 8).toUpperCase(), destinationCountry: shipping.country },
+      )
+    : [];
   const payload: SalesPayload = {
     reference: order.id,
     kind: "order",
@@ -233,6 +253,7 @@ export async function captureWebsiteOrder(orderId: string, paid = false): Promis
       paymentReference: order.stripe_payment_intent_id ?? undefined,
       paidAt: isPaid ? new Date(order.updated_at).toISOString() : undefined,
     },
+    ...(vendorRequests.length ? { vendorRequests } : {}),
   };
   // A late checkout event must never overwrite a verified paid event. Repeated
   // Stripe notifications with the same paid state do not enqueue more work.
@@ -260,10 +281,19 @@ async function requeueRecentOrders(syncFrom: string | undefined) {
 }
 
 export async function drainWebsiteSales(limit = 3) {
-  if (metisSalesEnabled()) return drainToMetis(limit);
+  // The CRM webhook runs alongside MetisSuite / GHL delivery and never blocks it.
+  let webhook: Awaited<ReturnType<typeof drainCrmWebhook>> | undefined;
+  if (crmWebhookEnabled()) {
+    try { webhook = await drainCrmWebhook(); }
+    catch { console.error("[webhook] CRM webhook delivery is pending"); }
+  }
+  if (metisSalesEnabled()) return { ...(await drainToMetis(limit)), webhook };
   const token = process.env.GHL_API_TOKEN;
   const locationId = process.env.GHL_LOCATION_ID;
-  if (!directSalesEnabled() || !token || !locationId) throw new Error("Direct GHL sales connection is not configured");
+  if (!directSalesEnabled() || !token || !locationId) {
+    if (webhook) return { webhook };
+    throw new Error("Direct GHL sales connection is not configured");
+  }
   await ensureSalesSchema();
   const sql = getDb();
   await requeueRecentOrders(process.env.GHL_SYNC_FROM_AT);
@@ -301,7 +331,7 @@ export async function drainWebsiteSales(limit = 3) {
   let estimatesCreated = 0;
   try { estimatesCreated = await drainDraftEstimates(); }
   catch { console.error("[ghl] Draft estimate delivery is pending"); }
-  return { delivered, failed, ...emailResult, estimatesCreated };
+  return { delivered, failed, ...emailResult, estimatesCreated, webhook };
 }
 
 /**

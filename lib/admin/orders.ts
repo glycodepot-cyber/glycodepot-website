@@ -12,7 +12,7 @@ export type AdminOrder = {
  item_count?:number;
 };
 export type AdminOrderItem={id:number;name:string;sku:string|null;quantity:number;unit_price_cents:number;line_total_cents:number};
-export type AdminQuote={id:string;payload:SalesPayload;created_at:string;version:number;delivered_version:number;ghl_opportunity_id:string|null};
+export type AdminQuote={id:string;payload:SalesPayload;created_at:string;version:number;delivered_version:number;ghl_opportunity_id:string|null;webhook_delivered_version?:number;webhook_error?:string|null};
 const PAGE_SIZE=25;
 export async function listAdminOrders(search='',status='',page=1){
  await requireAdmin();const sql=getDb();const q=`%${search.trim().replace(/^#(?=\d)/,'')}%`;const offset=(Math.max(1,page)-1)*PAGE_SIZE;
@@ -31,10 +31,10 @@ export async function getAdminOrder(id:string){
  const [orders,items,sales]=await Promise.all([
   sql`SELECT * FROM orders WHERE id=${id}::uuid`,
   sql`SELECT id,name,sku,quantity,unit_price_cents,line_total_cents FROM order_items WHERE order_id=${id}::uuid ORDER BY id`,
-  sql`SELECT version,delivered_version,ghl_opportunity_id FROM website_sales_requests WHERE source_key=${'order:'+id}`,
+  sql`SELECT version,delivered_version,ghl_opportunity_id,payload,webhook_delivered_version,webhook_error FROM website_sales_requests WHERE source_key=${'order:'+id}`,
  ]);
  if(!orders[0])return null;
- return {order:orders[0] as AdminOrder,items:items as AdminOrderItem[],crm:sales[0] as {version:number;delivered_version:number;ghl_opportunity_id:string|null}|undefined};
+ return {order:orders[0] as AdminOrder,items:items as AdminOrderItem[],crm:sales[0] as {version:number;delivered_version:number;ghl_opportunity_id:string|null;payload:SalesPayload;webhook_delivered_version:number;webhook_error:string|null}|undefined};
 }
 export async function listAdminQuotes(search='',page=1){
  await requireAdmin();await ensureSalesSchema();const sql=getDb();const q=`%${search.trim()}%`;const empty=search.trim()==='';const offset=(Math.max(1,page)-1)*PAGE_SIZE;
@@ -49,7 +49,7 @@ export async function listAdminQuotes(search='',page=1){
 export async function getAdminQuote(id:string){
  await requireAdmin();if(!isOrderId(id))return null;await ensureSalesSchema();const sql=getDb();
  const [rows,files]=await Promise.all([
-  sql`SELECT id,payload,created_at,version,delivered_version,ghl_opportunity_id FROM website_sales_requests WHERE id=${id}::uuid AND payload->>'kind'='quote'`,
+  sql`SELECT id,payload,created_at,version,delivered_version,ghl_opportunity_id,webhook_delivered_version,webhook_error FROM website_sales_requests WHERE id=${id}::uuid AND payload->>'kind'='quote'`,
   sql`SELECT id,filename,size_bytes FROM website_quote_files WHERE request_id=${id}::uuid ORDER BY position`,
  ]);
  return rows[0]?{quote:rows[0] as AdminQuote,files:files as Array<{id:string;filename:string;size_bytes:number}>}:null;

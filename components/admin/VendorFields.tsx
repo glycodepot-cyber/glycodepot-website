@@ -9,7 +9,7 @@ export function VendorFields({ vendor }: { vendor?: Vendor | null }) {
     <div className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-semibold">
-          Display name
+          Company name
           <input required name="name" defaultValue={v?.name ?? ""} className={input} />
         </label>
         <label className="text-sm font-semibold">
@@ -21,8 +21,12 @@ export function VendorFields({ vendor }: { vendor?: Vendor | null }) {
           <input name="contactName" defaultValue={v?.contact_name ?? ""} className={input} />
         </label>
         <label className="text-sm font-semibold">
-          Contact email
+          Purchasing email <span className="font-normal text-[var(--color-muted)]">(draft &ldquo;To&rdquo;)</span>
           <input type="email" name="contactEmail" defaultValue={v?.contact_email ?? ""} className={input} />
+        </label>
+        <label className="text-sm font-semibold sm:col-span-2">
+          CC emails <span className="font-normal text-[var(--color-muted)]">(optional, comma-separated)</span>
+          <input name="ccEmails" defaultValue={v?.cc_emails ?? ""} className={input} />
         </label>
         <label className="text-sm font-semibold">
           Phone
@@ -40,7 +44,7 @@ export function VendorFields({ vendor }: { vendor?: Vendor | null }) {
           Status
           <select name="status" defaultValue={v?.status ?? "active"} className={input}>
             <option value="active">Active</option>
-            <option value="paused">Paused (dashboard locked)</option>
+            <option value="paused">Paused (no vendor drafts)</option>
           </select>
         </label>
       </div>

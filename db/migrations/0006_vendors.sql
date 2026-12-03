@@ -1,21 +1,20 @@
--- Multivendor back office.
+-- Vendors (admin-only back office).
 --
--- A vendor owns product listings for back-office management only: the
--- storefront does not change and still sells everything as GlycoDepot.
+--   vendors            one row per supplier, with the company name and the
+--                      purchasing email that vendor drafts are addressed to.
+--   products.vendor_id owner of the listing. NULL = GlycoDepot (admin).
+--                      Every product that existed before this migration stays
+--                      NULL; new supplier listings are assigned a vendor.
 --
---   vendors          one row per supplier (e.g. GlycoNovo Technologies)
---   vendor_users     sign-in emails allowed into that vendor's dashboard
---                    (/vendor). Sign-in itself is Clerk, same as admin.
---   products.vendor_id
---                    owner of the listing. NULL = GlycoDepot (admin-owned).
---                    Every product that existed before this migration stays
---                    NULL; new supplier listings are assigned a vendor.
+-- Vendors have no login. When a quote request or a paid order contains a
+-- vendor's products, the sales payload carries a ready-to-send draft email to
+-- that vendor, and the CRM webhook delivers it so the CRM automation sends it.
 --
--- products.vendor (free text) is kept as-is: it is the supplier label used by
--- the XLSX import/export and is not the ownership link.
+-- products.vendor (free text) is kept: it is the supplier label used by the
+-- XLSX import/export, not the ownership link.
 --
--- Idempotent. The same statements also run lazily from
--- lib/vendors/schema.ts, so a deploy works before this file is applied.
+-- Idempotent. The same statements run lazily from lib/vendors/schema.ts, so a
+-- deploy works before this file is applied.
 
 BEGIN;
 
@@ -26,6 +25,7 @@ CREATE TABLE IF NOT EXISTS vendors (
   legal_name text,
   contact_name text,
   contact_email text,
+  cc_emails text,
   phone text,
   website text,
   country text,
@@ -35,18 +35,8 @@ CREATE TABLE IF NOT EXISTS vendors (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS vendor_users (
-  email text PRIMARY KEY,
-  vendor_id text NOT NULL REFERENCES vendors(id) ON DELETE CASCADE,
-  name text,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE INDEX IF NOT EXISTS vendor_users_vendor_idx ON vendor_users(vendor_id);
-
 ALTER TABLE products
-  ADD COLUMN IF NOT EXISTS vendor_id text REFERENCES vendors(id) ON DELETE SET NULL,
-  ADD COLUMN IF NOT EXISTS vendor_updated_at timestamptz;
+  ADD COLUMN IF NOT EXISTS vendor_id text REFERENCES vendors(id) ON DELETE SET NULL;
 
 CREATE INDEX IF NOT EXISTS products_vendor_idx ON products(vendor_id);
 

@@ -41,7 +41,7 @@ export async function getAdminProduct(id:string) {
   const sql=getDb(); const [products,categories,selectedCategories,variants]=await Promise.all([
     sql`SELECT id,name,slug,sku,short_description,description,unit,price_cents,compare_at_price_cents,stock_quantity,
       is_rfq,is_active,tags,attributes,primary_category_id,badge,is_featured,is_hot,seo_title,seo_description,
-      focus_keyword,canonical_url,vendor_id,vendor_updated_at FROM products WHERE id=${id} LIMIT 1`, listAdminCategories(),
+      focus_keyword,canonical_url,vendor_id FROM products WHERE id=${id} LIMIT 1`, listAdminCategories(),
     sql`SELECT category_id FROM product_categories WHERE product_id=${id}`,
     sql`SELECT id,sku,name,price_cents,compare_at_price_cents,stock_quantity,is_active,attributes FROM product_variants WHERE product_id=${id} ORDER BY name,id`,
   ]); return products[0]?{product:products[0],categories,selectedCategories,variants}:null;

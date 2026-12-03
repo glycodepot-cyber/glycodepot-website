@@ -1,3 +1,5 @@
+import type { VendorDraft } from "../vendors/drafts";
+
 export type SalesPayload = {
   reference: string;
   kind: "quote" | "order";
@@ -26,6 +28,8 @@ export type SalesPayload = {
     paymentReference?: string;
     paidAt?: string;
   };
+  /** Draft emails to vendors whose products are in this quote / paid order. */
+  vendorRequests?: VendorDraft[];
 };
 
 export type QuoteAddress = {name:string;company?:string;address1:string;city:string;state:string;postal:string;country:string;phone?:string};
