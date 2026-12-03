@@ -111,3 +111,63 @@ never trusted. Leave `CHECKOUT_PROVIDER=bysonhub` until these values exist.
 - CSP lives in `next.config.ts`. It must allow Clerk's custom domains and
   `worker-src 'self' blob:` — Cloudflare Turnstile spawns its bot-check worker
   from a `blob:` URL, and without it sign-up silently fails.
+
+## Vendors (admin-only back office)
+
+Every product has an owner: `products.vendor_id` → `vendors`. `NULL` means
+GlycoDepot (admin); all products that existed before vendors stay that way.
+New supplier listings are assigned to a vendor (GlycoNovo is seeded as
+`vnd_glyconovo`). Vendors have no login; the storefront is unchanged.
+
+- `/admin/vendors` (admins): company name, purchasing email (+ CC), assign
+  listings by SKU. `/admin/products` has an owner filter, bulk "Assign owner",
+  and an owner field on the editor, new-product form and CSV import.
+- Vendor drafts: when a quote request, or a **paid** order, contains a vendor's
+  products, the sales payload gets one draft email per vendor
+  (`vendorRequests`: to, cc, subject, body, items). Drafts carry products,
+  quantities and destination country only — never the customer's identity.
+  They show on the admin quote/order pages with an "Open in email" button.
+
+### CRM webhook
+
+Set `CRM_WEBHOOK_URL` (and optionally `CRM_WEBHOOK_SECRET`) in Vercel. Every
+quote request and order is POSTed as JSON (`lib/crm/webhook-event.ts`):
+
+| Field | Meaning |
+| --- | --- |
+| `event` | `quote.received` or `order.paid` (unpaid checkouts are never sent as orders) |
+| `customer`, `quote`, `order`, `product_details`, `notes`, `admin_url` | the request |
+| `has_vendor_requests`, `vendor_request_count` | branch on these in the CRM |
+| `vendor_email`, `vendor_cc`, `vendor_company`, `vendor_subject`, `vendor_body` | first vendor draft that has an email, flattened for simple automations |
+| `vendor_requests[]` | every vendor draft (`to`, `cc`, `subject`, `body`, `ready`, `items`) |
+
+Headers: `X-GlycoDepot-Event`, `X-GlycoDepot-Delivery` (`<id>:<version>`, use
+for de-duplication), `X-GlycoDepot-Timestamp`, and with a secret
+`X-GlycoDepot-Signature: sha256=HMAC_SHA256(secret, "<timestamp>.<body>")`.
+Posts go out right after capture and retry with backoff from the hourly sync.
+Enabling the webhook never replays quotes/orders saved before it existed.
+
+Schema: `db/migrations/0006_vendors.sql`; the same DDL runs lazily from
+`lib/vendors/schema.ts`, and webhook columns from `lib/crm/webhook.ts`.
+
+## Checkout: paid-only orders and abandoned checkouts
+
+- Starting checkout creates a **checkout** (ref `GD-CO-XXXXXXXX`), not an order.
+  It gets an order number (#10010, …), appears under Admin → Orders, joins the
+  customer's order history and reaches the CRM **only when Stripe confirms
+  payment** (webhook, success page, or the sweep below — whichever is first).
+- Going back and continuing again reuses the same checkout and payment
+  (no duplicate orders).
+- Every 15 minutes (`/api/ghl/sync` cron) checkouts unpaid for 30+ minutes
+  (last 7 days) are checked with Stripe: a missed payment becomes a paid order;
+  a checkout replaced by a newer one from the same email is marked
+  *superseded*; the rest become **abandoned**.
+- Each abandoned checkout is sent once to `CRM_WEBHOOK_URL` as
+  `checkout.abandoned` (customer, cart, total, `recovery_url`,
+  `followup_subject`, `followup_body`) and emailed to the sales inbox.
+- `recovery_url` (`/checkout/resume/<id>?t=…`, valid 30 days, signed with
+  `CHECKOUT_RECOVERY_SECRET` or `STRIPE_WEBHOOK_SECRET`) opens the payment form
+  for that exact checkout. If they pay, the order is flagged *Recovered*.
+- Admin → Orders has **Paid orders** and **Abandoned checkouts** tabs; the
+  abandoned tab shows follow-up status, whether the link was opened, and the
+  link itself.

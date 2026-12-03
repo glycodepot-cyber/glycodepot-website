@@ -8,6 +8,7 @@ import {
   updateAdminProduct,
   updateAdminVariants,
 } from "@/lib/admin/catalog";
+import { assignProductsToVendor } from "@/lib/vendors/store";
 
 function cents(value: FormDataEntryValue | null): number | null {
   const text = String(value ?? "").trim();
@@ -65,6 +66,9 @@ export async function saveProduct(formData: FormData) {
     focusKeyword: String(formData.get("focusKeyword") ?? "").trim(),
     canonicalUrl: String(formData.get("canonicalUrl") ?? "").trim(),
   });
+  if (formData.has("vendorId")) {
+    await assignProductsToVendor([id], String(formData.get("vendorId") ?? "") || null);
+  }
   const variantIds = formData.getAll("variantId").map(String);
   await updateAdminVariants(
     id,
@@ -93,7 +97,11 @@ export async function bulkUpdateProducts(formData: FormData) {
   await requireStaff();
   const ids = formData.getAll("productIds").map(String).filter(Boolean);
   const action = String(formData.get("bulkAction") ?? "");
-  if (ids.length && action) await applyBulkProductAction(ids, action);
+  if (ids.length && action.startsWith("vendor:")) {
+    await assignProductsToVendor(ids, action.slice("vendor:".length));
+  } else if (ids.length && action) {
+    await applyBulkProductAction(ids, action);
+  }
   revalidatePath("/products");
   revalidatePath("/admin/products");
   redirect("/admin/products?updated=1");

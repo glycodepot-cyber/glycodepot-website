@@ -4,16 +4,8 @@ import "server-only";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
 import { getStripe, isStripeConfigured } from "./stripe";
 import { hasDryIceTag, shippingFeeCents } from "./shipping";
-import { after } from "next/server";
-import { captureWebsiteOrder, salesSyncEnabled, drainWebsiteSales } from "@/lib/crm/sales";
-
-function scheduleOrderSync(orderId: string) {
-  if (!salesSyncEnabled()) return;
-  after(async () => {
-    try { await captureWebsiteOrder(orderId); await drainWebsiteSales(); }
-    catch { console.error("[ghl] Order is saved; CRM delivery is pending"); }
-  });
-}
+import { createHash } from "node:crypto";
+import { checkoutRef } from "./checkout-ref";
 
 type Address = { firstName:string; lastName:string; company?:string; address1:string; city:string; state:string; postal:string; country:string };
 
@@ -43,7 +35,13 @@ type PriceRow = {
 };
 
 let schemaReady: Promise<void> | null = null;
-function ensureOrderSchema() {
+/**
+ * Order numbers (#10001, #10002, ...) are assigned only when an order is paid
+ * (see lib/payments/paid.ts). Before that the row is a checkout, identified by
+ * its checkout reference (GD-CO-XXXXXXXX), and is followed up as an abandoned
+ * checkout if it is never paid.
+ */
+export function ensureOrderSchema() {
   if (schemaReady) return schemaReady;
   const sql=getDb();
   schemaReady=(async()=>{
@@ -51,12 +49,34 @@ function ensureOrderSchema() {
     await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS order_number bigint`;
     await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS billing_address jsonb NOT NULL DEFAULT '{}'`;
     await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS requires_dry_ice boolean NOT NULL DEFAULT false`;
-    await sql`ALTER TABLE orders ALTER COLUMN order_number SET DEFAULT nextval('glycodepot_order_number_seq')`;
-    await sql`UPDATE orders SET order_number=nextval('glycodepot_order_number_seq') WHERE order_number IS NULL`;
+    await sql`ALTER TABLE orders ALTER COLUMN order_number DROP DEFAULT`;
     await sql`CREATE UNIQUE INDEX IF NOT EXISTS orders_order_number_idx ON orders(order_number)`;
-  })();
+    const [state] = await sql`SELECT EXISTS (SELECT 1 FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'recovery_attempts') AS present`;
+    if (!state?.present) {
+      await sql`ALTER TABLE orders
+        ADD COLUMN IF NOT EXISTS checkout_fingerprint text,
+        ADD COLUMN IF NOT EXISTS customer_phone text,
+        ADD COLUMN IF NOT EXISTS abandoned_at timestamptz,
+        ADD COLUMN IF NOT EXISTS recovered_at timestamptz,
+        ADD COLUMN IF NOT EXISTS recovery_notified_at timestamptz,
+        ADD COLUMN IF NOT EXISTS recovery_clicked_at timestamptz,
+        ADD COLUMN IF NOT EXISTS recovery_attempts integer NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS recovery_next_at timestamptz,
+        ADD COLUMN IF NOT EXISTS recovery_error text`;
+      await sql`CREATE INDEX IF NOT EXISTS orders_status_created_idx ON orders(status, created_at)`;
+      await sql`CREATE INDEX IF NOT EXISTS orders_checkout_fingerprint_idx ON orders(checkout_fingerprint)`;
+    }
+  })().catch((error) => { schemaReady = null; throw error; });
   return schemaReady;
 }
+
+/** Same customer, cart, addresses and total → same checkout (no duplicate orders on "Back"). */
+function checkoutFingerprint(parts: unknown): string {
+  return createHash("sha256").update(JSON.stringify(parts)).digest("hex");
+}
+
+const REUSABLE_INTENT = new Set(["requires_payment_method", "requires_confirmation", "requires_action"]);
 
 export function isInternalCheckoutEnabled(): boolean {
   return process.env.CHECKOUT_PROVIDER === "stripe";
@@ -66,7 +86,7 @@ export async function prepareInternalPayment(
   customer: Customer,
   items: CheckoutItem[],
   idempotencyKey: string,
-): Promise<{ orderId: string; orderNumber: string; clientSecret: string; subtotal: number; shipping: number; total: number; requiresDryIce: boolean }> {
+): Promise<{ orderId: string; checkoutRef: string; clientSecret: string; subtotal: number; shipping: number; total: number; requiresDryIce: boolean }> {
   if (!isDatabaseConfigured() || !isStripeConfigured()) {
     throw new Error("Internal checkout is not fully configured.");
   }
@@ -117,15 +137,49 @@ export async function prepareInternalPayment(
   const totalCents = subtotalCents + shippingCents;
   const shippingAddress = customer.shippingAddress ?? { line1:customer.address1, postal:customer.postal_code??"", country };
   const billingAddress = customer.billingAddress ?? shippingAddress;
+  const email = customer.email.trim().toLowerCase();
+  const fingerprint = checkoutFingerprint({
+    email,
+    items: priced.map((i) => [i.product_id, i.variant_id, i.quantity, i.unit_price_cents]).sort(),
+    shippingAddress,
+    billingAddress,
+    totalCents,
+  });
+  const summary = {
+    subtotal: subtotalCents / 100,
+    shipping: shippingCents / 100,
+    total: totalCents / 100,
+    requiresDryIce,
+  };
+
+  // Reuse the open checkout when the customer goes back and continues again.
+  const open = await sql`SELECT id, stripe_payment_intent_id FROM orders
+    WHERE checkout_fingerprint = ${fingerprint} AND status IN ('pending_payment', 'payment_failed', 'abandoned')
+      AND stripe_payment_intent_id IS NOT NULL AND created_at > now() - interval '24 hours'
+    ORDER BY created_at DESC LIMIT 1`;
+  if (open[0]) {
+    try {
+      const intent = await getStripe().paymentIntents.retrieve(String(open[0].stripe_payment_intent_id));
+      if (REUSABLE_INTENT.has(intent.status) && intent.amount === totalCents && intent.client_secret) {
+        const orderId = String(open[0].id);
+        await sql`UPDATE orders SET status = 'pending_payment', abandoned_at = NULL, updated_at = now()
+          WHERE id = ${orderId}::uuid AND recovery_notified_at IS NULL`;
+        return { orderId, checkoutRef: checkoutRef(orderId), clientSecret: intent.client_secret, ...summary };
+      }
+    } catch {
+      // Fall through and start a fresh checkout.
+    }
+  }
+
   const orders = await sql`INSERT INTO orders
-    (customer_email, customer_name, status, subtotal_cents, shipping_cents, total_cents, currency, shipping_address, billing_address, requires_dry_ice)
-    VALUES (${customer.email.trim().toLowerCase()}, ${customer.name.trim()}, 'pending_payment',
+    (customer_email, customer_name, customer_phone, status, subtotal_cents, shipping_cents, total_cents, currency,
+     shipping_address, billing_address, requires_dry_ice, checkout_fingerprint)
+    VALUES (${email}, ${customer.name.trim()}, ${customer.phone?.trim() || null}, 'pending_payment',
       ${subtotalCents}, ${shippingCents}, ${totalCents}, 'USD', ${JSON.stringify({...shippingAddress,phone:customer.phone})}::jsonb,
-      ${JSON.stringify(billingAddress)}::jsonb, ${requiresDryIce})
-    RETURNING id, order_number`;
-  const created = (orders as unknown as Array<{ id:string; order_number:string }>)[0];
-  const orderId = String(created.id);
-  const orderNumber = String(created.order_number);
+      ${JSON.stringify(billingAddress)}::jsonb, ${requiresDryIce}, ${fingerprint})
+    RETURNING id`;
+  const orderId = String((orders as unknown as Array<{ id:string }>)[0].id);
+  const ref = checkoutRef(orderId);
 
   for (const item of priced) {
     await sql`INSERT INTO order_items
@@ -140,25 +194,16 @@ export async function prepareInternalPayment(
         amount: totalCents,
         currency: "usd",
         automatic_payment_methods: { enabled: true },
-        receipt_email: customer.email.trim().toLowerCase(),
-        description: `GlycoDepot order ${orderNumber}`,
-        metadata: { orderId, orderNumber },
+        receipt_email: email,
+        description: `GlycoDepot checkout ${ref}`,
+        metadata: { orderId, checkoutRef: ref },
       },
-      { idempotencyKey },
+      { idempotencyKey: `${idempotencyKey}:${orderId}` },
     );
     if (!intent.client_secret) throw new Error("Stripe did not return a payment secret.");
     await sql`UPDATE orders SET stripe_payment_intent_id = ${intent.id}, updated_at = now()
               WHERE id = ${orderId}::uuid`;
-    scheduleOrderSync(orderId);
-    return {
-      orderId,
-      orderNumber,
-      clientSecret: intent.client_secret,
-      subtotal: subtotalCents / 100,
-      shipping: shippingCents / 100,
-      total: totalCents / 100,
-      requiresDryIce,
-    };
+    return { orderId, checkoutRef: ref, clientSecret: intent.client_secret, ...summary };
   } catch (error) {
     await sql`UPDATE orders SET status = 'checkout_failed', updated_at = now()
               WHERE id = ${orderId}::uuid`;
@@ -261,7 +306,6 @@ export async function createInternalCheckout(
     if (!session.url) throw new Error("Stripe did not return a checkout URL.");
     await sql`UPDATE orders SET stripe_checkout_session_id = ${session.id}, updated_at = now()
               WHERE id = ${orderId}::uuid`;
-    scheduleOrderSync(orderId);
     return {
       orderId,
       paymentLink: session.url,
