@@ -42,6 +42,21 @@ export function productChemistry(product: Product) {
 }
 
 /** Specification rows shown on the page and in Product structured data. */
+/**
+ * Attribute keys that exist for admin and supplier work but must never reach a
+ * customer-facing page or its structured data. The supplier catalog number is
+ * read from this attribute when GlycoDepot drafts a supplier enquiry
+ * (lib/vendors/store.ts), so it stays in the database and is filtered here.
+ */
+const INTERNAL_ATTRIBUTE_KEYS = new Set(["supplier catalog number"]);
+
+function publicAttributes(attributes: Record<string, string> | undefined): Record<string, string> {
+  if (!attributes) return {};
+  return Object.fromEntries(
+    Object.entries(attributes).filter(([key]) => !INTERNAL_ATTRIBUTE_KEYS.has(key.trim().toLowerCase())),
+  );
+}
+
 export function productSpecs(product: Product): Record<string, string> {
   const cas = productCasNumber(product);
   const chemistry = chemistryForCas(cas);
@@ -53,7 +68,7 @@ export function productSpecs(product: Product): Record<string, string> {
           "Molecular weight": `${chemistry.molecularWeight} g/mol`,
         }
       : {}),
-    ...product.attributes,
+    ...publicAttributes(product.attributes),
     // SKU goes last: the structured data already carries it as its own `sku`
     // field, so it need not lead the property list.
     ...(product.sku ? { SKU: product.sku } : {}),
