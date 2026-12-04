@@ -9,7 +9,7 @@ import {
   GoogleTagManagerNoScript,
 } from "@/components/analytics/GoogleTagManager";
 import { AttributionCapture } from "@/components/analytics/AttributionCapture";
-import { GoogleAds } from "@/components/analytics/GoogleAds";
+import { CheckoutUrlCleanup } from "@/components/analytics/GoogleAds";
 import "./globals.css";
 
 const jost = Jost({
@@ -105,7 +105,7 @@ export default function RootLayout({
           data-stid="988eaf4c-68f3-47b8-90a3-9fd5c0143bcb"
         />
       </head>
-      <GoogleAds />
+      <CheckoutUrlCleanup />
       <GoogleTagManager />
       <body className="min-h-full flex flex-col font-sans">
         <noscript>

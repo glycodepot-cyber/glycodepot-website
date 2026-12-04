@@ -2,7 +2,7 @@
  * GTM dataLayer bridge.
  *
  * Every conversion the SOW (§4.1) needs is pushed here as a named event.
- * GTM (once the container in NEXT_PUBLIC_GTM_ID is configured) listens for
+ * GTM (the container in NEXT_PUBLIC_GTM_ID, GTM-PZ87BD3K) listens for
  * these event names and forwards them to Google Ads / GA4. The website's job
  * is only to *emit* the events with clean data; the routing lives in GTM so
  * marketing can retarget tags without a redeploy.
@@ -11,14 +11,7 @@
  */
 
 import { getAttribution } from "./utm";
-import {
-  trackAdsConversion,
-  newEventId,
-  QUOTE_CONVERSION,
-  PURCHASE_CONVERSION,
-  ADD_TO_CART_CONVERSION,
-  ADD_TO_QUOTE_CONVERSION,
-} from "./googleAds";
+import { newEventId } from "./googleAds";
 
 export type GtmEventName =
   | "RFQ_Submit"
@@ -68,11 +61,10 @@ export function trackRfqSubmit(input: {
     rfq_item_count: input.itemCount,
     product_categories: input.categories,
     bh_quote_id: input.bhQuoteId,
+    // De-duplication key for the Google Ads lead conversion in GTM. No value:
+    // an RFQ's worth is unknown, so the conversion action's default applies.
+    transaction_id: input.requestId,
   });
-  // No value: an RFQ's worth is not known at submission, so Google Ads applies
-  // the conversion action's own fallback. Passing 0 here booked every lead as
-  // worthless to Smart Bidding.
-  trackAdsConversion(QUOTE_CONVERSION, input.requestId);
 }
 
 /** §4.1 Purchase — order confirmed. */
@@ -88,7 +80,6 @@ export function trackPurchase(input: {
     currency: input.currency ?? "USD",
     item_count: input.itemCount,
   });
-  trackAdsConversion(PURCHASE_CONVERSION, input.orderId, input.value, input.currency ?? "USD");
 }
 
 /** §4.1 High_Intent_Visit — >60s on a product page (GA4 audience). */
@@ -122,15 +113,13 @@ function addItemPayload(input: AddItemInput) {
 /** Add_To_Cart — a stocked item added to the checkout cart. Also a Primary
  * Google Ads micro-conversion ("Add to cart for GlycoDepot", fixed $5). */
 export function trackAddToCart(input: AddItemInput): void {
-  pushEvent("Add_To_Cart", addItemPayload(input));
-  trackAdsConversion(ADD_TO_CART_CONVERSION, newEventId("cart"));
+  pushEvent("Add_To_Cart", { ...addItemPayload(input), transaction_id: newEventId("cart") });
 }
 
 /** Add_To_Quote — a quote-only product added to the RFQ list. Also a Primary
  * Google Ads micro-conversion ("Add to quote list", fixed $5). */
 export function trackAddToQuote(input: AddItemInput): void {
-  pushEvent("Add_To_Quote", addItemPayload(input));
-  trackAdsConversion(ADD_TO_QUOTE_CONVERSION, newEventId("quote-item"));
+  pushEvent("Add_To_Quote", { ...addItemPayload(input), transaction_id: newEventId("quote-item") });
 }
 
 /** §4.1 Quote_Page_View — /quote-request viewed (GA4 micro-conversion). */
