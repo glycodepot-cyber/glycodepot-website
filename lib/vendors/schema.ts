@@ -13,10 +13,14 @@ async function createSchema(): Promise<void> {
   const sql = getDb();
   // ALTER TABLE locks products even when nothing changes, so check first and
   // only run DDL on a database that is actually missing the vendor schema.
+  // The check also covers columns added after the first version of the table
+  // (an early preview build created vendors without cc_emails).
   const [state] = await sql`SELECT to_regclass('public.vendors') IS NOT NULL AS has_vendors,
     EXISTS (SELECT 1 FROM information_schema.columns
-            WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'vendor_id') AS has_column`;
-  if (state?.has_vendors && state?.has_column) return;
+            WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'vendor_id') AS has_column,
+    EXISTS (SELECT 1 FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = 'vendors' AND column_name = 'cc_emails') AS has_cc`;
+  if (state?.has_vendors && state?.has_column && state?.has_cc) return;
   await sql`CREATE TABLE IF NOT EXISTS vendors (
     id text PRIMARY KEY,
     slug text NOT NULL UNIQUE,
@@ -33,6 +37,15 @@ async function createSchema(): Promise<void> {
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now()
   )`;
+  await sql`ALTER TABLE vendors
+    ADD COLUMN IF NOT EXISTS legal_name text,
+    ADD COLUMN IF NOT EXISTS contact_name text,
+    ADD COLUMN IF NOT EXISTS contact_email text,
+    ADD COLUMN IF NOT EXISTS cc_emails text,
+    ADD COLUMN IF NOT EXISTS phone text,
+    ADD COLUMN IF NOT EXISTS website text,
+    ADD COLUMN IF NOT EXISTS country text,
+    ADD COLUMN IF NOT EXISTS notes text`;
   await sql`ALTER TABLE products
     ADD COLUMN IF NOT EXISTS vendor_id text REFERENCES vendors(id) ON DELETE SET NULL`;
   await sql`CREATE INDEX IF NOT EXISTS products_vendor_idx ON products(vendor_id)`;
