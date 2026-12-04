@@ -35,6 +35,9 @@ CREATE TABLE IF NOT EXISTS vendors (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- Columns added after the first version of the table.
+ALTER TABLE vendors ADD COLUMN IF NOT EXISTS cc_emails text;
+
 ALTER TABLE products
   ADD COLUMN IF NOT EXISTS vendor_id text REFERENCES vendors(id) ON DELETE SET NULL;
 

@@ -43,8 +43,9 @@ export async function vendorDraftsFor(lines: SoldLine[], ctx: DraftContext): Pro
       });
     }
     return buildVendorDrafts(vendorLines, ctx);
-  } catch {
-    console.error("[vendors] Vendor drafts could not be prepared");
+  } catch (error) {
+    // Database/driver messages only; they carry no customer data.
+    console.error("[vendors] Vendor drafts could not be prepared:", error instanceof Error ? error.message.slice(0, 200) : "unknown error");
     return [];
   }
 }
