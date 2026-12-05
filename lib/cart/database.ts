@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { getDb } from "@/lib/db";
 import { cleanCatalogLabel } from "@/lib/api/bysonhub-map";
+import { customerAttributes } from "@/lib/seo/product-text";
 import type { Category, Product, ProductVariant } from "./types";
 
 type CategoryRow = {
@@ -174,7 +175,9 @@ const loadDatabaseCatalogUncached = async (): Promise<CatalogResult> => {
         seoDescription: row.seo_description ?? undefined,
         focusKeyword: row.focus_keyword ?? undefined,
         canonicalUrl: row.canonical_url ?? undefined,
-        attributes: row.attributes ?? (row.sku ? { SKU: row.sku } : undefined),
+        // Internal attributes (supplier catalog number) stay in the database:
+        // this object is serialised into the page payload.
+        attributes: customerAttributes(row.attributes ?? undefined) ?? (row.sku ? { SKU: row.sku } : undefined),
       };
     });
 
