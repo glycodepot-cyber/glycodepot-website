@@ -34,15 +34,11 @@ function describe(error) {
 
 export async function attachRepoImages(sql) {
   const entries = JSON.parse(await fs.readFile(MANIFEST, "utf-8"));
-  // Entries address a product by admin id when we have one, by slug for the
-  // legacy rows (whose id is theirs alone), or by catalogue number.
+  // Entries address a product by admin id when we have one, or by catalogue
+  // number for the legacy rows, whose ids are theirs alone.
   const byProduct = new Map();
   for (const entry of entries) {
-    const key = entry.productId
-      ? `id:${entry.productId}`
-      : entry.slug
-        ? `slug:${entry.slug}`
-        : `sku:${entry.sku}`;
+    const key = entry.productId ? `id:${entry.productId}` : `sku:${entry.sku}`;
     const list = byProduct.get(key) ?? [];
     list.push(entry);
     byProduct.set(key, list);
@@ -53,18 +49,11 @@ export async function attachRepoImages(sql) {
     for (const photo of photos) {
       await fs.access(path.join(PUBLIC_DIR, photo.src)).catch(() => report.missingFiles.push(photo.src));
     }
-    const [kind, value] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
-    const found =
-      kind === "id"
-        ? await sql`SELECT id FROM products WHERE id = ${value}`
-        : kind === "slug"
-          ? await sql`SELECT id FROM products WHERE slug = ${value}`
-          : // Legacy rows keep their catalogue number in attributes, not in sku.
-            await sql`SELECT id FROM products
-              WHERE upper(sku) = ${value.toUpperCase()} OR upper(attributes->>'SKU') = ${value.toUpperCase()}
-              LIMIT 1`;
+    const found = key.startsWith("id:")
+      ? await sql`SELECT id FROM products WHERE id = ${key.slice(3)}`
+      : await sql`SELECT id FROM products WHERE upper(sku) = ${key.slice(4).toUpperCase()}`;
     if (!found.length) {
-      report.missingProducts.push(value);
+      report.missingProducts.push(key.replace(/^(id|sku):/, ""));
       continue;
     }
     const productId = String(found[0].id);

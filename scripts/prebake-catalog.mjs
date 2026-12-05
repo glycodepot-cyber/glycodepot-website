@@ -91,6 +91,45 @@ function applyBlobUrls(products, urlMap) {
   return products;
 }
 
+/**
+ * The feed still carries rows the catalogue has since replaced (see
+ * lib/data/catalogue-duplicates.json), and repeats a few of them twice under the
+ * same id. Either would publish a second page for a compound we already list, so
+ * they are dropped before the JSON is written.
+ */
+async function curate(products) {
+  let retire = new Set();
+  try {
+    const pairs = JSON.parse(
+      await fs.readFile(path.join(ROOT, "lib", "data", "catalogue-duplicates.json"), "utf-8"),
+    );
+    retire = new Set(pairs.map((pair) => String(pair.retireSku ?? "").toUpperCase()));
+  } catch {
+    // No curation file, nothing to retire.
+  }
+  const seen = new Set();
+  const kept = [];
+  let retired = 0;
+  let repeated = 0;
+  for (const product of products) {
+    const sku = String(product.attributes?.SKU ?? "").toUpperCase();
+    if (sku && retire.has(sku)) {
+      retired += 1;
+      continue;
+    }
+    if (seen.has(product.id)) {
+      repeated += 1;
+      continue;
+    }
+    seen.add(product.id);
+    kept.push(product);
+  }
+  if (retired || repeated) {
+    console.log(`[prebake] Curated out ${retired} replaced listings and ${repeated} repeated ids`);
+  }
+  return kept;
+}
+
 const API_URL = (process.env.BYSONHUB_API_URL ?? "").replace(/\/+$/, "");
 const API_KEY = process.env.BYSONHUB_API_KEY ?? "";
 const PAGE_SIZE = 100;
@@ -344,9 +383,8 @@ async function existingFreshness() {
       rawProducts = [...first.products, ...restProducts];
     }
 
-    const products = applyBlobUrls(
-      rawProducts.map(productFromByson),
-      blobUrlMap,
+    const products = await curate(
+      applyBlobUrls(rawProducts.map(productFromByson), blobUrlMap),
     );
     const categories = buildCategories(rawProducts);
 
