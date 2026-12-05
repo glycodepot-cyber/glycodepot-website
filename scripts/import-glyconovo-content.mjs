@@ -44,6 +44,8 @@ const LOGO_SRC = "/Glycodepot_Logo.jpeg";
 // Supplier identity is internal. Any customer-visible string that still names a
 // supplier is rewritten from the CSV, which carries the corrected wording.
 const SUPPLIER_WORDING = /glyconovo|\bsupplier\b/i;
+// Supplier names that must never appear as a public tag or filter.
+const SUPPLIER_NAME_TAG = /^glyconovo$/i;
 
 const log = (...args) => console.log("[glyconovo]", ...args);
 
@@ -136,7 +138,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
   // Every supplier listing shares one SKU prefix, so one indexed-prefix read
   // avoids passing an array parameter (which needs a text[] cast to be safe).
-  const products = await sql`SELECT id, upper(sku) AS sku, description, short_description, attributes FROM products
+  const products = await sql`SELECT id, upper(sku) AS sku, description, short_description, attributes, tags FROM products
     WHERE upper(sku) LIKE ${`${SKU_PREFIX}%`}`;
   const productBySku = new Map(products.map((product) => [String(product.sku), product]));
   log(`matched ${productBySku.size} ${SKU_PREFIX}* products in the database`);
@@ -155,7 +157,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
   } catch (error) {
     log(`images failed: ${describe(error)}`);
   }
-  const specReport = { normalised: 0 };
+  const specReport = { normalised: 0, tagsCleaned: 0 };
   try {
     await normaliseAttributes(sql, productBySku, specReport);
   } catch (error) {
@@ -163,7 +165,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
   }
   log(`copy: ${copyReport.written} written, ${copyReport.kept} already edited (kept), ${copyReport.missing.length} SKUs not found`);
   log(`images: ${imageReport.added} attached, ${imageReport.skipped} already present, ${imageReport.logosRemoved} logo placeholders removed`);
-  log(`specifications: ${specReport.normalised} listings had supplier wording rewritten`);
+  log(`specifications: ${specReport.normalised} listings rewritten, ${specReport.tagsCleaned} supplier tags removed`);
   return { copyReport, imageReport, specReport };
 }
 
@@ -252,10 +254,21 @@ async function normaliseAttributes(sql, productBySku, report) {
       changed = true;
     }
 
-    if (!changed) continue;
-    await sql`UPDATE products SET attributes = ${JSON.stringify(next)}::jsonb, updated_at = now()
-      WHERE id = ${product.id}`;
-    report.normalised += 1;
+    if (changed) {
+      await sql`UPDATE products SET attributes = ${JSON.stringify(next)}::jsonb, updated_at = now()
+        WHERE id = ${product.id}`;
+      report.normalised += 1;
+    }
+
+    // The supplier's name as a tag reached the page payload and would have made
+    // a public /product-tag page. "supplier-catalog" stays: it groups these
+    // listings for staff without naming anyone.
+    const tags = Array.isArray(product.tags) ? product.tags.map(String) : null;
+    const kept = tags?.filter((tag) => !SUPPLIER_NAME_TAG.test(tag.trim()));
+    if (tags && kept.length !== tags.length) {
+      await sql`UPDATE products SET tags = ${kept}, updated_at = now() WHERE id = ${product.id}`;
+      report.tagsCleaned += 1;
+    }
   }
 }
 

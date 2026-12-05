@@ -9,6 +9,7 @@ import { fetchFullCatalog, fetchCatalogPage, BYSON_CONFIGURED } from "@/lib/api/
 import { buildCategories, productFromByson } from "@/lib/api/bysonhub-map";
 import { categoryGroups } from "@/lib/content/category-groups";
 import { tagSlug } from "@/lib/seo/legacy-map";
+import { customerAttributes } from "@/lib/seo/product-text";
 export const PLACEHOLDER_IMAGE_SRC="/Glycodepot_Logo.jpeg";
 type CatalogShape={products:Product[];categories:Category[]};
 const prebake=(prebakedCatalogJson as CatalogShape|undefined)?.products?.length?prebakedCatalogJson as CatalogShape:null;
@@ -18,7 +19,7 @@ async function additions():Promise<Product[]>{if(!isDatabaseConfigured())return[
 // hard-coded here, which replaced the photos attached in /admin/products (and
 // any written by scripts/import-glyconovo-content.mjs) with a placeholder.
 const photos=new Map<string,Array<{src:string;alt:string}>>();for(const r of imageRows){const a=photos.get(String(r.product_id))??[];a.push({src:String(r.src),alt:String(r.alt)});photos.set(String(r.product_id),a)}
-return rows.map(r=>({id:String(r.id),slug:String(r.slug),sku:r.sku?String(r.sku):undefined,name:String(r.name),shortDescription:r.short_description?String(r.short_description):undefined,description:r.description?String(r.description):undefined,categories:map.get(String(r.id))??(r.primary_category_id?[String(r.primary_category_id)]:[]),primaryCategoryId:r.primary_category_id?String(r.primary_category_id):undefined,images:photos.get(String(r.id))?.length?photos.get(String(r.id))!: [{src:PLACEHOLDER_IMAGE_SRC,alt:String(r.name)}],variants:[],price:null,isRfq:true,tags:(r.tags as string[])??[],updatedAt:String(r.updated_at),attributes:(r.attributes as Record<string,string>)??undefined}));}catch(e){console.error("Admin product catalog lookup failed",e);return[]}}
+return rows.map(r=>({id:String(r.id),slug:String(r.slug),sku:r.sku?String(r.sku):undefined,name:String(r.name),shortDescription:r.short_description?String(r.short_description):undefined,description:r.description?String(r.description):undefined,categories:map.get(String(r.id))??(r.primary_category_id?[String(r.primary_category_id)]:[]),primaryCategoryId:r.primary_category_id?String(r.primary_category_id):undefined,images:photos.get(String(r.id))?.length?photos.get(String(r.id))!: [{src:PLACEHOLDER_IMAGE_SRC,alt:String(r.name)}],variants:[],price:null,isRfq:true,tags:(r.tags as string[])??[],updatedAt:String(r.updated_at),attributes:customerAttributes(r.attributes as Record<string,string>)}));}catch(e){console.error("Admin product catalog lookup failed",e);return[]}}
 async function raw():Promise<CatalogShape>{if(isDatabaseConfigured()){try{const d=await loadDatabaseCatalog();if(d.products.length)return d}catch(e){console.error("Database catalog unavailable",e)}}if(prebake)return prebake;if(BYSON_CONFIGURED){try{const items=await fetchFullCatalog();if(items.length)return{products:items.map(productFromByson),categories:buildCategories(items)}}catch(e){console.error("Live catalog unavailable",e)}}return{products:mockProducts,categories:mockCategories}}
 async function load():Promise<CatalogShape>{const base=await raw(),extra=await additions(),known=new Set(base.products.map(p=>p.id));
 // The catalogue read is memoised for a few minutes, so a product created in the

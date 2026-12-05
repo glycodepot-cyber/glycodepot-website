@@ -57,6 +57,19 @@ function publicAttributes(attributes: Record<string, string> | undefined): Recor
   );
 }
 
+/**
+ * The same filter without the empty-object floor, for the catalogue mappers.
+ * Product data is serialised into the page payload that ships to the browser,
+ * so internal attributes have to be dropped where the product is built, not
+ * only where the specification table is rendered.
+ */
+export function customerAttributes(
+  attributes: Record<string, string> | undefined,
+): Record<string, string> | undefined {
+  const kept = publicAttributes(attributes);
+  return Object.keys(kept).length ? kept : undefined;
+}
+
 export function productSpecs(product: Product): Record<string, string> {
   const cas = productCasNumber(product);
   const chemistry = chemistryForCas(cas);
