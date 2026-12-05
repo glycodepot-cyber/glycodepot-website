@@ -41,6 +41,9 @@ const PUBLIC_IMAGE_DIR = path.join(ROOT, "public", "products", "glyconovo");
 const IMAGE_SRC_PREFIX = "/products/glyconovo";
 const SKU_PREFIX = "GDA-30-SUP-";
 const LOGO_SRC = "/Glycodepot_Logo.jpeg";
+// Supplier identity is internal. Any customer-visible string that still names a
+// supplier is rewritten from the CSV, which carries the corrected wording.
+const SUPPLIER_WORDING = /glyconovo|\bsupplier\b/i;
 
 const log = (...args) => console.log("[glyconovo]", ...args);
 
@@ -133,7 +136,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
   // Every supplier listing shares one SKU prefix, so one indexed-prefix read
   // avoids passing an array parameter (which needs a text[] cast to be safe).
-  const products = await sql`SELECT id, upper(sku) AS sku, description FROM products
+  const products = await sql`SELECT id, upper(sku) AS sku, description, short_description, attributes FROM products
     WHERE upper(sku) LIKE ${`${SKU_PREFIX}%`}`;
   const productBySku = new Map(products.map((product) => [String(product.sku), product]));
   log(`matched ${productBySku.size} ${SKU_PREFIX}* products in the database`);
@@ -152,9 +155,16 @@ export async function runImport(sql, { dryRun = false } = {}) {
   } catch (error) {
     log(`images failed: ${describe(error)}`);
   }
+  const specReport = { normalised: 0 };
+  try {
+    await normaliseAttributes(sql, productBySku, specReport);
+  } catch (error) {
+    log(`specifications failed: ${describe(error)}`);
+  }
   log(`copy: ${copyReport.written} written, ${copyReport.kept} already edited (kept), ${copyReport.missing.length} SKUs not found`);
   log(`images: ${imageReport.added} attached, ${imageReport.skipped} already present, ${imageReport.logosRemoved} logo placeholders removed`);
-  return { copyReport, imageReport };
+  log(`specifications: ${specReport.normalised} listings had supplier wording rewritten`);
+  return { copyReport, imageReport, specReport };
 }
 
 function describe(error) {
@@ -169,7 +179,8 @@ async function applyCopy(sql, copyRows, productBySku, report) {
       report.missing.push(row.sku);
       continue;
     }
-    if (!isPlaceholderCopy(product.description)) {
+    const stored = `${product.description ?? ""} ${product.short_description ?? ""}`;
+    if (!isPlaceholderCopy(product.description) && !SUPPLIER_WORDING.test(stored)) {
       report.kept += 1;
       continue;
     }
@@ -200,6 +211,51 @@ async function repairImageIdSequence(sql) {
     log("image id sequence checked");
   } catch (error) {
     log(`could not check the image id sequence: ${describe(error)}`);
+  }
+}
+
+/**
+ * Specification rows are customer-facing, so the importer's own supplier-facing
+ * labels are renamed and the stock line stops pointing at a supplier. The
+ * supplier catalog number is left alone: it is filtered out of every page and
+ * read by the vendor enquiry drafts (lib/vendors/store.ts).
+ */
+async function normaliseAttributes(sql, productBySku, report) {
+  for (const product of productBySku.values()) {
+    const attributes = product.attributes;
+    if (!attributes || typeof attributes !== "object" || Array.isArray(attributes)) continue;
+    const next = { ...attributes };
+    let changed = false;
+
+    for (const key of Object.keys(next)) {
+      const lower = key.trim().toLowerCase();
+      if (lower === "supplier catalog number") continue;
+      if (lower === "supplier-listed pack sizes" || lower === "supplier listed pack sizes") {
+        next["Pack sizes"] = next[key];
+        delete next[key];
+        changed = true;
+      } else if (/^supplier[\s-]/i.test(key)) {
+        const renamed = key
+          .replace(/^supplier[\s-]+(?:listed[\s-]+)?/i, "")
+          .replace(/^./, (char) => char.toUpperCase());
+        if (renamed && renamed !== key && !(renamed in next)) {
+          next[renamed] = next[key];
+          delete next[key];
+          changed = true;
+        }
+      }
+    }
+
+    const stockKey = Object.keys(next).find((key) => key.trim().toLowerCase() === "stock status");
+    if (stockKey && /supplier|unverified/i.test(String(next[stockKey]))) {
+      next[stockKey] = "Available to order — confirmed on your quote";
+      changed = true;
+    }
+
+    if (!changed) continue;
+    await sql`UPDATE products SET attributes = ${JSON.stringify(next)}::jsonb, updated_at = now()
+      WHERE id = ${product.id}`;
+    report.normalised += 1;
   }
 }
 
