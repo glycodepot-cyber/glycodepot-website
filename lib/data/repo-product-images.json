@@ -1,0 +1,14 @@
+[
+  {
+    "productId": "bulk_nag",
+    "src": "/images/products/bulk-n-acetyl-d-glucosamine.png",
+    "alt": "N-Acetyl-D-Glucosamine (NAG) chemical structure, CAS 7512-17-6, C8H15NO6",
+    "position": 0
+  },
+  {
+    "productId": "bulk_l_fucose",
+    "src": "/images/products/bulk-l-fucose.png",
+    "alt": "L-Fucose chemical structure, CAS 2438-80-4, C6H12O5",
+    "position": 0
+  }
+]
