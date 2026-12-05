@@ -34,23 +34,29 @@ function describe(error) {
 
 export async function attachRepoImages(sql) {
   const entries = JSON.parse(await fs.readFile(MANIFEST, "utf-8"));
+  // Entries address a product by admin id when we have one, or by catalogue
+  // number for the legacy rows, whose ids are theirs alone.
   const byProduct = new Map();
   for (const entry of entries) {
-    const list = byProduct.get(entry.productId) ?? [];
+    const key = entry.productId ? `id:${entry.productId}` : `sku:${entry.sku}`;
+    const list = byProduct.get(key) ?? [];
     list.push(entry);
-    byProduct.set(entry.productId, list);
+    byProduct.set(key, list);
   }
 
   const report = { attached: 0, skipped: 0, missingProducts: [], missingFiles: [] };
-  for (const [productId, photos] of byProduct) {
+  for (const [key, photos] of byProduct) {
     for (const photo of photos) {
       await fs.access(path.join(PUBLIC_DIR, photo.src)).catch(() => report.missingFiles.push(photo.src));
     }
-    const product = await sql`SELECT id FROM products WHERE id = ${productId}`;
-    if (!product.length) {
-      report.missingProducts.push(productId);
+    const found = key.startsWith("id:")
+      ? await sql`SELECT id FROM products WHERE id = ${key.slice(3)}`
+      : await sql`SELECT id FROM products WHERE upper(sku) = ${key.slice(4).toUpperCase()}`;
+    if (!found.length) {
+      report.missingProducts.push(key.replace(/^(id|sku):/, ""));
       continue;
     }
+    const productId = String(found[0].id);
     const existing = (await sql`SELECT src FROM product_images WHERE product_id = ${productId}`).map((row) =>
       String(row.src),
     );

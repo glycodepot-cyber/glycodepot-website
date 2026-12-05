@@ -51,6 +51,14 @@ const nextConfig: NextConfig = {
         destination: "/products/sugar-nucleotides/udp-galnaz",
         permanent: true,
       },
+      // Two pages claimed this compound. The older one is switched off in
+      // lib/data/catalogue-duplicates.json; its URL hands its search standing to
+      // the listing that has the chemistry, pack sizes and photos.
+      {
+        source: "/products/glycoanalysis/completely-n-sulfated-k5-polysaccharide",
+        destination: "/products/glycosaminoglycans-gags/completely-n-sulfated-k5-polysaccharide-5f473bbe",
+        permanent: true,
+      },
       {
         source: "/product/udp-galnaz-2na/",
         destination: "/products/sugar-nucleotides/udp-galnaz",
