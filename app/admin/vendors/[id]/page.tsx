@@ -7,6 +7,15 @@ import { assignBySkuAction, releaseProductAction, updateVendorAction } from "../
 
 export const dynamic = "force-dynamic";
 
+/** The host, for link text; the stored value may be a deep link or a catalogue search. */
+function websiteHost(value: string): string | null {
+  try {
+    return new URL(value).host.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
 type Search = {
   created?: string;
   saved?: string;
@@ -120,6 +129,22 @@ export default async function AdminVendorPage({
               <dt className="text-[var(--color-muted)]">Listings</dt><dd>{vendor.product_count}</dd>
               <dt className="text-[var(--color-muted)]">Visible</dt><dd>{vendor.active_count}</dd>
               <dt className="text-[var(--color-muted)]">Status</dt><dd>{vendor.status}</dd>
+              <dt className="text-[var(--color-muted)]">Code</dt><dd>{vendor.code ?? "—"}</dd>
+              <dt className="text-[var(--color-muted)]">Website</dt>
+              <dd>
+                {vendor.website ? (
+                  <a
+                    href={vendor.website}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="font-semibold text-[var(--color-brand)] underline"
+                  >
+                    {websiteHost(vendor.website) ?? vendor.website}
+                  </a>
+                ) : (
+                  "—"
+                )}
+              </dd>
               <dt className="text-[var(--color-muted)]">Vendor ID</dt><dd className="font-mono text-xs">{vendor.id}</dd>
             </dl>
           </section>

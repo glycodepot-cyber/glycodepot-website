@@ -1,0 +1,15 @@
+[
+  {
+    "id": "vnd_hefei_wehexa_biotechnology",
+    "slug": "hefei-wehexa-biotechnology",
+    "code": "A31",
+    "name": "Hefei WeHexa Biotechnology",
+    "legalName": "Hefei WeHexa Biotechnology Co., Ltd",
+    "contactEmail": "wangxuanyi0224@gmail.com",
+    "website": "https://www.wehexanutra.com/?s=N-acetyl",
+    "country": "China",
+    "notes": "Bulk L-Fucose and N-acetyl-D-glucosamine (NAG). Catalogue search link is for the compounds we buy from them.",
+    "productSkus": ["GD-BULK-FUC", "GD-BULK-NAG"],
+    "productIds": ["bulk_l_fucose", "bulk_nag"]
+  }
+]

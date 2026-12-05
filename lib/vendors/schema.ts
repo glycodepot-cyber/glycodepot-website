@@ -19,8 +19,10 @@ async function createSchema(): Promise<void> {
     EXISTS (SELECT 1 FROM information_schema.columns
             WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'vendor_id') AS has_column,
     EXISTS (SELECT 1 FROM information_schema.columns
-            WHERE table_schema = 'public' AND table_name = 'vendors' AND column_name = 'cc_emails') AS has_cc`;
-  if (state?.has_vendors && state?.has_column && state?.has_cc) return;
+            WHERE table_schema = 'public' AND table_name = 'vendors' AND column_name = 'cc_emails') AS has_cc,
+    EXISTS (SELECT 1 FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = 'vendors' AND column_name = 'code') AS has_code`;
+  if (state?.has_vendors && state?.has_column && state?.has_cc && state?.has_code) return;
   await sql`CREATE TABLE IF NOT EXISTS vendors (
     id text PRIMARY KEY,
     slug text NOT NULL UNIQUE,
@@ -34,6 +36,7 @@ async function createSchema(): Promise<void> {
     country text,
     status text NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'paused')),
     notes text,
+    code text,
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now()
   )`;
@@ -45,7 +48,8 @@ async function createSchema(): Promise<void> {
     ADD COLUMN IF NOT EXISTS phone text,
     ADD COLUMN IF NOT EXISTS website text,
     ADD COLUMN IF NOT EXISTS country text,
-    ADD COLUMN IF NOT EXISTS notes text`;
+    ADD COLUMN IF NOT EXISTS notes text,
+    ADD COLUMN IF NOT EXISTS code text`;
   await sql`ALTER TABLE products
     ADD COLUMN IF NOT EXISTS vendor_id text REFERENCES vendors(id) ON DELETE SET NULL`;
   await sql`CREATE INDEX IF NOT EXISTS products_vendor_idx ON products(vendor_id)`;
