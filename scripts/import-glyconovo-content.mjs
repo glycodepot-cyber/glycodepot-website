@@ -185,6 +185,43 @@ async function applyCopy(sql, copyRows, productBySku, report) {
   }
 }
 
+/**
+ * A catalogue loaded with explicit ids leaves product_images_id_seq behind, so
+ * every nextval() collides with an id that already exists and the insert fails
+ * with 23505. Writes into products are unaffected (text primary key), which is
+ * exactly the asymmetry that made the copy land while no image did.
+ */
+async function repairImageIdSequence(sql) {
+  try {
+    await sql`SELECT setval(
+      pg_get_serial_sequence('product_images', 'id'),
+      GREATEST((SELECT COALESCE(max(id), 0) FROM product_images), 1)
+    )`;
+    log("image id sequence checked");
+  } catch (error) {
+    log(`could not check the image id sequence: ${describe(error)}`);
+  }
+}
+
+function isDuplicateKey(error) {
+  return Boolean(error && typeof error === "object" && "code" in error && String(error.code) === "23505");
+}
+
+async function insertImage(sql, productId, src, alt, position) {
+  const insert = () => sql`INSERT INTO product_images (product_id, src, alt, position)
+    SELECT ${productId}, ${src}, ${alt}, ${position}
+    WHERE NOT EXISTS (
+      SELECT 1 FROM product_images WHERE product_id = ${productId} AND src = ${src}
+    )`;
+  try {
+    await insert();
+  } catch (error) {
+    if (!isDuplicateKey(error)) throw error;
+    await repairImageIdSequence(sql);
+    await insert();
+  }
+}
+
 async function attachImages(sql, entries, productBySku, report) {
   // Read the images of these listings only. Pulling the whole product_images
   // table (thousands of rows across the catalogue) is a large HTTP response in
@@ -216,11 +253,7 @@ async function attachImages(sql, entries, productBySku, report) {
     // WHERE NOT EXISTS form holds with or without it, and is what the product
     // importer uses for the same table.
     try {
-      await sql`INSERT INTO product_images (product_id, src, alt, position)
-        SELECT ${product.id}, ${src}, ${entry.alt}, ${entry.position}
-        WHERE NOT EXISTS (
-          SELECT 1 FROM product_images WHERE product_id = ${product.id} AND src = ${src}
-        )`;
+      await insertImage(sql, product.id, src, entry.alt, entry.position);
       touched.add(product.id);
       report.added += 1;
       attached.push(src);
