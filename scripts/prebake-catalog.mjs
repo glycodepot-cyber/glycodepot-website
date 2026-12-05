@@ -88,6 +88,33 @@ function applyBlobUrls(products, urlMap) {
   console.log(
     `[prebake] Product images: ${rewrote} restored from Blob; ${fallbacks} local fallbacks`,
   );
+  return applyImageOverrides(products);
+}
+
+/**
+ * A handful of products have a photo in public/ because the feed still points at
+ * storage that no longer serves it (see lib/data/product-image-overrides.json).
+ * The id is what identifies them: the feed URL for such a row tends to change.
+ */
+async function applyImageOverrides(products) {
+  let overrides = [];
+  try {
+    overrides = JSON.parse(
+      await fs.readFile(path.join(ROOT, "lib", "data", "product-image-overrides.json"), "utf-8"),
+    );
+  } catch {
+    return products;
+  }
+  if (!overrides.length) return products;
+  const byId = new Map(overrides.map((override) => [override.productId, override]));
+  let applied = 0;
+  for (const product of products) {
+    const override = byId.get(product.id);
+    if (!override) continue;
+    product.images = [{ src: override.src, alt: override.alt }];
+    applied += 1;
+  }
+  if (applied) console.log(`[prebake] ${applied} product photos taken from public/`);
   return products;
 }
 
