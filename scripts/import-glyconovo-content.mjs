@@ -138,17 +138,39 @@ export async function runImport(sql, { dryRun = false } = {}) {
   const productBySku = new Map(products.map((product) => [String(product.sku), product]));
   log(`matched ${productBySku.size} ${SKU_PREFIX}* products in the database`);
 
-  let copyWritten = 0;
-  let copyKept = 0;
-  const copyMissing = [];
+  // Each phase reports on its own: a failure while attaching images must not
+  // leave the copy half-written, and vice versa.
+  const copyReport = { written: 0, kept: 0, missing: [] };
+  try {
+    await applyCopy(sql, copyRows, productBySku, copyReport);
+  } catch (error) {
+    log(`copy failed: ${describe(error)}`);
+  }
+  const imageReport = { added: 0, skipped: 0, logosRemoved: 0, failed: 0 };
+  try {
+    await attachImages(sql, entries, productBySku, imageReport);
+  } catch (error) {
+    log(`images failed: ${describe(error)}`);
+  }
+  log(`copy: ${copyReport.written} written, ${copyReport.kept} already edited (kept), ${copyReport.missing.length} SKUs not found`);
+  log(`images: ${imageReport.added} attached, ${imageReport.skipped} already present, ${imageReport.logosRemoved} logo placeholders removed`);
+  return { copyReport, imageReport };
+}
+
+function describe(error) {
+  const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+  return `${code ? `${code} ` : ""}${error instanceof Error ? error.message : String(error)}`;
+}
+
+async function applyCopy(sql, copyRows, productBySku, report) {
   for (const row of copyRows) {
     const product = productBySku.get(row.sku.toUpperCase());
     if (!product) {
-      copyMissing.push(row.sku);
+      report.missing.push(row.sku);
       continue;
     }
     if (!isPlaceholderCopy(product.description)) {
-      copyKept += 1;
+      report.kept += 1;
       continue;
     }
     await sql`UPDATE products
@@ -159,10 +181,11 @@ export async function runImport(sql, { dryRun = false } = {}) {
           focus_keyword = ${row.focus_keyword || null},
           updated_at = now()
       WHERE id = ${product.id}`;
-    copyWritten += 1;
+    report.written += 1;
   }
-  log(`copy: ${copyWritten} written, ${copyKept} already edited (kept), ${copyMissing.length} SKUs not found`);
+}
 
+async function attachImages(sql, entries, productBySku, report) {
   const existing = await sql`SELECT product_id, src FROM product_images`;
   const imagesByProduct = new Map();
   for (const image of existing) {
@@ -171,8 +194,6 @@ export async function runImport(sql, { dryRun = false } = {}) {
     imagesByProduct.set(image.product_id, list);
   }
 
-  let imagesAdded = 0;
-  let imagesSkipped = 0;
   const touched = new Set();
   for (const entry of [...entries].sort((a, b) => a.position - b.position)) {
     const product = productBySku.get(entry.sku.toUpperCase());
@@ -183,27 +204,40 @@ export async function runImport(sql, { dryRun = false } = {}) {
     // outranks the scraped set, and mixing the two would collide on position.
     const curated = attached.some((existing) => existing !== LOGO_SRC && !existing.startsWith(`${IMAGE_SRC_PREFIX}/`));
     if (curated || attached.includes(src)) {
-      imagesSkipped += 1;
+      report.skipped += 1;
       continue;
     }
-    await sql`INSERT INTO product_images (product_id, src, alt, position)
-      VALUES (${product.id}, ${src}, ${entry.alt}, ${entry.position})
-      ON CONFLICT (product_id, src) DO NOTHING`;
-    touched.add(product.id);
-    imagesAdded += 1;
+    // `ON CONFLICT` needs the (product_id, src) unique index to exist; the
+    // WHERE NOT EXISTS form holds with or without it, and is what the product
+    // importer uses for the same table.
+    try {
+      await sql`INSERT INTO product_images (product_id, src, alt, position)
+        SELECT ${product.id}, ${src}, ${entry.alt}, ${entry.position}
+        WHERE NOT EXISTS (
+          SELECT 1 FROM product_images WHERE product_id = ${product.id} AND src = ${src}
+        )`;
+      touched.add(product.id);
+      report.added += 1;
+      attached.push(src);
+    } catch (error) {
+      report.failed += 1;
+      if (report.failed <= 3) log(`image ${entry.filename} failed: ${describe(error)}`);
+    }
   }
 
-  // The logo row was only a stand-in until the supplier photo existed.
-  let logosRemoved = 0;
+  // The logo row was only a stand-in until the supplier photo existed. Run it
+  // for every product that now has a real image, including a partial earlier
+  // run, and keep going if one row refuses to go.
   for (const productId of touched) {
     if (!(imagesByProduct.get(productId) ?? []).includes(LOGO_SRC)) continue;
-    const removed = await sql`DELETE FROM product_images
-      WHERE product_id = ${productId} AND src = ${LOGO_SRC} RETURNING id`;
-    logosRemoved += removed.length;
+    try {
+      const removed = await sql`DELETE FROM product_images
+        WHERE product_id = ${productId} AND src = ${LOGO_SRC} RETURNING id`;
+      report.logosRemoved += removed.length;
+    } catch (error) {
+      log(`logo cleanup failed for ${productId}: ${describe(error)}`);
+    }
   }
-
-  log(`images: ${imagesAdded} attached, ${imagesSkipped} already present, ${logosRemoved} logo placeholders removed`);
-  return { copyWritten, copyKept, copyMissing, imagesAdded, imagesSkipped, logosRemoved };
 }
 
 async function main() {
