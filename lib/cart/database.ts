@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { getDb } from "@/lib/db";
 import { cleanCatalogLabel } from "@/lib/api/bysonhub-map";
-import { customerAttributes } from "@/lib/seo/product-text";
+import { customerAttributes, isValidCas } from "@/lib/seo/product-text";
 import type { Category, Product, ProductVariant } from "./types";
 
 type CategoryRow = {
@@ -140,6 +140,14 @@ const loadDatabaseCatalogUncached = async (): Promise<CatalogResult> => {
 
     const products: Product[] = productRows.map((row) => {
       const name = cleanCatalogLabel(row.name) || row.name;
+      // Alt text names the picture for search engines and screen readers. The
+      // curated SEO title carries the listing's own CAS where it has one, which
+      // keeps the compound identifier in the image rather than only in prose.
+      const imageCas =
+        [row.seo_title, row.description, row.short_description, name]
+          .map((text) => String(text ?? "").match(/\b(\d{2,7}-\d{2}-\d)\b/)?.[1])
+          .find((cas) => cas && isValidCas(cas)) ?? null;
+      const imageAlt = imageCas ? `${name}, CAS ${imageCas}` : name;
       const productVariants = variants.get(row.id) ?? [];
       const pricedVariants = productVariants.filter((variant) => variant.price !== null).sort((a,b) => a.price!.amount-b.price!.amount);
       const cardVariant = pricedVariants[0];
@@ -159,7 +167,7 @@ const loadDatabaseCatalogUncached = async (): Promise<CatalogResult> => {
         ).map((image) => ({
           ...image,
           // Product names are editable; imported alt labels can retain obsolete CAS numbers.
-          alt: name,
+          alt: imageAlt,
         })),
         variants: productVariants,
         price: cardVariant?.price ?? money(row.price_cents),

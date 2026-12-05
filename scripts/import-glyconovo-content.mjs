@@ -151,7 +151,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
   } catch (error) {
     log(`copy failed: ${describe(error)}`);
   }
-  const imageReport = { added: 0, skipped: 0, logosRemoved: 0, failed: 0 };
+  const imageReport = { added: 0, skipped: 0, replaced: 0, logosRemoved: 0, failed: 0 };
   try {
     await attachImages(sql, entries, productBySku, imageReport);
   } catch (error) {
@@ -164,9 +164,19 @@ export async function runImport(sql, { dryRun = false } = {}) {
     log(`specifications failed: ${describe(error)}`);
   }
   log(`copy: ${copyReport.written} written, ${copyReport.kept} already edited (kept), ${copyReport.missing.length} SKUs not found`);
-  log(`images: ${imageReport.added} attached, ${imageReport.skipped} already present, ${imageReport.logosRemoved} logo placeholders removed`);
+  log(
+    `images: ${imageReport.added} attached, ${imageReport.replaced} replaced, ` +
+      `${imageReport.skipped} already present, ${imageReport.logosRemoved} logo placeholders removed`,
+  );
   log(`specifications: ${specReport.normalised} listings rewritten, ${specReport.tagsCleaned} supplier tags removed`);
-  return { copyReport, imageReport, specReport };
+  const retireReport = { retired: 0, skipped: [] };
+  try {
+    await retireDuplicates(sql, retireReport);
+  } catch (error) {
+    log(`duplicate retirement failed: ${describe(error)}`);
+  }
+  if (retireReport.retired) log(`duplicates: ${retireReport.retired} legacy listings retired`);
+  return { copyReport, imageReport, specReport, retireReport };
 }
 
 function describe(error) {
@@ -292,58 +302,104 @@ async function insertImage(sql, productId, src, alt, position) {
 }
 
 async function attachImages(sql, entries, productBySku, report) {
-  // Read the images of these listings only. Pulling the whole product_images
-  // table (thousands of rows across the catalogue) is a large HTTP response in
-  // the middle of a build, and nothing outside these 26 products is needed.
-  const imagesByProduct = new Map();
-  const productIds = [
-    ...new Set(entries.map((entry) => productBySku.get(entry.sku.toUpperCase())?.id).filter(Boolean)),
-  ];
-  for (const productId of productIds) {
-    const rows = await sql`SELECT src FROM product_images WHERE product_id = ${productId}`;
-    imagesByProduct.set(productId, rows.map((row) => String(row.src)));
-  }
-  log(`image rows read for ${imagesByProduct.size} listings`);
-
-  const touched = new Set();
-  for (const entry of [...entries].sort((a, b) => a.position - b.position)) {
+  // Each listing owns its whole set of photos, read one product at a time: the
+  // table holds thousands of rows and a single read of it is a large HTTP
+  // response in the middle of a build. Working per listing is also what makes a
+  // renamed file a replacement rather than a second image.
+  const desired = new Map();
+  for (const entry of entries) {
     const product = productBySku.get(entry.sku.toUpperCase());
     if (!product) continue;
-    const src = `${IMAGE_SRC_PREFIX}/${entry.filename}`;
-    const attached = imagesByProduct.get(product.id) ?? [];
+    const photos = desired.get(product.id) ?? [];
+    photos.push(entry);
+    desired.set(product.id, photos);
+  }
+  log(`image sets read for ${desired.size} listings`);
+
+  for (const [productId, photos] of desired) {
+    const wanted = photos
+      .sort((a, b) => a.position - b.position)
+      .map((photo) => ({
+        src: `${IMAGE_SRC_PREFIX}/${photo.filename}`,
+        alt: photo.alt,
+        position: photo.position,
+      }));
+    const existing = (await sql`SELECT src FROM product_images WHERE product_id = ${productId}`).map((row) =>
+      String(row.src),
+    );
     // A photo someone attached by hand (in /admin/products or the Blob uploader)
     // outranks the scraped set, and mixing the two would collide on position.
-    const curated = attached.some((existing) => existing !== LOGO_SRC && !existing.startsWith(`${IMAGE_SRC_PREFIX}/`));
-    if (curated || attached.includes(src)) {
-      report.skipped += 1;
+    const curated = existing.some((src) => src !== LOGO_SRC && !src.startsWith(`${IMAGE_SRC_PREFIX}/`));
+    if (curated) {
+      report.skipped += wanted.length;
       continue;
     }
-    // `ON CONFLICT` needs the (product_id, src) unique index to exist; the
-    // WHERE NOT EXISTS form holds with or without it, and is what the product
-    // importer uses for the same table.
-    try {
-      await insertImage(sql, product.id, src, entry.alt, entry.position);
-      touched.add(product.id);
-      report.added += 1;
-      attached.push(src);
-    } catch (error) {
-      report.failed += 1;
-      if (report.failed <= 3) log(`image ${entry.filename} failed: ${describe(error)}`);
+
+    const wantedSrcs = new Set(wanted.map((photo) => photo.src));
+    for (const src of existing) {
+      if (!src.startsWith(`${IMAGE_SRC_PREFIX}/`) || wantedSrcs.has(src)) continue;
+      try {
+        await sql`DELETE FROM product_images WHERE product_id = ${productId} AND src = ${src}`;
+        report.replaced += 1;
+      } catch (error) {
+        log(`could not drop stale image ${src}: ${describe(error)}`);
+      }
+    }
+
+    let hasPhoto = existing.includes(LOGO_SRC) === false;
+    for (const photo of wanted) {
+      if (existing.includes(photo.src)) {
+        report.skipped += 1;
+        hasPhoto = true;
+        continue;
+      }
+      // `ON CONFLICT` needs the (product_id, src) unique index to exist; the
+      // WHERE NOT EXISTS form holds with or without it, and is what the product
+      // importer uses for the same table.
+      try {
+        await insertImage(sql, productId, photo.src, photo.alt, photo.position);
+        report.added += 1;
+        hasPhoto = true;
+      } catch (error) {
+        report.failed += 1;
+        if (report.failed <= 3) log(`image ${photo.src} failed: ${describe(error)}`);
+      }
+    }
+
+    // The logo row was only a stand-in until the supplier photo existed.
+    if (hasPhoto && existing.includes(LOGO_SRC)) {
+      try {
+        const removed = await sql`DELETE FROM product_images
+          WHERE product_id = ${productId} AND src = ${LOGO_SRC} RETURNING id`;
+        report.logosRemoved += removed.length;
+      } catch (error) {
+        log(`logo cleanup failed for ${productId}: ${describe(error)}`);
+      }
     }
   }
+}
 
-  // The logo row was only a stand-in until the supplier photo existed. Run it
-  // for every product that now has a real image, including a partial earlier
-  // run, and keep going if one row refuses to go.
-  for (const productId of touched) {
-    if (!(imagesByProduct.get(productId) ?? []).includes(LOGO_SRC)) continue;
-    try {
-      const removed = await sql`DELETE FROM product_images
-        WHERE product_id = ${productId} AND src = ${LOGO_SRC} RETURNING id`;
-      report.logosRemoved += removed.length;
-    } catch (error) {
-      log(`logo cleanup failed for ${productId}: ${describe(error)}`);
+/**
+ * The legacy catalogue already carried some of these compounds under its own
+ * catalogue numbers. Where a supplier listing now covers the same compound, the
+ * legacy row is switched off so the catalogue holds one page per product; the
+ * old URL is redirected in next.config.ts so its search standing passes on.
+ * A pair is only acted on when the listing that should survive is active, so a
+ * mistake in the file cannot empty a category.
+ */
+async function retireDuplicates(sql, report) {
+  const pairs = JSON.parse(await fs.readFile(path.join(ROOT, "lib", "data", "catalogue-duplicates.json"), "utf-8"));
+  for (const { keepSku, retireSku } of pairs) {
+    const keep = await sql`SELECT id FROM products
+      WHERE upper(sku) = ${String(keepSku).toUpperCase()} AND is_active = true`;
+    if (!keep.length) {
+      report.skipped.push(retireSku);
+      log(`not retiring ${retireSku}: ${keepSku} is missing or inactive`);
+      continue;
     }
+    const retired = await sql`UPDATE products SET is_active = false, updated_at = now()
+      WHERE upper(sku) = ${String(retireSku).toUpperCase()} AND is_active = true RETURNING id`;
+    report.retired += retired.length;
   }
 }
 
