@@ -17,6 +17,10 @@ export function VendorFields({ vendor }: { vendor?: Vendor | null }) {
           <input name="legalName" defaultValue={v?.legal_name ?? ""} placeholder="Used as the supplier label" className={input} />
         </label>
         <label className="text-sm font-semibold">
+          Vendor code <span className="font-normal text-[var(--color-muted)]">(optional, e.g. A31)</span>
+          <input name="code" defaultValue={v?.code ?? ""} placeholder="A31" className={input} />
+        </label>
+        <label className="text-sm font-semibold">
           Contact name
           <input name="contactName" defaultValue={v?.contact_name ?? ""} className={input} />
         </label>
@@ -33,8 +37,13 @@ export function VendorFields({ vendor }: { vendor?: Vendor | null }) {
           <input name="phone" defaultValue={v?.phone ?? ""} className={input} />
         </label>
         <label className="text-sm font-semibold">
-          Website
-          <input name="website" defaultValue={v?.website ?? ""} className={input} />
+          Website <span className="font-normal text-[var(--color-muted)]">(optional)</span>
+          <input
+            name="website"
+            defaultValue={v?.website ?? ""}
+            placeholder="https://"
+            className={input}
+          />
         </label>
         <label className="text-sm font-semibold">
           Country

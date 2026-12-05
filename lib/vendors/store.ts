@@ -16,6 +16,8 @@ export type Vendor = {
   country: string | null;
   status: "active" | "paused";
   notes: string | null;
+  /** Internal number the team uses ("A31"); optional. */
+  code: string | null;
   product_count: number;
   active_count: number;
 };
@@ -31,6 +33,7 @@ export type VendorInput = {
   country?: string;
   status?: "active" | "paused";
   notes?: string;
+  code?: string;
 };
 
 /** Pseudo-vendor value used in filters and selects for GlycoDepot-owned products. */
@@ -94,10 +97,10 @@ export async function createVendor(input: VendorInput): Promise<string> {
   let slug = base;
   for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
   const id = `vnd_${slug.replace(/-/g, "_")}`;
-  await sql`INSERT INTO vendors (id, slug, name, legal_name, contact_name, contact_email, cc_emails, phone, website, country, status, notes)
+  await sql`INSERT INTO vendors (id, slug, name, legal_name, contact_name, contact_email, cc_emails, phone, website, country, status, notes, code)
     VALUES (${id}, ${slug}, ${input.name.trim()}, ${blank(input.legalName)}, ${blank(input.contactName)},
             ${contactEmail}, ${ccEmails}, ${blank(input.phone)}, ${blank(input.website)},
-            ${blank(input.country)}, ${input.status ?? "active"}, ${blank(input.notes)})`;
+            ${blank(input.country)}, ${input.status ?? "active"}, ${blank(input.notes)}, ${blank(input.code)}`;
   return id;
 }
 
@@ -108,7 +111,8 @@ export async function updateVendor(id: string, input: VendorInput): Promise<void
   await sql`UPDATE vendors SET name = ${input.name.trim()}, legal_name = ${blank(input.legalName)},
       contact_name = ${blank(input.contactName)}, contact_email = ${contactEmail}, cc_emails = ${ccEmails},
       phone = ${blank(input.phone)}, website = ${blank(input.website)}, country = ${blank(input.country)},
-      status = ${input.status ?? "active"}, notes = ${blank(input.notes)}, updated_at = now()
+      status = ${input.status ?? "active"}, notes = ${blank(input.notes)}, code = ${blank(input.code)},
+      updated_at = now()
     WHERE id = ${id}`;
 }
 

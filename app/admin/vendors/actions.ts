@@ -26,6 +26,7 @@ function vendorInput(form: FormData): VendorInput {
     country: text("country"),
     status: text("status") === "paused" ? "paused" : "active",
     notes: text("notes"),
+    code: text("code"),
   };
 }
 

@@ -47,6 +47,11 @@ export default async function AdminVendorsPage({ searchParams }: { searchParams:
             {vendors.map((v) => (
               <tr key={v.id} className="border-t">
                 <td className="px-4 py-3 font-semibold">
+                  {v.code ? (
+                    <span className="mr-2 rounded bg-[var(--color-surface)] px-2 py-0.5 font-mono text-xs align-middle">
+                      {v.code}
+                    </span>
+                  ) : null}
                   {v.name}
                   {v.legal_name && v.legal_name !== v.name ? (
                     <div className="text-xs font-normal text-[var(--color-muted)]">{v.legal_name}</div>
