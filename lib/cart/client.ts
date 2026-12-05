@@ -5,6 +5,7 @@ import { applyPricePolicy } from "./price-policy";
 import { mockCategories, mockProducts } from "./mock";
 import type { Category, ListQuery, PaginatedResult, Product } from "./types";
 import prebakedCatalogJson from "@/lib/data/catalog.json";
+import imageOverridesJson from "@/lib/data/product-image-overrides.json";
 import { fetchFullCatalog, fetchCatalogPage, BYSON_CONFIGURED } from "@/lib/api/bysonhub";
 import { buildCategories, productFromByson } from "@/lib/api/bysonhub-map";
 import { categoryGroups } from "@/lib/content/category-groups";
@@ -13,7 +14,13 @@ import { customerAttributes } from "@/lib/seo/product-text";
 export const PLACEHOLDER_IMAGE_SRC="/Glycodepot_Logo.jpeg";
 type CatalogShape={products:Product[];categories:Category[]};
 const prebake=(prebakedCatalogJson as CatalogShape|undefined)?.products?.length?prebakedCatalogJson as CatalogShape:null;
-function guard(p:Product):Product{return{...p,images:p.images.map(i=>i.src.includes(".supabase.co/storage/")?{...i,src:PLACEHOLDER_IMAGE_SRC}:i)}}
+type ImageOverride={productId:string;src:string;alt:string};
+const imageOverrides=new Map(((imageOverridesJson as ImageOverride[]|undefined)??[]).map(o=>[o.productId,o]));
+function guard(p:Product):Product{
+// A few feed images point at storage that no longer serves them. Those products
+// have a copy in public/, which outranks both the dead URL and the logo.
+const fix=imageOverrides.get(p.id);if(fix)return{...p,images:[{src:fix.src,alt:fix.alt}]};
+return{...p,images:p.images.map(i=>i.src.includes(".supabase.co/storage/")?{...i,src:PLACEHOLDER_IMAGE_SRC}:i)}}
 async function additions():Promise<Product[]>{if(!isDatabaseConfigured())return[];try{const sql=getDb();const rows=await sql`SELECT id,slug,sku,name,short_description,description,primary_category_id,attributes,tags,updated_at FROM products WHERE is_active=true AND id LIKE 'gd_%' ORDER BY name`;if(!rows.length)return[];const ids=rows.map(r=>String(r.id));const[links,imageRows]=await Promise.all([sql`SELECT product_id,category_id FROM product_categories WHERE product_id=ANY(${ids})`,sql`SELECT product_id,src,alt FROM product_images WHERE product_id=ANY(${ids}) ORDER BY product_id,position`]);const map=new Map<string,string[]>();for(const r of links){const a=map.get(String(r.product_id))??[];a.push(String(r.category_id));map.set(String(r.product_id),a)}
 // Admin-created products have to carry their own images: the logo used to be
 // hard-coded here, which replaced the photos attached in /admin/products (and
