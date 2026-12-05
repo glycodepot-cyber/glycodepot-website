@@ -186,13 +186,18 @@ async function applyCopy(sql, copyRows, productBySku, report) {
 }
 
 async function attachImages(sql, entries, productBySku, report) {
-  const existing = await sql`SELECT product_id, src FROM product_images`;
+  // Read the images of these listings only. Pulling the whole product_images
+  // table (thousands of rows across the catalogue) is a large HTTP response in
+  // the middle of a build, and nothing outside these 26 products is needed.
   const imagesByProduct = new Map();
-  for (const image of existing) {
-    const list = imagesByProduct.get(image.product_id) ?? [];
-    list.push(String(image.src));
-    imagesByProduct.set(image.product_id, list);
+  const productIds = [
+    ...new Set(entries.map((entry) => productBySku.get(entry.sku.toUpperCase())?.id).filter(Boolean)),
+  ];
+  for (const productId of productIds) {
+    const rows = await sql`SELECT src FROM product_images WHERE product_id = ${productId}`;
+    imagesByProduct.set(productId, rows.map((row) => String(row.src)));
   }
+  log(`image rows read for ${imagesByProduct.size} listings`);
 
   const touched = new Set();
   for (const entry of [...entries].sort((a, b) => a.position - b.position)) {
