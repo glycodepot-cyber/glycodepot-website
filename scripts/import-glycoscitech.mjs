@@ -239,6 +239,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
     images: 0,
     links: 0,
     vendorLinked: 0,
+    skuCleared: 0,
     noCategory: [],
     failed: [],
   };
@@ -306,11 +307,15 @@ export async function runImport(sql, { dryRun = false } = {}) {
       };
       const seoTitle = `${listing.name}${isValidCas(listing.cas) ? `, CAS ${listing.cas}` : ""} | GlycoDepot`;
 
+      // No SKU on purpose: sku is rendered as a specification row, and the
+      // catalogue number behind these listings is a supplier reference kept for
+      // back-office work. It stays in attributes, which the vendor enquiry
+      // draft reads and the product page filters out.
       const created = await sql`INSERT INTO products
           (id, slug, sku, name, short_description, description, primary_category_id, unit,
            price_cents, currency, stock_quantity, is_rfq, is_active, vendor, vendor_id, tags,
            attributes, seo_title, seo_description, focus_keyword)
-        VALUES (${id}, ${slug}, ${listing.code}, ${listing.name},
+        VALUES (${id}, ${slug}, ${null}, ${listing.name},
                 ${listing.shortDescription || null}, ${listing.description || null},
                 ${categoryId}, ${null}, ${priceCents}, ${"USD"},
                 ${priceCents === null ? 0 : STOCK_QUANTITY}, ${isRfq}, ${true},
@@ -322,12 +327,21 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
       if (!created.length) {
         // Already imported: only an ownerless listing is adopted, so a vendor
-        // change made in the admin survives every rebuild.
+        // change made in the admin survives every rebuild. A row imported before
+        // the catalogue number stopped being the SKU still carries it; it is
+        // cleared here rather than left on a public specification table.
         const adopted = await sql`UPDATE products
-            SET vendor_id = ${VENDOR.id}, vendor = ${VENDOR.legalName}, updated_at = now()
-            WHERE id = ${id} AND vendor_id IS NULL
+            SET vendor_id = COALESCE(vendor_id, ${VENDOR.id}),
+                vendor = COALESCE(vendor, ${VENDOR.legalName}),
+                sku = CASE WHEN sku = ${listing.code} THEN NULL ELSE sku END,
+                updated_at = now()
+            WHERE id = ${id} AND (vendor_id IS NULL OR sku = ${listing.code})
             RETURNING id`;
         report.vendorLinked += adopted.length;
+        const clearedSku = await sql`UPDATE product_variants SET sku = NULL
+          WHERE product_id = ${id} AND sku LIKE ${`${listing.code}%`}
+          RETURNING id`;
+        report.skuCleared += clearedSku.length;
         report.kept += 1;
       } else {
         report.created += 1;
@@ -339,7 +353,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
           const variantId = `${id}_${slugify(pack.name) || `pack${index + 1}`}`;
           const variant = await sql`INSERT INTO product_variants
               (id, product_id, sku, name, price_cents, stock_quantity, is_active)
-            VALUES (${variantId}, ${id}, ${`${listing.code}-${slugify(pack.name).toUpperCase()}`},
+            VALUES (${variantId}, ${id}, ${null},
                     ${pack.name}, ${pack.cents}, ${pack.cents === null ? 0 : STOCK_QUANTITY}, ${true})
             ON CONFLICT (id) DO NOTHING
             RETURNING id`;
