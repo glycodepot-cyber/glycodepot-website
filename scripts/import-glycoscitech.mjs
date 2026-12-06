@@ -1,0 +1,395 @@
+#!/usr/bin/env node
+/**
+ * Add the 204 Glycoscitech catalogue listings to the storefront, owned by the
+ * Glycoscitech vendor.
+ *
+ * Source of the copy: docs/glycoscitech-products.csv, which is the listing pack
+ * for the 204 products on the Glycoscitech catalogue (glycosci-tech.com),
+ * converted to CSV from docs/glycoscitech-src/table.md (the original export).
+ *
+ * What a row becomes:
+ *   products          one active listing, slug carries the CAS where it has one
+ *   product_variants  one variant per pack size, priced from the pack's USD figure
+ *   product_images    one photo from public/products/glycoscitech, by sub-category
+ *   product_categories a link to the sub-category's parent category
+ *   vendors           the Glycoscitech vendor, assigned as the listing owner
+ *
+ * Images ship with the repository rather than Vercel Blob, so the deployment
+ * needs no read-write token and nothing is hotlinked from the supplier.
+ *
+ * Safety rules, same as the other catalogue fills:
+ *  - Listings are matched by id, which is derived from the catalogue number.
+ *    Nothing is updated once it exists: the admin form is the editor, so a
+ *    price or a description corrected there is never undone by a rebuild.
+ *  - Only the vendor link is filled in on an existing listing, and only when
+ *    the listing has no owner yet.
+ *  - It runs from `prebuild`, where DATABASE_URL exists. Without it the script
+ *    logs and exits 0: a catalogue fill must never break a deployment.
+ *
+ * Usage:
+ *   DATABASE_URL=postgres://… node scripts/import-glycoscitech.mjs
+ *   node scripts/import-glycoscitech.mjs --dry-run
+ */
+
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { parseCsv } from "./import-glyconovo-content.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CSV_PATH = path.join(ROOT, "docs", "glycoscitech-products.csv");
+const CORRECTIONS_PATH = path.join(ROOT, "lib", "data", "glycoscitech-corrections.json");
+const IMAGE_DIR = path.join(ROOT, "public", "products", "glycoscitech");
+const IMAGE_SRC_PREFIX = "/products/glycoscitech";
+const ID_PREFIX = "gsc_";
+// Catalogue listings are made to order. A priced listing needs stock for its
+// pack sizes to be selectable and for checkout to open, so the import sets a
+// working quantity rather than leaving 204 listings that look sold out. Real
+// stock is set per listing in /admin/products.
+const STOCK_QUANTITY = 25;
+
+const VENDOR = {
+  id: "vnd_glycoscitech",
+  slug: "glycoscitech",
+  name: "Glycoscitech",
+  legalName: "Glycoscitech Co., Ltd",
+  contactEmail: "glycoscitech@hotmail.com",
+  website: "https://glycosci-tech.com",
+  country: "China",
+  notes: "Supplier of the 204 catalogue listings imported from the Glycoscitech catalogue.",
+};
+
+/**
+ * The pack files GlycoDepot's own departments against GlycoDepot's categories.
+ * A sub-category becomes the listing's primary category where the storefront
+ * already has that category; otherwise the department is used, so every listing
+ * still lands in a navigable page.
+ */
+const CATEGORY_BY_SUBCATEGORY = {
+  "Glycosaminoglycans (GAGs)": { slug: "glycosaminoglycans-gags", image: "gags.jpg" },
+  Oligosaccharides: { slug: "oligosaccharides", image: "oligosaccharides.jpg" },
+  Enzymes: { slug: "enzymes", image: "enzymes.jpg" },
+  Hydrolase: { slug: "hydrolase", image: "enzymes.jpg" },
+  Glycosidases: { slug: "glycosidases", image: "enzymes.jpg" },
+  Antibodies: { slug: "glycobiology", image: "probes.jpg" },
+  "Labelled Lectins": { slug: "labelled-lectins", image: "probes.jpg" },
+  "Reference standards": { slug: "glycoanalysis", image: "standards.jpg" },
+};
+
+const CATEGORY_BY_DEPARTMENT = {
+  Glycobiology: { slug: "glycobiology", image: "gags.jpg" },
+  Glycoanalysis: { slug: "glycoanalysis", image: "standards.jpg" },
+};
+
+const log = (...args) => console.log("[glycoscitech]", ...args);
+
+function describe(error) {
+  const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+  return `${code ? `${code} ` : ""}${error instanceof Error ? error.message : String(error)}`;
+}
+
+/** True when the last digit of a CAS Registry Number matches its checksum. */
+export function isValidCas(cas) {
+  if (!/^\d{2,7}-\d{2}-\d$/.test(cas)) return false;
+  const digits = cas.replace(/-/g, "");
+  const body = digits.slice(0, -1).split("").reverse();
+  const sum = body.reduce((acc, digit, index) => acc + (index + 1) * Number(digit), 0);
+  return sum % 10 === Number(digits.at(-1));
+}
+
+const slugify = (value) =>
+  String(value ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const dollarsToCents = (value) => {
+  const cleaned = String(value ?? "").replace(/[$,\s]/g, "");
+  if (!/^\d+(?:\.\d{1,2})?$/.test(cleaned)) return null;
+  const cents = Math.round(Number(cleaned) * 100);
+  // A stored .99 is the catalogue's internal "quote only" marker, never a price.
+  return cents > 0 && cents % 100 !== 99 ? cents : null;
+};
+
+/** "10 mg — $252; 20 mg — $420" → [{ name: "10 mg", cents: 25200 }, …]. */
+export function parsePacks(cell) {
+  const packs = [];
+  for (const piece of String(cell ?? "").split(";")) {
+    const text = piece.trim();
+    if (!text) continue;
+    const match =
+      text.match(/^(.*?)\s*[—–]\s*(\$[\d,]+(?:\.\d+)?|quote)\s*$/i) ??
+      text.match(/^(.*?)\s+-\s+(\$[\d,]+(?:\.\d+)?|quote)\s*$/i);
+    if (!match) continue;
+    packs.push({ name: match[1].trim(), cents: dollarsToCents(match[2]) });
+  }
+  return packs;
+}
+
+/** The pack shot for a listing, chosen by department then sub-category. */
+export function imageFor(department, subCategory) {
+  return (
+    CATEGORY_BY_SUBCATEGORY[subCategory] ?? CATEGORY_BY_DEPARTMENT[department] ?? null
+  );
+}
+
+/** The listing name: the pack title without the catalogue number in brackets. */
+export function cleanName(title, code) {
+  const text = String(title ?? "").trim();
+  const withoutCode = text
+    .replace(new RegExp(`\\s*[（(]\\s*${code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[)）]\\s*$`, "i"), "")
+    .trim();
+  return (withoutCode || text).replace(/\s{2,}/g, " ");
+}
+
+export async function readListings() {
+  const corrections = JSON.parse(await fs.readFile(CORRECTIONS_PATH, "utf-8"));
+  const [header, ...records] = parseCsv(await fs.readFile(CSV_PATH, "utf-8"));
+  const headers = header.map((name) => name.trim().toLowerCase());
+  for (const required of ["product title", "catalog no.", "pack sizes", "price (usd)"]) {
+    if (!headers.includes(required)) throw new Error(`docs/glycoscitech-products.csv is missing "${required}"`);
+  }
+  const rows = records.map((cells) =>
+    Object.fromEntries(headers.map((name, index) => [name, (cells[index] ?? "").trim()])),
+  );
+
+  return rows.map((row) => {
+    const code = row["catalog no."];
+    const fix = corrections[code] ?? null;
+    const title = fix?.title ?? row["product title"];
+    const name = cleanName(title, code);
+    const cas = fix?.cas ?? row["cas no."] ?? "";
+    let packs = parsePacks(fix?.price ?? row["price (usd)"]);
+    if (!packs.length) {
+      const single = dollarsToCents(fix?.price ?? row["from"]);
+      // A row whose pack column was lost still has one price: sell it as one pack
+      // rather than inventing sizes.
+      packs = [{ name: "1 pack", cents: single }];
+    }
+    const description = String(row["full description"] ?? "");
+    const junk = fix?.leadingNameInCopy;
+    const correctedDescription =
+      junk && description.startsWith(`${junk} `)
+        ? `${name} ${description.slice(junk.length + 1)}`
+        : description;
+    const category = imageFor(row["glycodepot department"], row["glycodepot sub-category"]);
+    return {
+      code,
+      name,
+      cas,
+      department: row["glycodepot department"],
+      subCategory: row["glycodepot sub-category"],
+      categorySlug: category?.slug ?? null,
+      image: category?.image ?? null,
+      purity: row["purity"] ?? "",
+      storage: row["storage"] ?? "",
+      shortDescription: row["short description"] ?? "",
+      description: correctedDescription,
+      keyword: row["keywords"] ?? "",
+      packs,
+    };
+  });
+}
+
+const seoDescription = (text) => {
+  const clean = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length <= 158) return clean;
+  const cut = clean.slice(0, 158);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[,;:]$/, "")}.`;
+};
+
+/**
+ * Apply the listings through any tagged-template SQL function (the Neon driver
+ * at build time, PGlite in the replay test).
+ */
+export async function runImport(sql, { dryRun = false } = {}) {
+  const listings = await readListings();
+  const codes = new Set();
+  for (const listing of listings) {
+    if (!listing.code) throw new Error("a row has no catalogue number");
+    if (codes.has(listing.code)) throw new Error(`catalogue number ${listing.code} appears twice`);
+    codes.add(listing.code);
+  }
+  const missingImages = [];
+  for (const file of new Set(listings.map((listing) => listing.image).filter(Boolean))) {
+    await fs.access(path.join(IMAGE_DIR, file)).catch(() => missingImages.push(file));
+  }
+  log(`${listings.length} listings, ${new Set(listings.map((l) => l.code)).size} catalogue numbers`);
+  if (missingImages.length) log(`WARNING missing pack shots in public/products/glycoscitech: ${missingImages.join(", ")}`);
+
+  if (dryRun) {
+    for (const listing of listings.slice(0, 5)) {
+      log(
+        `${listing.code} · ${listing.name} · ${listing.categorySlug} · ` +
+          listing.packs.map((pack) => `${pack.name}=${pack.cents ?? "quote"}`).join(", "),
+      );
+    }
+    log(`dry run: nothing written`);
+    return { dryRun: true, listings: listings.length };
+  }
+
+  const report = {
+    created: 0,
+    kept: 0,
+    variants: 0,
+    images: 0,
+    links: 0,
+    vendorLinked: 0,
+    noCategory: [],
+    failed: [],
+  };
+
+  // seed-vendors runs before this in `prebuild`, but a preview database may be
+  // older than that script; the vendor table is required for the vendor link.
+  await sql`CREATE TABLE IF NOT EXISTS vendors (
+    id text PRIMARY KEY,
+    slug text NOT NULL UNIQUE,
+    name text NOT NULL,
+    legal_name text,
+    contact_name text,
+    contact_email text,
+    cc_emails text,
+    phone text,
+    website text,
+    country text,
+    status text NOT NULL DEFAULT 'active',
+    notes text,
+    code text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+  )`;
+  await sql`INSERT INTO vendors (id, slug, name, legal_name, contact_email, website, country, notes)
+    VALUES (${VENDOR.id}, ${VENDOR.slug}, ${VENDOR.name}, ${VENDOR.legalName}, ${VENDOR.contactEmail},
+            ${VENDOR.website}, ${VENDOR.country}, ${VENDOR.notes})
+    ON CONFLICT (id) DO NOTHING`;
+  await sql`UPDATE vendors SET
+      website = COALESCE(NULLIF(website, ''), ${VENDOR.website}),
+      contact_email = COALESCE(NULLIF(contact_email, ''), ${VENDOR.contactEmail}),
+      legal_name = COALESCE(NULLIF(legal_name, ''), ${VENDOR.legalName}),
+      country = COALESCE(NULLIF(country, ''), ${VENDOR.country}),
+      updated_at = now()
+    WHERE id = ${VENDOR.id}`;
+
+  const categoryRows = await sql`SELECT id, slug FROM categories`;
+  const categoryIdBySlug = new Map(categoryRows.map((row) => [String(row.slug), String(row.id)]));
+  const existingSlugs = new Set(
+    (await sql`SELECT slug FROM products`).map((row) => String(row.slug)),
+  );
+  log(`${categoryIdBySlug.size} categories and ${existingSlugs.size} existing slugs read`);
+
+  for (const listing of listings) {
+    try {
+      const id = `${ID_PREFIX}${slugify(listing.code).replace(/-/g, "")}`;
+      const casSuffix = isValidCas(listing.cas) ? `-cas-${listing.cas}` : `-${slugify(listing.code)}`;
+      let slug = `${slugify(listing.name).slice(0, 80).replace(/-+$/, "")}${casSuffix}`;
+      for (let suffix = 2; existingSlugs.has(slug); suffix += 1) {
+        slug = `${slug.slice(0, 84)}-${suffix}`;
+      }
+      existingSlugs.add(slug);
+
+      const categoryId = listing.categorySlug
+        ? (categoryIdBySlug.get(listing.categorySlug) ?? null)
+        : null;
+      if (!categoryId) report.noCategory.push(listing.code);
+
+      const priced = listing.packs.filter((pack) => pack.cents !== null);
+      const priceCents = priced.length ? Math.min(...priced.map((pack) => pack.cents)) : null;
+      const isRfq = priced.length === 0;
+      const attributes = {
+        "supplier catalog number": listing.code,
+        ...(listing.purity ? { Purity: listing.purity } : {}),
+        ...(listing.storage ? { Storage: listing.storage } : {}),
+      };
+      const seoTitle = `${listing.name}${isValidCas(listing.cas) ? `, CAS ${listing.cas}` : ""} | GlycoDepot`;
+
+      const created = await sql`INSERT INTO products
+          (id, slug, sku, name, short_description, description, primary_category_id, unit,
+           price_cents, currency, stock_quantity, is_rfq, is_active, vendor, vendor_id, tags,
+           attributes, seo_title, seo_description, focus_keyword)
+        VALUES (${id}, ${slug}, ${listing.code}, ${listing.name},
+                ${listing.shortDescription || null}, ${listing.description || null},
+                ${categoryId}, ${null}, ${priceCents}, ${"USD"},
+                ${priceCents === null ? 0 : STOCK_QUANTITY}, ${isRfq}, ${true},
+                ${VENDOR.legalName}, ${VENDOR.id}, ARRAY[]::text[],
+                ${JSON.stringify(attributes)}::jsonb, ${seoTitle},
+                ${seoDescription(listing.shortDescription) || null}, ${listing.keyword || null})
+        ON CONFLICT (id) DO NOTHING
+        RETURNING id`;
+
+      if (!created.length) {
+        // Already imported: only an ownerless listing is adopted, so a vendor
+        // change made in the admin survives every rebuild.
+        const adopted = await sql`UPDATE products
+            SET vendor_id = ${VENDOR.id}, vendor = ${VENDOR.legalName}, updated_at = now()
+            WHERE id = ${id} AND vendor_id IS NULL
+            RETURNING id`;
+        report.vendorLinked += adopted.length;
+        report.kept += 1;
+      } else {
+        report.created += 1;
+        const link = await sql`INSERT INTO product_categories (product_id, category_id)
+          VALUES (${id}, ${categoryId}) ON CONFLICT DO NOTHING RETURNING product_id`;
+        report.links += link.length;
+
+        for (const [index, pack] of listing.packs.entries()) {
+          const variantId = `${id}_${slugify(pack.name) || `pack${index + 1}`}`;
+          const variant = await sql`INSERT INTO product_variants
+              (id, product_id, sku, name, price_cents, stock_quantity, is_active)
+            VALUES (${variantId}, ${id}, ${`${listing.code}-${slugify(pack.name).toUpperCase()}`},
+                    ${pack.name}, ${pack.cents}, ${pack.cents === null ? 0 : STOCK_QUANTITY}, ${true})
+            ON CONFLICT (id) DO NOTHING
+            RETURNING id`;
+          report.variants += variant.length;
+        }
+
+        if (listing.image) {
+          const alt = `${listing.name}${isValidCas(listing.cas) ? `, CAS ${listing.cas}` : ""}`;
+          const image = await sql`INSERT INTO product_images (product_id, src, alt, position)
+            SELECT ${id}, ${`${IMAGE_SRC_PREFIX}/${listing.image}`}, ${alt}, 0
+            WHERE NOT EXISTS (
+              SELECT 1 FROM product_images WHERE product_id = ${id} AND src = ${`${IMAGE_SRC_PREFIX}/${listing.image}`}
+            )
+            RETURNING product_id`;
+          report.images += image.length;
+        }
+      }
+    } catch (error) {
+      // One bad row must not stop the other 203; the log names it.
+      report.failed.push(`${listing.code}: ${describe(error)}`);
+    }
+  }
+
+  log(
+    `created ${report.created}, already present ${report.kept} (vendor link filled on ${report.vendorLinked}), ` +
+      `${report.variants} pack sizes, ${report.images} photos, ${report.links} category links`,
+  );
+  if (report.noCategory.length) {
+    log(`WARNING ${report.noCategory.length} listings had no matching category: ${report.noCategory.slice(0, 5).join(", ")}`);
+  }
+  for (const failure of report.failed.slice(0, 10)) log(`FAILED ${failure}`);
+  return report;
+}
+
+async function main() {
+  if (process.argv.includes("--dry-run")) {
+    await runImport(null, { dryRun: true });
+    return;
+  }
+  if (!process.env.DATABASE_URL) {
+    log("DATABASE_URL is not set — skipping (nothing was written)");
+    return;
+  }
+  const { neon } = await import("@neondatabase/serverless");
+  await runImport(neon(process.env.DATABASE_URL));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    // Never fail the build over a catalogue fill; the log is the alert.
+    console.error("[glycoscitech] import failed:", describe(error));
+  });
+}
