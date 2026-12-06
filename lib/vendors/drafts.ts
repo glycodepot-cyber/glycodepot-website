@@ -23,6 +23,12 @@ export type VendorLine = {
   vendorSku?: string | null;
   quantity: number;
   requiresDryIce?: boolean;
+  /**
+   * Catalogue price on file for this product, printed in the draft only. The
+   * storefront shows no price for these listings until the supplier confirms
+   * it; the draft asks them to check this figure against their quotation.
+   */
+  priceNote?: string | null;
 };
 
 export type VendorDraft = {
@@ -33,7 +39,7 @@ export type VendorDraft = {
   contactName: string | null;
   subject: string;
   body: string;
-  items: Array<{ name: string; sku: string | null; vendorSku: string | null; quantity: number; requiresDryIce: boolean }>;
+  items: Array<{ name: string; sku: string | null; vendorSku: string | null; quantity: number; requiresDryIce: boolean; priceNote: string | null }>;
   /** False when the vendor has no purchasing email yet; the CRM should not send it. */
   ready: boolean;
 };
@@ -62,8 +68,11 @@ function itemLine(item: VendorDraft["items"][number], index: number): string {
     item.vendorSku ? `Your cat. no. ${item.vendorSku}` : null,
     item.sku ? `our ref. ${item.sku}` : null,
   ].filter(Boolean).join(", ");
+  const price = item.priceNote
+    ? `\n   Catalogue price on file: ${item.priceNote} — please confirm`
+    : "";
   const extra = item.requiresDryIce ? "\n   Cold chain / dry ice shipment required" : "";
-  return `${index + 1}. ${item.name}${ids ? ` (${ids})` : ""}\n   Quantity: ${item.quantity}${extra}`;
+  return `${index + 1}. ${item.name}${ids ? ` (${ids})` : ""}\n   Quantity: ${item.quantity}${price}${extra}`;
 }
 
 function draftFor(vendor: VendorContact, lines: VendorLine[], ctx: DraftContext): VendorDraft {
@@ -73,6 +82,7 @@ function draftFor(vendor: VendorContact, lines: VendorLine[], ctx: DraftContext)
     vendorSku: l.vendorSku ?? null,
     quantity: l.quantity,
     requiresDryIce: Boolean(l.requiresDryIce),
+    priceNote: l.priceNote?.trim() || null,
   }));
   const company = vendor.legalName || vendor.name;
   const greeting = vendor.contactName?.trim() ? `Dear ${vendor.contactName.trim()},` : `Dear ${vendor.name} team,`;
@@ -90,7 +100,7 @@ function draftFor(vendor: VendorContact, lines: VendorLine[], ctx: DraftContext)
       ? [
           greeting,
           "",
-          `GlycoDepot has a customer enquiry for the following ${vendor.name} product${items.length === 1 ? "" : "s"}. Could you please send your quotation with price, pack size, current availability and lead time for each line?`,
+          `GlycoDepot has a customer enquiry for the following ${vendor.name} product${items.length === 1 ? "" : "s"}. Could you please send your quotation with price, pack size, current availability, lead time and an all-in price including shipping for each line?`,
           "",
           list,
           "",

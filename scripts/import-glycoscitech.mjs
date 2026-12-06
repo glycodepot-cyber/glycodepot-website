@@ -8,8 +8,8 @@
  * converted to CSV from docs/glycoscitech-src/table.md (the original export).
  *
  * What a row becomes:
- *   products          one active listing, slug carries the CAS where it has one
- *   product_variants  one variant per pack size, priced from the pack's USD figure
+ *   products          one active quote-only listing, slug carries the CAS where it has one
+ *   product_variants  one variant per pack size, with no storefront price
  *   product_images    one photo from public/products/glycoscitech, by sub-category
  *   product_categories a link to the sub-category's parent category
  *   vendors           the Glycoscitech vendor, assigned as the listing owner
@@ -43,11 +43,12 @@ const CORRECTIONS_PATH = path.join(ROOT, "lib", "data", "glycoscitech-correction
 const IMAGE_DIR = path.join(ROOT, "public", "products", "glycoscitech");
 const IMAGE_SRC_PREFIX = "/products/glycoscitech";
 const ID_PREFIX = "gsc_";
-// Catalogue listings are made to order. A priced listing needs stock for its
-// pack sizes to be selectable and for checkout to open, so the import sets a
-// working quantity rather than leaving 204 listings that look sold out. Real
-// stock is set per listing in /admin/products.
-const STOCK_QUANTITY = 25;
+// The catalogue's USD figures are the supplier's own figures, not a price
+// GlycoDepot has confirmed, so they are never written to price_cents: they go
+// into the internal "supplier price" attribute, which the vendor enquiry draft
+// reads back and no customer-facing page renders. Stock is set by the owner
+// once the supplier confirms it, so an imported listing starts at 0; a
+// quote-only listing stays selectable and orderable through the quote flow.
 
 const VENDOR = {
   id: "vnd_glycoscitech",
@@ -105,6 +106,8 @@ const slugify = (value) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+
+const usd = (cents) => `$${(Number(cents) / 100).toFixed(2)}`;
 
 const dollarsToCents = (value) => {
   const cleaned = String(value ?? "").replace(/[$,\s]/g, "");
@@ -210,6 +213,56 @@ const seoDescription = (text) => {
 };
 
 /**
+ * The first import wrote the catalogue's USD figures as storefront prices. They
+ * are supplier references until the owner confirms them against a quotation, so
+ * they belong in the internal "supplier price" attribute instead: every
+ * customer-facing surface (product page, cards, structured data, merchant feed,
+ * checkout) reads price_cents.
+ *
+ * Runs once, recorded in catalog_imports. A price typed into /admin/products
+ * after that run is the owner's decision and survives every later build.
+ */
+const PRICE_HIDE_RUN = "glycoscitech-quote-only-2026-12-06";
+
+export async function hideCataloguePrices(sql) {
+  const done = await sql`SELECT 1 FROM catalog_imports WHERE source_filename = ${PRICE_HIDE_RUN} LIMIT 1`;
+  if (done.length) return 0;
+
+  const rows = await sql`SELECT p.id, p.price_cents,
+      COALESCE((
+        SELECT json_agg(json_build_object('name', v.name, 'cents', v.price_cents) ORDER BY v.price_cents, v.name)
+        FROM product_variants v
+        WHERE v.product_id = p.id AND v.price_cents IS NOT NULL
+      ), '[]'::json) AS packs
+    FROM products p
+    WHERE p.id LIKE 'gsc\\_%'`;
+
+  let moved = 0;
+  for (const row of rows) {
+    const packs = Array.isArray(row.packs) ? row.packs : [];
+    if (!packs.length && row.price_cents === null) continue;
+    const label = packs.length
+      ? packs.map((pack) => `${usd(pack.cents)} (${pack.name})`).join("; ")
+      : usd(row.price_cents);
+    await sql`UPDATE products SET
+        price_cents = NULL, compare_at_price_cents = NULL,
+        is_rfq = true, stock_quantity = 0,
+        attributes = COALESCE(attributes, '{}'::jsonb) || jsonb_build_object('supplier price', ${label}::text),
+        updated_at = now()
+      WHERE id = ${row.id}`;
+    await sql`UPDATE product_variants SET
+        price_cents = NULL, compare_at_price_cents = NULL, stock_quantity = 0, updated_at = now()
+      WHERE product_id = ${row.id}`;
+    moved += 1;
+  }
+
+  await sql`INSERT INTO catalog_imports (source_filename, source_sha256, imported_products, notes)
+    VALUES (${PRICE_HIDE_RUN}, ${"one-shot"}, ${moved},
+            ${JSON.stringify({ movedTo: "supplier price", products: moved })}::jsonb)`;
+  return moved;
+}
+
+/**
  * Apply the listings through any tagged-template SQL function (the Neon driver
  * at build time, PGlite in the replay test).
  */
@@ -310,11 +363,13 @@ export async function runImport(sql, { dryRun = false } = {}) {
         : null;
       if (!categoryId) report.noCategory.push(listing.code);
 
-      const priced = listing.packs.filter((pack) => pack.cents !== null);
-      const priceCents = priced.length ? Math.min(...priced.map((pack) => pack.cents)) : null;
-      const isRfq = priced.length === 0;
+      const quoted = listing.packs.filter((pack) => pack.cents !== null);
+      const supplierPrice = quoted.length
+        ? quoted.map((pack) => `${usd(pack.cents)} (${pack.name})`).join("; ")
+        : null;
       const attributes = {
         "supplier catalog number": listing.code,
+        ...(supplierPrice ? { "supplier price": supplierPrice } : {}),
         ...(listing.purity ? { Purity: listing.purity } : {}),
         ...(listing.storage ? { Storage: listing.storage } : {}),
       };
@@ -330,8 +385,8 @@ export async function runImport(sql, { dryRun = false } = {}) {
            attributes, seo_title, seo_description, focus_keyword)
         VALUES (${id}, ${slug}, ${null}, ${listing.name},
                 ${listing.shortDescription || null}, ${listing.description || null},
-                ${categoryId}, ${null}, ${priceCents}, ${"USD"},
-                ${priceCents === null ? 0 : STOCK_QUANTITY}, ${isRfq}, ${true},
+                ${categoryId}, ${null}, ${null}, ${"USD"},
+                ${0}, ${true}, ${true},
                 ${VENDOR.legalName}, ${VENDOR.id}, ARRAY[]::text[],
                 ${JSON.stringify(attributes)}::jsonb, ${seoTitle},
                 ${seoDescription(listing.shortDescription) || null}, ${listing.keyword || null})
@@ -383,7 +438,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
           const variant = await sql`INSERT INTO product_variants
               (id, product_id, sku, name, price_cents, stock_quantity, is_active)
             VALUES (${variantId}, ${id}, ${null},
-                    ${pack.name}, ${pack.cents}, ${pack.cents === null ? 0 : STOCK_QUANTITY}, ${true})
+                    ${pack.name}, ${null}, ${0}, ${true})
             ON CONFLICT (id) DO NOTHING
             RETURNING id`;
           report.variants += variant.length;
@@ -406,10 +461,13 @@ export async function runImport(sql, { dryRun = false } = {}) {
     }
   }
 
+  const pricesMoved = await hideCataloguePrices(sql);
+
   log(
     `created ${report.created}, already present ${report.kept} (vendor link filled on ${report.vendorLinked}), ` +
       `${report.variants} pack sizes, ${report.images} photos, ${report.links} category links` +
-      (report.slugRenamed ? `, ${report.slugRenamed} slugs renamed` : ""),
+      (report.slugRenamed ? `, ${report.slugRenamed} slugs renamed` : "") +
+      (pricesMoved ? `, ${pricesMoved} catalogue prices moved out of the storefront` : ""),
   );
   if (report.noCategory.length) {
     log(`WARNING ${report.noCategory.length} listings had no matching category: ${report.noCategory.slice(0, 5).join(", ")}`);

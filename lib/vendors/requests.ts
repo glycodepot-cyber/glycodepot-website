@@ -22,11 +22,15 @@ export async function vendorDraftsFor(lines: SoldLine[], ctx: DraftContext): Pro
     const ids = [...new Set(lines.map((l) => l.productId).filter((id): id is string => Boolean(id)))];
     if (!ids.length) return [];
     await ensureVendorSchema();
-    const rows = await getDb()`SELECT p.id AS product_id, p.attributes->>'Supplier catalog number' AS vendor_sku,
+    // Attribute keys are case-sensitive in jsonb, and older imports wrote them
+    // in lower case, so both spellings are read.
+    const rows = await getDb()`SELECT p.id AS product_id,
+        COALESCE(p.attributes->>'Supplier catalog number', p.attributes->>'supplier catalog number') AS vendor_sku,
+        COALESCE(p.attributes->>'Supplier price', p.attributes->>'supplier price') AS supplier_price,
         v.id, v.name, v.legal_name, v.contact_name, v.contact_email, v.cc_emails
       FROM products p JOIN vendors v ON v.id = p.vendor_id
       WHERE p.id = ANY(${ids}) AND v.status = 'active'`;
-    type Row = { product_id: string; vendor_sku: string | null; id: string; name: string; legal_name: string | null;
+    type Row = { product_id: string; vendor_sku: string | null; supplier_price: string | null; id: string; name: string; legal_name: string | null;
       contact_name: string | null; contact_email: string | null; cc_emails: string | null };
     const byProduct = new Map((rows as Row[]).map((r) => [r.product_id, r]));
     const vendorLines: VendorLine[] = [];
@@ -40,6 +44,9 @@ export async function vendorDraftsFor(lines: SoldLine[], ctx: DraftContext): Pro
         vendorSku: row.vendor_sku,
         quantity: line.quantity,
         requiresDryIce: line.requiresDryIce,
+        // Back-office figure from the supplier catalogue; it is in this draft
+        // only, never on a customer-facing page.
+        priceNote: row.supplier_price,
       });
     }
     return buildVendorDrafts(vendorLines, ctx);
