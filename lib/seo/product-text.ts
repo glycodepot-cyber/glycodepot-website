@@ -44,11 +44,12 @@ export function productChemistry(product: Product) {
 /** Specification rows shown on the page and in Product structured data. */
 /**
  * Attribute keys that exist for admin and supplier work but must never reach a
- * customer-facing page or its structured data. The supplier catalog number is
- * read from this attribute when GlycoDepot drafts a supplier enquiry
- * (lib/vendors/store.ts), so it stays in the database and is filtered here.
+ * customer-facing page or its structured data. The supplier catalog number and
+ * the catalogue's unconfirmed price are read from these attributes when
+ * GlycoDepot drafts a supplier enquiry (lib/vendors/requests.ts), so they stay
+ * in the database and are filtered here.
  */
-const INTERNAL_ATTRIBUTE_KEYS = new Set(["supplier catalog number"]);
+const INTERNAL_ATTRIBUTE_KEYS = new Set(["supplier catalog number", "supplier price"]);
 
 function publicAttributes(attributes: Record<string, string> | undefined): Record<string, string> {
   if (!attributes) return {};
