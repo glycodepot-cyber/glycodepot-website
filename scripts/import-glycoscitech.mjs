@@ -175,6 +175,13 @@ export async function readListings() {
       junk && description.startsWith(`${junk} `)
         ? `${name} ${description.slice(junk.length + 1)}`
         : description;
+    // The pack's keyword list opens with the catalogue number, which is a
+    // supplier reference: it would otherwise reach the page's meta keywords.
+    const keywords = String(row["keywords"] ?? "")
+      .split(/[,;]/)
+      .map((word) => word.trim())
+      .filter((word) => word && word.toLowerCase() !== code.toLowerCase())
+      .join(", ");
     const category = imageFor(row["glycodepot department"], row["glycodepot sub-category"]);
     return {
       code,
@@ -188,7 +195,7 @@ export async function readListings() {
       storage: row["storage"] ?? "",
       shortDescription: row["short description"] ?? "",
       description: correctedDescription,
-      keyword: row["keywords"] ?? "",
+      keyword: keywords,
       packs,
     };
   });
@@ -334,8 +341,11 @@ export async function runImport(sql, { dryRun = false } = {}) {
             SET vendor_id = COALESCE(vendor_id, ${VENDOR.id}),
                 vendor = COALESCE(vendor, ${VENDOR.legalName}),
                 sku = CASE WHEN sku = ${listing.code} THEN NULL ELSE sku END,
+                focus_keyword = CASE WHEN focus_keyword ILIKE ${`%${listing.code}%`}
+                                     THEN ${listing.keyword || null} ELSE focus_keyword END,
                 updated_at = now()
-            WHERE id = ${id} AND (vendor_id IS NULL OR sku = ${listing.code})
+            WHERE id = ${id}
+              AND (vendor_id IS NULL OR sku = ${listing.code} OR focus_keyword ILIKE ${`%${listing.code}%`})
             RETURNING id`;
         report.vendorLinked += adopted.length;
         const clearedSku = await sql`UPDATE product_variants SET sku = NULL
