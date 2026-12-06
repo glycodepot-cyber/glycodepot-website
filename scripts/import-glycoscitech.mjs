@@ -247,6 +247,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
     links: 0,
     vendorLinked: 0,
     skuCleared: 0,
+    slugRenamed: 0,
     noCategory: [],
     failed: [],
   };
@@ -292,10 +293,15 @@ export async function runImport(sql, { dryRun = false } = {}) {
   for (const listing of listings) {
     try {
       const id = `${ID_PREFIX}${slugify(listing.code).replace(/-/g, "")}`;
-      const casSuffix = isValidCas(listing.cas) ? `-cas-${listing.cas}` : `-${slugify(listing.code)}`;
-      let slug = `${slugify(listing.name).slice(0, 80).replace(/-+$/, "")}${casSuffix}`;
+      // The CAS in the slug is what puts the number in the image file name and
+      // the specification table. A listing without one gets a plain name-only
+      // slug: the vendor's catalogue number is internal and must not end up in
+      // a public URL.
+      const nameSlug = slugify(listing.name).slice(0, 80).replace(/-+$/, "");
+      const casSuffix = isValidCas(listing.cas) ? `-cas-${listing.cas}` : "";
+      let slug = `${nameSlug}${casSuffix}`;
       for (let suffix = 2; existingSlugs.has(slug); suffix += 1) {
-        slug = `${slug.slice(0, 84)}-${suffix}`;
+        slug = `${nameSlug.slice(0, 76)}${casSuffix}-${suffix}`;
       }
       existingSlugs.add(slug);
 
@@ -348,6 +354,19 @@ export async function runImport(sql, { dryRun = false } = {}) {
               AND (vendor_id IS NULL OR sku = ${listing.code} OR focus_keyword ILIKE ${`%${listing.code}%`})
             RETURNING id`;
         report.vendorLinked += adopted.length;
+        // A listing imported before the slug stopped carrying the catalogue
+        // number still has it in its URL; it is renamed on this run.
+        const legacySlug = `${nameSlug}-${slugify(listing.code)}`;
+        if (legacySlug !== slug && existingSlugs.has(legacySlug)) {
+          const renamed = await sql`UPDATE products SET slug = ${slug}, updated_at = now()
+            WHERE id = ${id} AND slug = ${legacySlug}
+            RETURNING id`;
+          if (renamed.length) {
+            existingSlugs.delete(legacySlug);
+            existingSlugs.add(slug);
+            report.slugRenamed += 1;
+          }
+        }
         const clearedSku = await sql`UPDATE product_variants SET sku = NULL
           WHERE product_id = ${id} AND sku LIKE ${`${listing.code}%`}
           RETURNING id`;
@@ -389,7 +408,8 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
   log(
     `created ${report.created}, already present ${report.kept} (vendor link filled on ${report.vendorLinked}), ` +
-      `${report.variants} pack sizes, ${report.images} photos, ${report.links} category links`,
+      `${report.variants} pack sizes, ${report.images} photos, ${report.links} category links` +
+      (report.slugRenamed ? `, ${report.slugRenamed} slugs renamed` : ""),
   );
   if (report.noCategory.length) {
     log(`WARNING ${report.noCategory.length} listings had no matching category: ${report.noCategory.slice(0, 5).join(", ")}`);
