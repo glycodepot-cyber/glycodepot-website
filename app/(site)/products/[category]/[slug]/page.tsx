@@ -166,6 +166,9 @@ export default async function ProductPage({ params }: PageProps) {
 
   const related = await listRelatedProducts(product, 4);
   const image = product.images[0];
+  // Glyco MindSynth listings carry their structure drawing behind the card, so
+  // the chemistry is on the page and not only in the specification table.
+  const structure = product.images[1];
   const references = productReferences(product.id);
   const canonical = canonicalSiteUrl(product.canonicalUrl, `/products/${cat.slug}/${product.slug}`);
   const seo = isUdpGalnaz(product.slug) ? udpGalnazSeo : null;
@@ -278,6 +281,24 @@ export default async function ProductPage({ params }: PageProps) {
                   </p>
                 </div>
               )}
+
+              {structure ? (
+                <figure className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-6">
+                  <Image
+                    src={structure.src}
+                    alt={structure.alt}
+                    width={320}
+                    height={320}
+                    className="mx-auto h-auto w-full max-w-[280px] object-contain"
+                  />
+                  <figcaption className="mt-3 text-center text-[13px] leading-relaxed text-[var(--color-muted-foreground)]">
+                    {chemistry
+                      ? `Chemical structure — ${chemistry.formula}, MW ${chemistry.molecularWeight} g/mol.`
+                      : "Chemical structure."}{" "}
+                    The lot-specific CoA carries the specification that ships.
+                  </figcaption>
+                </figure>
+              ) : null}
             </div>
 
             {/* Specs */}

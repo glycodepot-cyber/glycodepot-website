@@ -1,3 +1,5 @@
+import chemistrySupplement from "../data/glycomindsynth-structures.json";
+
 /**
  * Verified chemical identity for catalogue entries, keyed by CAS number.
  *
@@ -991,6 +993,22 @@ const PARSED: Record<string, readonly [string, number]> = (() => {
   }
   return map;
 })();
+
+/**
+ * The Glyco MindSynth compounds added to the catalogue after this table was
+ * generated. scripts/fetch-glycomindsynth-structures.mjs reads them from the
+ * same source by CAS number, so they belong in the same lookup; keeping them in
+ * their own file leaves the generated table above exactly as it was written.
+ */
+type ChemistrySupplement = { formula?: string; molecularWeight?: number };
+const SUPPLEMENT: Record<string, ChemistrySupplement> =
+  (chemistrySupplement as { chemistry?: Record<string, ChemistrySupplement> }).chemistry ?? {};
+
+for (const [cas, row] of Object.entries(SUPPLEMENT)) {
+  if (PARSED[cas]) continue;
+  const weight = Number(row?.molecularWeight);
+  if (row?.formula && Number.isFinite(weight)) PARSED[cas] = [String(row.formula), weight];
+}
 
 /** Verified chemistry for a bare CAS number, or null when we hold no record. */
 export function chemistryForCas(cas: string | null | undefined): ChemistryProfile | null {
