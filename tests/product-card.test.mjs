@@ -5,6 +5,7 @@ import {
   CARD_IMAGE_PREFIX,
   cardCasFromSlug,
   cardImageSrc,
+  cardLabelName,
   cardPacks,
   cardSlug,
   cardTitleFromSlug,
@@ -41,10 +42,20 @@ test("the card reads the CAS from the slug when the listing has one", () => {
 test("the card name steps down as the name grows", () => {
   const short = cardTitleSize("Heparin sodium salt");
   const long = cardTitleSize("Fluorescein Chondroitin sulfate B sodium salt; Fluorescein Dermatan sulfate sodium salt (DS-Flu)");
-  assert.equal(short, 76);
+  assert.equal(short, 52);
   assert.ok(long < short);
-  assert.ok(long >= 50, "the longest catalogue name must still fit");
-  assert.equal(cardTitleSize("a".repeat(96)), 50);
+  assert.ok(long >= 34, "the longest catalogue name must still fit beside the bottle");
+  assert.equal(cardTitleSize("a".repeat(96)), 34);
+});
+
+test("the bottle label keeps a readable name, cut at a word boundary", () => {
+  assert.equal(cardLabelName("Heparin sodium salt"), "Heparin sodium salt");
+  const long = cardLabelName(
+    "Fluorescein Chondroitin sulfate B sodium salt; Fluorescein Dermatan sulfate sodium salt (DS-Flu)",
+  );
+  assert.ok(long.length <= 54, long);
+  assert.ok(long.endsWith("…"), long);
+  assert.ok(!/\s…$/.test(long), long);
 });
 
 test("pack sizes are trimmed, de-duplicated and capped", () => {
