@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/prebake-catalog.mjs && node scripts/repair-product-names.mjs && node scripts/import-glyconovo-content.mjs && node scripts/attach-repo-images.mjs && node scripts/seed-vendors.mjs && node scripts/import-glycoscitech.mjs",
+    "prebuild": "node scripts/prebake-catalog.mjs && node scripts/repair-product-names.mjs && node scripts/import-glyconovo-content.mjs && node scripts/attach-repo-images.mjs && node scripts/seed-vendors.mjs && node scripts/import-glycoscitech.mjs && node scripts/import-glycomindsynth.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:crm": "node --experimental-transform-types --test tests/metis-client.test.mjs tests/crm-client.test.mjs tests/sales-message.test.mjs tests/estimates.test.mjs tests/spam-guard.test.mjs tests/vendor-drafts.test.mjs tests/abandoned-checkout.test.mjs tests/product-card.test.mjs",
+    "test:crm": "node --experimental-transform-types --test tests/metis-client.test.mjs tests/crm-client.test.mjs tests/sales-message.test.mjs tests/estimates.test.mjs tests/spam-guard.test.mjs tests/vendor-drafts.test.mjs tests/abandoned-checkout.test.mjs tests/product-card.test.mjs tests/glycomindsynth-match.test.mjs",
     "prebake": "node scripts/prebake-catalog.mjs",
     "import:products": "dotenv -e .env.local -- node scripts/import-products.mjs",
     "import:glyconovo": "node scripts/import-glyconovo-content.mjs",

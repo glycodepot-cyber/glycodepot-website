@@ -1,0 +1,7332 @@
+{
+  "generatedAt": "2026-12-07T02:11:25.609Z",
+  "source": "https://glycomindsynth.com/carbohydrate_compounds",
+  "vendorId": "vnd_glyco_mindsynth",
+  "products": {
+    "bprd_14998": {
+      "catalogNumber": "332",
+      "cas": "79733-86-1",
+      "purity": "95-98%",
+      "name": "1,3,4,6-Tetra-O-acetyl-2-deoxy-2-N-phthalimido-b-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/332/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 114
+        },
+        {
+          "label": "5 g",
+          "usd": 196
+        },
+        {
+          "label": "25 g",
+          "usd": 557
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14997": {
+      "catalogNumber": "603",
+      "cas": "22900-11-4",
+      "purity": "95-98%",
+      "name": "(2S,4S,5R,6R)-Methyl 5-acetamido-2,4-dihydroxy-6-((1R,2R)-1,2,3-trihydroxypropyl)tetrahydro-2H-pyran-2-carboxylate",
+      "url": "https://glycomindsynth.com/product_detail/603/Monosaccharide",
+      "packs": [
+        {
+          "label": "10 g",
+          "usd": 195
+        },
+        {
+          "label": "50 g",
+          "usd": 598
+        },
+        {
+          "label": "250 g",
+          "usd": 1875
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14996": {
+      "catalogNumber": "605",
+      "cas": "73208-82-9",
+      "purity": "95-98%",
+      "name": "(1S,2R)-1-((2R,3R,4S)-3-Acetamido-4,6-diacetoxy-6-(methoxycarbonyl)tetrahydro-2H-pyran-2-yl)propane-1,2,3-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/605/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 38
+        },
+        {
+          "label": "5 g",
+          "usd": 133
+        },
+        {
+          "label": "25 g",
+          "usd": 465
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14995": {
+      "catalogNumber": "607",
+      "cas": "4887-11-0",
+      "purity": "95-98%",
+      "name": "2,4,7,8,9-Penta-O-acetyl N-acetylneuraminic acid",
+      "url": "https://glycomindsynth.com/product_detail/607/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 693
+        },
+        {
+          "label": "25 g",
+          "usd": 2432
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14994": {
+      "catalogNumber": "692",
+      "cas": "73960-72-2",
+      "purity": "95-98%",
+      "name": "(1S,2R)-1-((2R,3R,4S)-3-Acetamido-4-acetoxy-6-(methoxycarbonyl)-3,4-dihydro-2H-pyran-2-yl)propane-1,2,3-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/692/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 850
+        },
+        {
+          "label": "5 g",
+          "usd": 2325
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14993": {
+      "catalogNumber": "694",
+      "cas": "117405-58-0",
+      "purity": "95-98%",
+      "name": "(1S,2R)-1-((2R,3S,4R,6S)-3-Acetamido-4,6-diacetoxy-5-fluoro-6-(methoxycarbonyl)tetrahydro-2H-pyran-2-yl)propane-1,2,3-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/694/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 890
+        },
+        {
+          "label": "5 g",
+          "usd": 2670
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14992": {
+      "catalogNumber": "695",
+      "cas": "197720-48-2",
+      "purity": "95-98%",
+      "name": "D-erythro-α-L-manno-2-Nonulopyranosonic acid, 5-(acetylamino)-3,5-dideoxy-3-fluoro-, methyl ester, 4,7,8,9-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/695/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 950
+        },
+        {
+          "label": "5 g",
+          "usd": 2900
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14990": {
+      "catalogNumber": "1107",
+      "cas": "118977-26-7",
+      "purity": "95-98%",
+      "name": "α-Neuraminic acid, N-acetyl-2-S-phenyl-2-thio-, methyl ester, 4,7,8,9-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/1107/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 176
+        },
+        {
+          "label": "5 g",
+          "usd": 614
+        },
+        {
+          "label": "25 g",
+          "usd": 1832
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14989": {
+      "catalogNumber": "1108",
+      "cas": "950669-95-1",
+      "purity": "95-98%",
+      "name": "α-Neuraminic acid, N-acetyl-2-O-2-propyn-1-yl-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1108/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 894
+        },
+        {
+          "label": "5 g",
+          "usd": 2358
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14988": {
+      "catalogNumber": "1109",
+      "cas": "1800380-58-8",
+      "purity": "95-98%",
+      "name": "α-Neuraminic acid, N-acetyl-2-O-(3-chloropropyl)-, methyl ester, 4,7,8,9-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/1109/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1254
+        },
+        {
+          "label": "5 g",
+          "usd": 2758
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14987": {
+      "catalogNumber": "1110",
+      "cas": "1669415-31-9",
+      "purity": "95-98%",
+      "name": "α-Neuraminic acid, N-acetyl-2-O-(3-azidopropyl)-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1110/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1254
+        },
+        {
+          "label": "5 g",
+          "usd": 2758
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14986": {
+      "catalogNumber": "1111",
+      "cas": "1021945-43-6",
+      "purity": "95-98%",
+      "name": "α-Neuraminic acid, N-acetyl-2-O-[2-[2-(2-azidoethoxy)ethoxy]ethyl]-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1111/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1456
+        },
+        {
+          "label": "5 g",
+          "usd": 2854
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14985": {
+      "catalogNumber": "1112",
+      "cas": "1798817-00-1",
+      "purity": "95-98%",
+      "name": "Neuraminic acid, N-acetyl-9-azido-9-deoxy-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1112/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1125
+        },
+        {
+          "label": "5 g",
+          "usd": 2854
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14984": {
+      "catalogNumber": "1113",
+      "cas": "219814-64-9",
+      "purity": "95-98%",
+      "name": "Neuraminic acid, N-acetyl-9-azido-9-deoxy-, methyl ester, 2,4,7,8-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/1113/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1156
+        },
+        {
+          "label": "5 g",
+          "usd": 3854
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14983": {
+      "catalogNumber": "1114",
+      "cas": "219814-65-0",
+      "purity": "95-98%",
+      "name": "β-Neuraminic acid, N-acetyl-9-azido-9-deoxy-2-S-phenyl-2-thio-, methyl ester, 4,7,8-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1114/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1254
+        },
+        {
+          "label": "5 g",
+          "usd": 3922
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14982": {
+      "catalogNumber": "1115",
+      "cas": "2966838-86-6",
+      "purity": "95-98%",
+      "name": "β-Neuraminic acid, N-acetyl-9-azido-9-deoxy-2-S-4-Methylphenyl-2-thio-, methyl ester, 4,7,8-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1115/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1254
+        },
+        {
+          "label": "5 g",
+          "usd": 3922
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14981": {
+      "catalogNumber": "345",
+      "cas": "79528-49-7",
+      "purity": "95-98%",
+      "name": "Phenyl-3,4,6-tri-O-acetyl-2-deoxy-2-phthalimido-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/345/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 460
+        },
+        {
+          "label": "5 g",
+          "usd": 1840
+        },
+        {
+          "label": "25 g",
+          "usd": 5240
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14980": {
+      "catalogNumber": "346",
+      "cas": "172847-90-4",
+      "purity": "95-98%",
+      "name": "4 MethylPhenyl-3,4,6-tri-O-acetyl-2-deoxy-2-phthalimido-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/346/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 460
+        },
+        {
+          "label": "5 g",
+          "usd": 1840
+        },
+        {
+          "label": "25 g",
+          "usd": 5240
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14979": {
+      "catalogNumber": "554",
+      "cas": "99409-32-2",
+      "purity": "95-98%",
+      "name": "Ethyl 3,4,6-tri-O-acetyl-2-deoxy-2-phthalimido-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/554/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 85
+        },
+        {
+          "label": "25 g",
+          "usd": 298
+        },
+        {
+          "label": "100 g",
+          "usd": 975
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14978": {
+      "catalogNumber": "555",
+      "cas": "93417-34-6",
+      "purity": "95-98%",
+      "name": "4-Methoxyphenyl 3,4,6-tri-O-acetyl-2-deoxy-2-phthalimido-b-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/555/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1250
+        },
+        {
+          "label": "5 g",
+          "usd": 4374
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14977": {
+      "catalogNumber": "556",
+      "cas": "80035-31-0",
+      "purity": "95-98%",
+      "name": "Benzyl 3,4,6-tri-O-acetyl-2-deoxy-2-phthalimido-b-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/556/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 693
+        },
+        {
+          "label": "25 g",
+          "usd": 2425
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14976": {
+      "catalogNumber": "557",
+      "cas": "79528-50-0",
+      "purity": "95-98%",
+      "name": "Phenyl 2-deoxy-2-phthalimido-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/557/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 693
+        },
+        {
+          "label": "25 g",
+          "usd": 2425
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14975": {
+      "catalogNumber": "558",
+      "cas": "220645-16-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/558/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 355
+        },
+        {
+          "label": "5 g",
+          "usd": 1420
+        },
+        {
+          "label": "25 g",
+          "usd": 4480
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14974": {
+      "catalogNumber": "559",
+      "cas": "220645-79-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/559/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 398
+        },
+        {
+          "label": "5 g",
+          "usd": 1620
+        },
+        {
+          "label": "25 g",
+          "usd": 4880
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14973": {
+      "catalogNumber": "560",
+      "cas": "127061-09-0",
+      "purity": "95-98%",
+      "name": "2-((4aR,6S,7S,8R,8aS)-hexahydro-8-hydroxy-2-phenyl-6-(phenylthio)pyrano[3,2-d][1,3]dioxin-7-yl)isoindoline-1,3-dione",
+      "url": "https://glycomindsynth.com/product_detail/560/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 355
+        },
+        {
+          "label": "5 g",
+          "usd": 1420
+        },
+        {
+          "label": "25 g",
+          "usd": 4480
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14972": {
+      "catalogNumber": "832",
+      "cas": "871111-40-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/832/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 854
+        },
+        {
+          "label": "5 g",
+          "usd": 3028
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14971": {
+      "catalogNumber": "833",
+      "cas": "1194397-60-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/833/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 854
+        },
+        {
+          "label": "5 g",
+          "usd": 3028
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14970": {
+      "catalogNumber": "834",
+      "cas": "700363-84-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-6-O-(phenylmethyl)-1-thio-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/834/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14969": {
+      "catalogNumber": "1044",
+      "cas": "1674367-99-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-6-O-(phenylmethyl)-1-thio-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1044/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14968": {
+      "catalogNumber": "1045",
+      "cas": "120498-97-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1045/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 75
+        },
+        {
+          "label": "5 g",
+          "usd": 298
+        },
+        {
+          "label": "25 g",
+          "usd": 864
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14967": {
+      "catalogNumber": "1046",
+      "cas": "138906-41-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methoxyphenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1046/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 35
+        },
+        {
+          "label": "5 g",
+          "usd": 110
+        },
+        {
+          "label": "25 g",
+          "usd": 340
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14966": {
+      "catalogNumber": "1047",
+      "cas": "1482525-31-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]",
+      "url": "https://glycomindsynth.com/product_detail/1047/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 254
+        },
+        {
+          "label": "5 g",
+          "usd": 789
+        },
+        {
+          "label": "25 g",
+          "usd": 1957
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14965": {
+      "catalogNumber": "1048",
+      "cas": "1482525-32-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]",
+      "url": "https://glycomindsynth.com/product_detail/1048/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 324
+        },
+        {
+          "label": "5 g",
+          "usd": 838
+        },
+        {
+          "label": "25 g",
+          "usd": 2156
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14964": {
+      "catalogNumber": "1049",
+      "cas": "1140972-40-2",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methoxyphenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1049/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 324
+        },
+        {
+          "label": "5 g",
+          "usd": 838
+        },
+        {
+          "label": "25 g",
+          "usd": 2156
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14963": {
+      "catalogNumber": "1050",
+      "cas": "138906-43-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methoxyphenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]",
+      "url": "https://glycomindsynth.com/product_detail/1050/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 86
+        },
+        {
+          "label": "5 g",
+          "usd": 258
+        },
+        {
+          "label": "25 g",
+          "usd": 774
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14962": {
+      "catalogNumber": "1051",
+      "cas": "130539-43-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1051/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 115
+        },
+        {
+          "label": "25 g",
+          "usd": 398
+        },
+        {
+          "label": "100 g",
+          "usd": 1498
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14961": {
+      "catalogNumber": "1052",
+      "cas": "99409-33-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1052/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 322
+        },
+        {
+          "label": "5 g",
+          "usd": 834
+        },
+        {
+          "label": "25 g",
+          "usd": 2158
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14960": {
+      "catalogNumber": "1053",
+      "cas": "125520-04-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1053/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 354
+        },
+        {
+          "label": "5 g",
+          "usd": 838
+        },
+        {
+          "label": "25 g",
+          "usd": 2156
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14959": {
+      "catalogNumber": "1054",
+      "cas": "123212-53-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1054/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 374
+        },
+        {
+          "label": "5 g",
+          "usd": 898
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14958": {
+      "catalogNumber": "1055",
+      "cas": "263358-64-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-6-O-(phenylmethyl)-1-thio-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1055/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 477
+        },
+        {
+          "label": "5 g",
+          "usd": 998
+        },
+        {
+          "label": "25 g",
+          "usd": 2554
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14957": {
+      "catalogNumber": "1063",
+      "cas": "13343-66-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenylmethyl 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1063/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 149
+        },
+        {
+          "label": "5 g",
+          "usd": 498
+        },
+        {
+          "label": "25 g",
+          "usd": 1498
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14956": {
+      "catalogNumber": "1077",
+      "cas": "79528-51-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-(phenylmethylene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1077/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 164
+        },
+        {
+          "label": "5 g",
+          "usd": 478
+        },
+        {
+          "label": "25 g",
+          "usd": 1526
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14955": {
+      "catalogNumber": "1078",
+      "cas": "208644-70-6",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1078/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 264
+        },
+        {
+          "label": "5 g",
+          "usd": 678
+        },
+        {
+          "label": "25 g",
+          "usd": 1726
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14954": {
+      "catalogNumber": "1079",
+      "cas": "159734-70-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-3,6-bis-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1079/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 464
+        },
+        {
+          "label": "5 g",
+          "usd": 978
+        },
+        {
+          "label": "25 g",
+          "usd": 2826
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14953": {
+      "catalogNumber": "1104",
+      "cas": "1834524-28-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 6-azido-2,6-dideoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-1-thio-, 3,4-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1104/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 991
+        },
+        {
+          "label": "5 g",
+          "usd": 2554
+        },
+        {
+          "label": "25 g",
+          "usd": 5208
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14952": {
+      "catalogNumber": "1164",
+      "cas": "431079-76-4",
+      "purity": "95-98%",
+      "name": "Hexanoic acid, 6-[[3,4,6-tri-O-acetyl-2-(acetylamino)-2-deoxy-β-D-glucopyranosyl]oxy]-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1164/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1250
+        },
+        {
+          "label": "5 g",
+          "usd": 2850
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14951": {
+      "catalogNumber": "1170",
+      "cas": "65567-19-3",
+      "purity": "95-98%",
+      "name": "Hexanoic acid, 6-[[2-(acetylamino)-2-deoxy-β-D-glucopyranosyl]oxy]-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1170/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1754
+        },
+        {
+          "label": "5 g",
+          "usd": 3858
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14950": {
+      "catalogNumber": "1171",
+      "cas": "178454-70-1",
+      "purity": "95-98%",
+      "name": "Hexanoic acid, 6-[[2-(acetylamino)-2-deoxy-4,6-O-(phenylmethylene)-β-D-glucopyranosyl]oxy]-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1171/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3950
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14949": {
+      "catalogNumber": "1173",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "methyl 6-(((2R,4aR,6R,7R,8R,8aS)-7-acetamido-8-acetoxy-2-phenylhexahydropyrano[3,2-d][1,3]dioxin-6-yl)oxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/1173/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 4100
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14948": {
+      "catalogNumber": "1176",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "methyl 6-(((2R,3R,4R,5S,6R)-3-acetamido-4-acetoxy-6-((benzyloxy)methyl)-5-hydroxytetrahydro-2H-pyran-2-yl)oxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/1176/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 4265
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14947": {
+      "catalogNumber": "1177",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "methyl 6-(((2R,3R,4R,5S,6R)-3-acetamido-6-((benzyloxy)methyl)-4,5-dihydroxytetrahydro-2H-pyran-2-yl)oxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/1177/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 4265
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14946": {
+      "catalogNumber": "1182",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "methyl 6-(((2R,4aR,6R,7R,8R,8aS)-7-acetamido-8-(benzyloxy)-2-phenylhexahydropyrano[3,2-d][1,3]dioxin-6-yl)oxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/1182/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 4265
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14945": {
+      "catalogNumber": "2274",
+      "cas": "3068-34-6",
+      "purity": "95-98%",
+      "name": "(2R,3S,4R,5R,6R)-5-Acetamido-2-(acetoxymethyl)-6-chlorotetrahydro-2H-pyran-3,4-diyl diacetate",
+      "url": "https://glycomindsynth.com/product_detail/2274/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 49
+        },
+        {
+          "label": "25 g",
+          "usd": 175
+        },
+        {
+          "label": "100 g",
+          "usd": 549
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14944": {
+      "catalogNumber": "2275",
+      "cas": "3459-18-5",
+      "purity": "95-98%",
+      "name": "N-[(2S,3R,4R,5S,6R)-4,5-Dihydroxy-6-(hydroxymethyl)-2-(4-nitrophenoxy)tetrahydropyran-3-yl]acetamide",
+      "url": "https://glycomindsynth.com/product_detail/2275/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 325
+        },
+        {
+          "label": "5 g",
+          "usd": 1164
+        },
+        {
+          "label": "25 g",
+          "usd": 3724
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14943": {
+      "catalogNumber": "2276",
+      "cas": "72-87-7",
+      "purity": "95-98%",
+      "name": "N-((3R,4R,5S,6R)-2,4,5-Trihydroxy-6-(hydroxymethyl)tetrahydro-2H-pyran-3-yl)acetamide",
+      "url": "https://glycomindsynth.com/product_detail/2276/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 49
+        },
+        {
+          "label": "25 g",
+          "usd": 105
+        },
+        {
+          "label": "100 g",
+          "usd": 255
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14942": {
+      "catalogNumber": "2277",
+      "cas": "51224-18-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranose, 2-(acetylamino)-2-deoxy-1-thio-, 3,4,6-triacetate 1-carbamimidate, hydrochloride",
+      "url": "https://glycomindsynth.com/product_detail/2277/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 325
+        },
+        {
+          "label": "5 g",
+          "usd": 1164
+        },
+        {
+          "label": "25 g",
+          "usd": 3724
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14941": {
+      "catalogNumber": "2279",
+      "cas": "13089-21-9",
+      "purity": "95-98%",
+      "name": "phenyl 3,4,6-tri-O-acetyl-2-(acetylamino)-2-deoxy-beta-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2279/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 162
+        },
+        {
+          "label": "25 g",
+          "usd": 549
+        },
+        {
+          "label": "100 g",
+          "usd": 2296
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14940": {
+      "catalogNumber": "2304",
+      "cas": "2765598-92-1",
+      "purity": "95-98%",
+      "name": "(2R,3S,4R,5R)-2-(Acetoxymethyl)-5-(1,3-dioxoisoindolin-2-yl)-6-hydroxytetrahydro-2H-pyran-3,4-diyl diacetate",
+      "url": "https://glycomindsynth.com/product_detail/2304/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 349
+        },
+        {
+          "label": "5 g",
+          "usd": 971
+        },
+        {
+          "label": "25 g",
+          "usd": 2849
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14939": {
+      "catalogNumber": "2305",
+      "cas": "10028-45-2",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl bromide, 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2305/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 598
+        },
+        {
+          "label": "5 g",
+          "usd": 2993
+        },
+        {
+          "label": "25 g",
+          "usd": 6998
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14938": {
+      "catalogNumber": "2306",
+      "cas": "106445-23-2",
+      "purity": "95-98%",
+      "name": "Ethyl 9-[[3,4,6-tri-O-acetyl-2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-β-D-glucopyranosyl]oxy]nonanoate",
+      "url": "https://glycomindsynth.com/product_detail/2306/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1298
+        },
+        {
+          "label": "5 g",
+          "usd": 4542
+        },
+        {
+          "label": "25 g",
+          "usd": 12974
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14937": {
+      "catalogNumber": "2307",
+      "cas": "106445-25-4",
+      "purity": "95-98%",
+      "name": "Methyl 9-[[2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-β-D-glucopyranosyl]oxy]nonanoate",
+      "url": "https://glycomindsynth.com/product_detail/2307/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1793
+        },
+        {
+          "label": "5 g",
+          "usd": 5974
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14936": {
+      "catalogNumber": "1219",
+      "cas": "73208-61-4",
+      "purity": "95-98%",
+      "name": "D-Glucopyranose, 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 1,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1219/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3250
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14935": {
+      "catalogNumber": "1221",
+      "cas": "32181-59-2",
+      "purity": "95-98%",
+      "name": "D-Glucose, 2-(acetylamino)-2-deoxy-4-O-β-D-galactopyranosyl-",
+      "url": "https://glycomindsynth.com/product_detail/1221/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3250
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14934": {
+      "catalogNumber": "1223",
+      "cas": "635704-63-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-azidoethyl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1223/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1980
+        },
+        {
+          "label": "5 g",
+          "usd": 5975
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14933": {
+      "catalogNumber": "1225",
+      "cas": "2280942-11-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-chloroethyl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1225/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14932": {
+      "catalogNumber": "1227",
+      "cas": "635704-59-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-hydroxyethyl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1227/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14931": {
+      "catalogNumber": "1229",
+      "cas": "2253673-57-1",
+      "purity": "95-98%",
+      "name": "α-D-Glucopyranoside, 2-propyn-1-yl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1229/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14930": {
+      "catalogNumber": "1231",
+      "cas": "134880-20-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-penten-1-yl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1231/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14928": {
+      "catalogNumber": "1065",
+      "cas": "6205-69-2",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl azide, 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1065/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 65
+        },
+        {
+          "label": "5 g",
+          "usd": 275
+        },
+        {
+          "label": "25 g",
+          "usd": 798
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14927": {
+      "catalogNumber": "1066",
+      "cas": "38229-72-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methoxyphenyl 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1066/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1178
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14926": {
+      "catalogNumber": "1067",
+      "cas": "28738-44-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-propen-1-yl 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1067/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 694
+        },
+        {
+          "label": "5 g",
+          "usd": 1178
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14925": {
+      "catalogNumber": "1068",
+      "cas": "155197-37-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, butyl 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1068/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1378
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14924": {
+      "catalogNumber": "1069",
+      "cas": "887641-02-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-chloroethyl 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1069/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1378
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14923": {
+      "catalogNumber": "1070",
+      "cas": "13089-27-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-nitrophenyl 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1070/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 164
+        },
+        {
+          "label": "5 g",
+          "usd": 578
+        },
+        {
+          "label": "25 g",
+          "usd": 1926
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14922": {
+      "catalogNumber": "1071",
+      "cas": "14086-90-9",
+      "purity": "95-98%",
+      "name": "D-Glucopyranose, 2-(acetylamino)-2-deoxy-, 1,3,4,6-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/1071/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 164
+        },
+        {
+          "label": "25 g",
+          "usd": 578
+        },
+        {
+          "label": "100 g",
+          "usd": 1926
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14921": {
+      "catalogNumber": "1072",
+      "cas": "84635-42-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2-(acetylamino)-2-deoxy-1-thio-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1072/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 249
+        },
+        {
+          "label": "5 g",
+          "usd": 698
+        },
+        {
+          "label": "25 g",
+          "usd": 2098
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14920": {
+      "catalogNumber": "1073",
+      "cas": "869003-30-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-propyn-1-yl 2-(acetylamino)-2-deoxy-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1073/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 694
+        },
+        {
+          "label": "5 g",
+          "usd": 1878
+        },
+        {
+          "label": "25 mg",
+          "usd": 3556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14918": {
+      "catalogNumber": "1075",
+      "cas": "128960-84-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2-(acetylamino)-2-deoxy-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1075/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 532
+        },
+        {
+          "label": "5 g",
+          "usd": 1548
+        },
+        {
+          "label": "25 g",
+          "usd": 2782
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14916": {
+      "catalogNumber": "1174",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "methyl 6-(((2R,3R,4R,5S,6R)-3-acetamido-4-(benzyloxy)-6-((benzyloxy)methyl)-5-hydroxytetrahydro-2H-pyran-2-yl)oxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/1174/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 4265
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14914": {
+      "catalogNumber": "338",
+      "cas": "108032-93-5",
+      "purity": "95-98%",
+      "name": "Phenyl 2,3,4,6-tetra-O-acetyl-α-D-thiomannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/338/Monosaccharide",
+      "packs": [
+        {
+          "label": "2 g",
+          "usd": 27
+        },
+        {
+          "label": "5 g",
+          "usd": 54
+        },
+        {
+          "label": "25 g",
+          "usd": 180
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14913": {
+      "catalogNumber": "342",
+      "cas": "211801-79-5",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2,3,4,6-tetra-O-acetyl-1-thio-α-D-mannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/342/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 350
+        },
+        {
+          "label": "5 g",
+          "usd": 1150
+        },
+        {
+          "label": "25 g",
+          "usd": 2500
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14912": {
+      "catalogNumber": "508",
+      "cas": "755002-33-6",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 4,6-O-benzylidene-1-thio-alpha-D-mannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/508/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 355
+        },
+        {
+          "label": "5 g",
+          "usd": 1420
+        },
+        {
+          "label": "25 g",
+          "usd": 4480
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14911": {
+      "catalogNumber": "515",
+      "cas": "1863119-33-8",
+      "purity": "95-98%",
+      "name": "Phenyl 4,6-O-benzylidene-1-thio-alpha-D-mannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/515/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 355
+        },
+        {
+          "label": "5 g",
+          "usd": 1420
+        },
+        {
+          "label": "25 g",
+          "usd": 4480
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14910": {
+      "catalogNumber": "521",
+      "cas": "116501-53-2",
+      "purity": "95-98%",
+      "name": "Phenyl 2,3,4,6-tetra-O-benzyl-a-D-thiomannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/521/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 693
+        },
+        {
+          "label": "25 g",
+          "usd": 2425
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14909": {
+      "catalogNumber": "569",
+      "cas": "77481-62-0",
+      "purity": "95-98%",
+      "name": "Phenyl alpha-d-thiomannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/569/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 155
+        },
+        {
+          "label": "5 g",
+          "usd": 542
+        },
+        {
+          "label": "25 g",
+          "usd": 1898
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14908": {
+      "catalogNumber": "621",
+      "cas": "124684-91-9",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-, 2-acetate",
+      "url": "https://glycomindsynth.com/product_detail/621/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 750
+        },
+        {
+          "label": "5 g",
+          "usd": 2650
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14907": {
+      "catalogNumber": "624",
+      "cas": "68681-00-5",
+      "purity": "95-98%",
+      "name": "β-D-Mannopyranose, 1,2-O-[(1R)-1-methoxyethylidene]-3,4,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/624/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 950
+        },
+        {
+          "label": "5 g",
+          "usd": 3325
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14906": {
+      "catalogNumber": "627",
+      "cas": "104639-36-3",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/627/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1250
+        },
+        {
+          "label": "5 g",
+          "usd": 4375
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14905": {
+      "catalogNumber": "640",
+      "cas": "78478-66-7",
+      "purity": "95-98%",
+      "name": "D-Mannopyranose, 1,2,3,4-tetraacetate 6-(4-methylbenzenesulfonate)",
+      "url": "https://glycomindsynth.com/product_detail/640/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 950
+        },
+        {
+          "label": "5 g",
+          "usd": 3325
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14904": {
+      "catalogNumber": "648",
+      "cas": "210170-40-4",
+      "purity": "95-98%",
+      "name": "(2R,3S,4S,5R,6R)-6-(azidomethyl)tetrahydro-2H-pyran-2,3,4,5-tetrayl tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/648/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 950
+        },
+        {
+          "label": "5 g",
+          "usd": 3325
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14903": {
+      "catalogNumber": "650",
+      "cas": "1473360-05-2",
+      "purity": "95-98%",
+      "name": "(2R,3R,4S,5S,6R)-2-(azidomethyl)-6-(p-tolylthio)tetrahydro-2H-pyran-3,4,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/650/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 650
+        },
+        {
+          "label": "5 g",
+          "usd": 1825
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14902": {
+      "catalogNumber": "652",
+      "cas": "191668-88-9",
+      "purity": "95-98%",
+      "name": "(2R,3R,4S,5S,6R)-2-(azidomethyl)-6-(phenylthio)tetrahydro-2H-pyran-3,4,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/652/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 650
+        },
+        {
+          "label": "5 g",
+          "usd": 1825
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14893": {
+      "catalogNumber": "828",
+      "cas": "808761-99-1",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranoside, phenyl 4,6-O-[(R)-(4-methoxyphenyl)methylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/828/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14892": {
+      "catalogNumber": "1080",
+      "cas": "4435-05-6",
+      "purity": "95-98%",
+      "name": "β-D-Mannopyranose, 1,2-O-(1-methoxyethylidene)-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1080/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 69
+        },
+        {
+          "label": "5 g",
+          "usd": 275
+        },
+        {
+          "label": "25 g",
+          "usd": 798
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14891": {
+      "catalogNumber": "1083",
+      "cas": "16697-49-7",
+      "purity": "95-98%",
+      "name": "β-D-Mannopyranose, 1,2-O-(1-methoxyethylidene)-3,4,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/1083/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 595
+        },
+        {
+          "label": "25 g",
+          "usd": 1792
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14890": {
+      "catalogNumber": "1087",
+      "cas": "68567-54-4",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranose, 3,4,6-tris-O-(phenylmethyl)-, 1,2-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1087/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 477
+        },
+        {
+          "label": "5 g",
+          "usd": 842
+        },
+        {
+          "label": "25 g",
+          "usd": 1921
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14889": {
+      "catalogNumber": "1090",
+      "cas": "127299-78-9",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranoside, phenyl 3,4,6-tris-O-(phenylmethyl)-1-thio-, 2-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1090/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 470
+        },
+        {
+          "label": "5 g",
+          "usd": 840
+        },
+        {
+          "label": "25 g",
+          "usd": 1920
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14888": {
+      "catalogNumber": "1105",
+      "cas": "1807751-51-4",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranoside, phenyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-[(R)-(4-methoxyphenyl)methylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1105/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1256
+        },
+        {
+          "label": "5 g",
+          "usd": 2758
+        },
+        {
+          "label": "25 g",
+          "usd": 5204
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14887": {
+      "catalogNumber": "1124",
+      "cas": "922523-12-4",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranoside, 4-methylphenyl 2,3-bis-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1124/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 477
+        },
+        {
+          "label": "5 g",
+          "usd": 1620
+        },
+        {
+          "label": "25 g",
+          "usd": 4845
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14886": {
+      "catalogNumber": "1149",
+      "cas": "1428876-63-4",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranoside, 4-methylphenyl 6-O-(phenylmethyl)-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1149/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1454
+        },
+        {
+          "label": "5 g",
+          "usd": 2858
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14885": {
+      "catalogNumber": "2243",
+      "cas": "884844-06-8",
+      "purity": "95-98%",
+      "name": "β-D-Mannopyranoside, ethyl 2-azido-2-deoxy-3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2243/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2698
+        },
+        {
+          "label": "5 g",
+          "usd": 8943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14884": {
+      "catalogNumber": "2249",
+      "cas": "2173297-55-5",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranoside, 4-methylphenyl 4,6-O-(phenylmethylene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2249/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 215
+        },
+        {
+          "label": "5 g",
+          "usd": 675
+        },
+        {
+          "label": "25 g",
+          "usd": 1895
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14883": {
+      "catalogNumber": "2251",
+      "cas": "41308-76-3",
+      "purity": "95-98%",
+      "name": "α-D-Mannopyranoside, 2-propen-1-yl",
+      "url": "https://glycomindsynth.com/product_detail/2251/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 575
+        },
+        {
+          "label": "25 g",
+          "usd": 1798
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14882": {
+      "catalogNumber": "2252",
+      "cas": "13242-53-0",
+      "purity": "95-98%",
+      "name": "(2R,3R,4S,5S,6R)-2-(acetoxymethyl)-6-bromotetrahydro-2H-pyran-3,4,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2252/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 124
+        },
+        {
+          "label": "25 g",
+          "usd": 449
+        },
+        {
+          "label": "100 g",
+          "usd": 1436
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14881": {
+      "catalogNumber": "2253",
+      "cas": "15548-45-5",
+      "purity": "95-98%",
+      "name": "(2S,3S,4S,5S,6R)-2-(Benzyloxy)-6-(hydroxymethyl)tetrahydro-2H-pyran-3,4,5-triol",
+      "url": "https://glycomindsynth.com/product_detail/2253/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 49
+        },
+        {
+          "label": "5 g",
+          "usd": 275
+        },
+        {
+          "label": "25 g",
+          "usd": 895
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14880": {
+      "catalogNumber": "2254",
+      "cas": "13992-16-0",
+      "purity": "95-98%",
+      "name": "(2R,3R,4S,5R,6R)-2-(Acetoxymethyl)-6-(phenylthio)tetrahydro-2H-pyran-3,4,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2254/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 215
+        },
+        {
+          "label": "25 g",
+          "usd": 795
+        },
+        {
+          "label": "100 g",
+          "usd": 1960
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14879": {
+      "catalogNumber": "2255",
+      "cas": "628308-75-8",
+      "purity": "95-98%",
+      "name": "(2S,3R,4R,5R,6S)-2-Methyl-6-(p-tolylthio)tetrahydro-2H-pyran-3,4,5-triol",
+      "url": "https://glycomindsynth.com/product_detail/2255/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 449
+        },
+        {
+          "label": "5 g",
+          "usd": 1760
+        },
+        {
+          "label": "25 g",
+          "usd": 5995
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14878": {
+      "catalogNumber": "2256",
+      "cas": "181136-65-2",
+      "purity": "95-98%",
+      "name": "(2S,3S,4R,5R,6S)-2-methyl-6-(phenylthio)tetrahydro-2H-pyran-3,4,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2256/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 749
+        },
+        {
+          "label": "5 g",
+          "usd": 2621
+        },
+        {
+          "label": "25 g",
+          "usd": 9175
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14877": {
+      "catalogNumber": "2257",
+      "cas": "131724-82-8",
+      "purity": "95-98%",
+      "name": "Phenyl 1-Thio-α-L-rhamnopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2257/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 949
+        },
+        {
+          "label": "5 g",
+          "usd": 2821
+        },
+        {
+          "label": "25 g",
+          "usd": 9175
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14876": {
+      "catalogNumber": "2258",
+      "cas": "108740-74-5",
+      "purity": "95-98%",
+      "name": "(3S,6S)-2-methyl-6-(phenylthio)tetrahydro-2H-pyran-3,4,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2258/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 549
+        },
+        {
+          "label": "5 g",
+          "usd": 2021
+        },
+        {
+          "label": "25 g",
+          "usd": 6175
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14875": {
+      "catalogNumber": "2259",
+      "cas": "1152-39-2",
+      "purity": "95-98%",
+      "name": "(2R,3S,4S,5R,6S)-2-(Hydroxymethyl)-6-(p-tolylthio)tetrahydro-2H-pyran-3,4,5-triol",
+      "url": "https://glycomindsynth.com/product_detail/2259/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 189
+        },
+        {
+          "label": "25 g",
+          "usd": 595
+        },
+        {
+          "label": "100 g",
+          "usd": 1860
+        },
+        {
+          "label": "1 kg",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14874": {
+      "catalogNumber": "2260",
+      "cas": "457931-46-3",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 1-thio-alpha-D-mannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2260/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 449
+        },
+        {
+          "label": "5 g",
+          "usd": 1260
+        },
+        {
+          "label": "25 g",
+          "usd": 3175
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14873": {
+      "catalogNumber": "2261",
+      "cas": "210049-19-7",
+      "purity": "95-98%",
+      "name": "(2S,4S,5S)-2-((4-aminophenyl)thio)-6-(hydroxymethyl)tetrahydro-2H-pyran-3,4,5-triol hydrochloride",
+      "url": "https://glycomindsynth.com/product_detail/2261/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1250
+        },
+        {
+          "label": "5 g",
+          "usd": 1993
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14872": {
+      "catalogNumber": "2271",
+      "cas": "202824-32-6",
+      "purity": "95-98%",
+      "name": "(2R,3R,4aS,5S,7S,8R,8aS)-2,3-dimethoxy-2,3,5-trimethyl-7-phenylsulfanyl-5,7,8,8a-tetrahydro-4aH-pyrano[3,4-b][1,4]dioxin-8-o",
+      "url": "https://glycomindsynth.com/product_detail/2271/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 549
+        },
+        {
+          "label": "5 g",
+          "usd": 1791
+        },
+        {
+          "label": "25 g",
+          "usd": 7175
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14871": {
+      "catalogNumber": "2272",
+      "cas": "849938-12-1",
+      "purity": "95-98%",
+      "name": "α-L-Mannopyranoside, phenyl 6-deoxy-3,4-O-[(1R,2R)-1,2-dimethoxy-1,2-dimethyl-1,2-ethanediyl]-2-O-(phenylmethyl)-1-thio",
+      "url": "https://glycomindsynth.com/product_detail/2272/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 998
+        },
+        {
+          "label": "5 g",
+          "usd": 2621
+        },
+        {
+          "label": "25 g",
+          "usd": 8175
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14870": {
+      "catalogNumber": "2273",
+      "cas": "849938-16-5",
+      "purity": "95-98%",
+      "name": "Phenyl 6-deoxy-2-O-(phenylmethyl)-1-thio-α-L-mannopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2273/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1698
+        },
+        {
+          "label": "5 g",
+          "usd": 4974
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14869": {
+      "catalogNumber": "2302",
+      "cas": "14917-55-6",
+      "purity": "95-98%",
+      "name": "α-L-Mannopyranoside, methyl 6-deoxy-",
+      "url": "https://glycomindsynth.com/product_detail/2302/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 79
+        },
+        {
+          "label": "25 g",
+          "usd": 198
+        },
+        {
+          "label": "100 g",
+          "usd": 595
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14868": {
+      "catalogNumber": "2303",
+      "cas": "75336-82-2",
+      "purity": "95-98%",
+      "name": "α-L-Mannopyranoside, methyl 6-deoxy-3-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/2303/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1454
+        },
+        {
+          "label": "5 g",
+          "usd": 4976
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14867": {
+      "catalogNumber": "334",
+      "cas": "24404-53-3",
+      "purity": "95-98%",
+      "name": "Phenyl 2,3,4,6-tetra-O-acetyl-b-D-thiogalactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/334/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 57
+        },
+        {
+          "label": "25 g",
+          "usd": 182
+        },
+        {
+          "label": "100 g",
+          "usd": 655
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14866": {
+      "catalogNumber": "336",
+      "cas": "28244-99-7",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2,3,4,6-tetra-O-acetyl-b-D-thiogalactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/336/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 85
+        },
+        {
+          "label": "25 g",
+          "usd": 375
+        },
+        {
+          "label": "100 g",
+          "usd": 1228
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14865": {
+      "catalogNumber": "511",
+      "cas": "161007-96-1",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 4,6-O-benzylidene-b-D-thiogalactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/511/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 95
+        },
+        {
+          "label": "5 g",
+          "usd": 320
+        },
+        {
+          "label": "25 g",
+          "usd": 920
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14864": {
+      "catalogNumber": "514",
+      "cas": "87508-18-7",
+      "purity": "95-98%",
+      "name": "Phenyl 4,6-O-benzylidene-1-thio-β-D-galactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/514/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 693
+        },
+        {
+          "label": "25 g",
+          "usd": 2425
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14863": {
+      "catalogNumber": "517",
+      "cas": "211678-08-9",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2,3,4,6-tetra-O-benzyl-b-D-thiogalactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/517/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 155
+        },
+        {
+          "label": "5 g",
+          "usd": 542
+        },
+        {
+          "label": "25 g",
+          "usd": 1898
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14862": {
+      "catalogNumber": "519",
+      "cas": "74801-29-9",
+      "purity": "95-98%",
+      "name": "Phenyl 2,3,4,6-tetra-O-benzyl-b-D-thiogalactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/519/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 155
+        },
+        {
+          "label": "5 g",
+          "usd": 542
+        },
+        {
+          "label": "25 g",
+          "usd": 1898
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14861": {
+      "catalogNumber": "609",
+      "cas": "16758-34-2",
+      "purity": "95-98%",
+      "name": "Phenyl 1-thio-β-D-galactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/609/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 75
+        },
+        {
+          "label": "25 g",
+          "usd": 225
+        },
+        {
+          "label": "100 g",
+          "usd": 675
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14860": {
+      "catalogNumber": "670",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "(2S,3R,4S,5R,6R)-methyl 3,5-diacetoxy-tetrahydro-4-hydroxy-6-methoxy-2H-pyran-2-carboxylate",
+      "url": "https://glycomindsynth.com/product_detail/670/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1450
+        },
+        {
+          "label": "5 g",
+          "usd": 3625
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14859": {
+      "catalogNumber": "672",
+      "cas": "1622157-83-8",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 3-O-(phenylmethyl)-, 2-acetate",
+      "url": "https://glycomindsynth.com/product_detail/672/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1150
+        },
+        {
+          "label": "5 g",
+          "usd": 3325
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14858": {
+      "catalogNumber": "673",
+      "cas": "108739-92-0",
+      "purity": "95-98%",
+      "name": "Methyl 3-O-(phenylmethyl)-4,6-O-[(S)-phenylmethylene]-β-D-galactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/673/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1080
+        },
+        {
+          "label": "5 g",
+          "usd": 3225
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14857": {
+      "catalogNumber": "675",
+      "cas": "71117-36-7",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 4,6-O-[(S)-phenylmethylene]",
+      "url": "https://glycomindsynth.com/product_detail/675/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 750
+        },
+        {
+          "label": "5 g",
+          "usd": 2530
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14856": {
+      "catalogNumber": "697",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "(3R,4S,5S,6R)-2-(5-carboxypentyloxy)-3,5-diacetoxy-6-(acetoxymethyl)-tetrahydro-2H-pyran-4-yl sulfonic acid",
+      "url": "https://glycomindsynth.com/product_detail/697/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1950
+        },
+        {
+          "label": "5 g",
+          "usd": 4930
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14855": {
+      "catalogNumber": "701",
+      "cas": "273383-40-7",
+      "purity": "95-98%",
+      "name": "Hexanoic acid, 6-[(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)oxy]-, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/701/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1250
+        },
+        {
+          "label": "5 g",
+          "usd": 4375
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14854": {
+      "catalogNumber": "703",
+      "cas": "151436-86-1",
+      "purity": "95-98%",
+      "name": "methyl 6-((4aR,7R,8R,8aR)-hexahydro-7,8-dihydroxy-2-phenylpyrano[3,2-d][1,3]dioxin-6-yloxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/703/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1562
+        },
+        {
+          "label": "5 g",
+          "usd": 4956
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14853": {
+      "catalogNumber": "708",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "methyl 6-((4aR,7R,8R,8aS)-8-(benzyloxy)-hexahydro-7-hydroxy-2-phenylpyrano[3,2-d][1,3]dioxin-6-yloxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/708/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1860
+        },
+        {
+          "label": "5 g",
+          "usd": 4950
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14852": {
+      "catalogNumber": "710",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "methyl 6-((3R,4S,5S,6R)-4-(benzyloxy)-tetrahydro-3,5-dihydroxy-6-(hydroxymethyl)-2H-pyran-2-yloxy)hexanoate",
+      "url": "https://glycomindsynth.com/product_detail/710/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1953
+        },
+        {
+          "label": "5 g",
+          "usd": 4957
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14849": {
+      "catalogNumber": "728",
+      "cas": "35899-89-9",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranosyl azide",
+      "url": "https://glycomindsynth.com/product_detail/728/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 495
+        },
+        {
+          "label": "5 g",
+          "usd": 1686
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14848": {
+      "catalogNumber": "763",
+      "cas": "6318-23-6",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranosylamine",
+      "url": "https://glycomindsynth.com/product_detail/763/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 250
+        },
+        {
+          "label": "5 g",
+          "usd": 875
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14847": {
+      "catalogNumber": "775",
+      "cas": "120095-47-8",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 3,4-O-(1-methylethylidene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/775/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 652
+        },
+        {
+          "label": "5 g",
+          "usd": 1925
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14846": {
+      "catalogNumber": "782",
+      "cas": "200406-58-2",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 3,4-O-(1-methylethylidene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/782/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14845": {
+      "catalogNumber": "794",
+      "cas": "124477-00-5",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 3,4-O-(1-methylethylidene)-1-thio-, dibenzoate",
+      "url": "https://glycomindsynth.com/product_detail/794/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14844": {
+      "catalogNumber": "796",
+      "cas": "124476-99-9",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 3,4-O-(1-methylethylidene)-1-thio-, diacetate",
+      "url": "https://glycomindsynth.com/product_detail/796/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 466
+        },
+        {
+          "label": "5 g",
+          "usd": 1279
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14843": {
+      "catalogNumber": "799",
+      "cas": "1201011-67-7",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 3,4-O-(1-methylethylidene)-1-thio-, 2,6-dibenzoate",
+      "url": "https://glycomindsynth.com/product_detail/799/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14842": {
+      "catalogNumber": "810",
+      "cas": "152488-27-2",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 1-thio-, 2,6-dibenzoate",
+      "url": "https://glycomindsynth.com/product_detail/810/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14841": {
+      "catalogNumber": "819",
+      "cas": "138922-03-9",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 4,6-O-(phenylmethylene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/819/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 249
+        },
+        {
+          "label": "5 g",
+          "usd": 824
+        },
+        {
+          "label": "25 g",
+          "usd": 1972
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14840": {
+      "catalogNumber": "825",
+      "cas": "220645-86-3",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 4,6-O-[(S)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/825/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 554
+        },
+        {
+          "label": "5 g",
+          "usd": 1562
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14839": {
+      "catalogNumber": "830",
+      "cas": "1076198-73-6",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 4,6-O-[(S)-(4-methoxyphenyl)methylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/830/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14838": {
+      "catalogNumber": "1056",
+      "cas": "86420-73-7",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 4,6-O-[(S)-phenylmethylene]-, 3-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/1056/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 577
+        },
+        {
+          "label": "5 g",
+          "usd": 998
+        },
+        {
+          "label": "25 g",
+          "usd": 2554
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14837": {
+      "catalogNumber": "1057",
+      "cas": "162426-14-4",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 2,3-bis-O-(phenylmethyl)-4,6-O-[(S)-phenylmethylene]-",
+      "url": "https://glycomindsynth.com/product_detail/1057/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 674
+        },
+        {
+          "label": "5 g",
+          "usd": 998
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14836": {
+      "catalogNumber": "1058",
+      "cas": "1185735-65-2",
+      "purity": "95-98%",
+      "name": "β-D-Gulopyranoside, methyl 4,6-O-[(S)-phenylmethylene]-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1058/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 674
+        },
+        {
+          "label": "5 g",
+          "usd": 998
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14835": {
+      "catalogNumber": "1059",
+      "cas": "94062-87-0",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 3-O-(phenylmethyl)-4,6-O-(phenylmethylene)-",
+      "url": "https://glycomindsynth.com/product_detail/1059/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 612
+        },
+        {
+          "label": "5 g",
+          "usd": 998
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14834": {
+      "catalogNumber": "1060",
+      "cas": "51842-16-1",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 2,3,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/1060/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 697
+        },
+        {
+          "label": "5 g",
+          "usd": 1174
+        },
+        {
+          "label": "25 g",
+          "usd": 2556
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14833": {
+      "catalogNumber": "1061",
+      "cas": "6988-40-5",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 2,3-bis-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/1061/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1378
+        },
+        {
+          "label": "25 g",
+          "usd": 2856
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14832": {
+      "catalogNumber": "1062",
+      "cas": "117124-69-3",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl, 2,3-dibenzoate",
+      "url": "https://glycomindsynth.com/product_detail/1062/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1378
+        },
+        {
+          "label": "25 g",
+          "usd": 2856
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14831": {
+      "catalogNumber": "1082",
+      "cas": "50801-29-1",
+      "purity": "95-98%",
+      "name": "α-D-Galactopyranose, 1,2-O-(1-methoxyethylidene)-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1082/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 595
+        },
+        {
+          "label": "25 g",
+          "usd": 1792
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14830": {
+      "catalogNumber": "1085",
+      "cas": "68779-52-2",
+      "purity": "95-98%",
+      "name": "α-D-Galactopyranose, 1,2-O-(1-methoxyethylidene)-3,4,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/1085/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 174
+        },
+        {
+          "label": "5 g",
+          "usd": 548
+        },
+        {
+          "label": "25 g",
+          "usd": 1626
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14829": {
+      "catalogNumber": "1088",
+      "cas": "77790-46-6",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranose, 3,4,6-tris-O-(phenylmethyl)-, 1,2-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1088/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 98
+        },
+        {
+          "label": "5 g",
+          "usd": 395
+        },
+        {
+          "label": "25 g",
+          "usd": 1225
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14828": {
+      "catalogNumber": "1089",
+      "cas": "183875-28-7",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 3,4,6-tris-O-(phenylmethyl)-1-thio-, 2-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1089/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 49
+        },
+        {
+          "label": "5 g",
+          "usd": 154
+        },
+        {
+          "label": "25 g",
+          "usd": 449
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14827": {
+      "catalogNumber": "1093",
+      "cas": "112289-40-4",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-, 2-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1093/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 894
+        },
+        {
+          "label": "5 g",
+          "usd": 2358
+        },
+        {
+          "label": "25 g",
+          "usd": 5208
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14826": {
+      "catalogNumber": "1095",
+      "cas": "304453-54-1",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-, benzoate",
+      "url": "https://glycomindsynth.com/product_detail/1095/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 991
+        },
+        {
+          "label": "5 g",
+          "usd": 2356
+        },
+        {
+          "label": "25 g",
+          "usd": 5209
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14825": {
+      "catalogNumber": "1097",
+      "cas": "112289-35-7",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/1097/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 894
+        },
+        {
+          "label": "5 g",
+          "usd": 2358
+        },
+        {
+          "label": "25 g",
+          "usd": 5206
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14824": {
+      "catalogNumber": "1099",
+      "cas": "81348-24-5",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, methyl 3-O-(phenylmethyl)-, 2,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1099/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 298
+        },
+        {
+          "label": "5 g",
+          "usd": 674
+        },
+        {
+          "label": "25 g",
+          "usd": 1912
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14823": {
+      "catalogNumber": "1100",
+      "cas": "5155-54-4",
+      "purity": "95-98%",
+      "name": "α-D-Galactopyranosiduronic acid, methyl, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1100/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 894
+        },
+        {
+          "label": "5 g",
+          "usd": 2358
+        },
+        {
+          "label": "25 g",
+          "usd": 5206
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14821": {
+      "catalogNumber": "1103",
+      "cas": "533934-74-6",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranuronic acid, methyl ester",
+      "url": "https://glycomindsynth.com/product_detail/1103/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 244
+        },
+        {
+          "label": "5 g",
+          "usd": 848
+        },
+        {
+          "label": "25 g",
+          "usd": 2526
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14820": {
+      "catalogNumber": "1122",
+      "cas": "220645-58-9",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 2,3-bis-O-(phenylmethyl)-4,6-O-[(S)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1122/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 477
+        },
+        {
+          "label": "5 g",
+          "usd": 1620
+        },
+        {
+          "label": "25 g",
+          "usd": 4845
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14819": {
+      "catalogNumber": "1126",
+      "cas": "258333-93-6",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 4,6-O-[(S)-phenylmethylene]-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1126/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 260
+        },
+        {
+          "label": "5 g",
+          "usd": 916
+        },
+        {
+          "label": "25 g",
+          "usd": 2738
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14818": {
+      "catalogNumber": "1147",
+      "cas": "220645-51-2",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 6-O-(phenylmethyl)-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1147/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1958
+        },
+        {
+          "label": "25 g",
+          "usd": 5623
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14817": {
+      "catalogNumber": "1150",
+      "cas": "139608-35-8",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 6-O-(phenylmethyl)-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1150/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 454
+        },
+        {
+          "label": "5 g",
+          "usd": 1958
+        },
+        {
+          "label": "25 g",
+          "usd": 5523
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14816": {
+      "catalogNumber": "1155",
+      "cas": "492461-16-2",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 2,3,6-tris-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1155/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1958
+        },
+        {
+          "label": "25 g",
+          "usd": 5523
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14815": {
+      "catalogNumber": "1157",
+      "cas": "1801376-90-8",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 2,3,6-tris-O-(phenylmethyl)-1-thio-, 4-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1157/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 556
+        },
+        {
+          "label": "5 g",
+          "usd": 1654
+        },
+        {
+          "label": "25 g",
+          "usd": 4890
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14814": {
+      "catalogNumber": "1159",
+      "cas": "1801376-89-5",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 2,3,6-tris-O-(phenylmethyl)-1-thio-, 4-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/1159/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 556
+        },
+        {
+          "label": "5 g",
+          "usd": 1654
+        },
+        {
+          "label": "25 g",
+          "usd": 4890
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14813": {
+      "catalogNumber": "1162",
+      "cas": "139608-36-9",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, phenyl 6-O-(phenylmethyl)-1-thio-, 2,3,4-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1162/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 598
+        },
+        {
+          "label": "5 g",
+          "usd": 1025
+        },
+        {
+          "label": "25 g",
+          "usd": 1925
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14812": {
+      "catalogNumber": "2266",
+      "cas": "10230-17-8",
+      "purity": "95-98%",
+      "name": "(2R,3R,4S,5R,6R)-4-(benzyloxy)-6-(hydroxymethyl)oxane-2,3,5-triol",
+      "url": "https://glycomindsynth.com/product_detail/2266/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 160
+        },
+        {
+          "label": "5 g",
+          "usd": 375
+        },
+        {
+          "label": "25 g",
+          "usd": 1098
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14811": {
+      "catalogNumber": "2284",
+      "cas": "87470-72-2",
+      "purity": "95-98%",
+      "name": "(2S,4AR,6S,7R,8S,8aS)-7,8-bis(benzyloxy)-2-phenyl-6-(phenylthio)hexahydropyrano[3,2-d][1,3]dioxine",
+      "url": "https://glycomindsynth.com/product_detail/2284/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 498
+        },
+        {
+          "label": "5 g",
+          "usd": 1474
+        },
+        {
+          "label": "25 g",
+          "usd": 4290
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14810": {
+      "catalogNumber": "2285",
+      "cas": "87470-70-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2,3-bis-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2285/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 577
+        },
+        {
+          "label": "5 g",
+          "usd": 1969
+        },
+        {
+          "label": "25 g",
+          "usd": 5208
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14809": {
+      "catalogNumber": "2286",
+      "cas": "27894-92-4",
+      "purity": "95-98%",
+      "name": "[(2R,3R,4S,5R,6S)-4,5-bis(acetyloxy)-6-[(4-methylphenyl)sulfanyl]-3-{[(2R,3R,4S,5R,6R)-3,4,5-tris(acetyloxy)-6-[(acetyloxy)methyl]oxan-2-yl]oxy}oxan-2-yl]methyl acetate",
+      "url": "https://glycomindsynth.com/product_detail/2286/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 274
+        },
+        {
+          "label": "5 g",
+          "usd": 1027
+        },
+        {
+          "label": "25 g",
+          "usd": 3796
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14808": {
+      "catalogNumber": "2287",
+      "cas": "358681-69-3",
+      "purity": "95-98%",
+      "name": "β-D-Mannopyranoside, 4-methylphenyl 1-thio-, 2,3,4,6-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/2287/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 998
+        },
+        {
+          "label": "5 g",
+          "usd": 2574
+        },
+        {
+          "label": "25 g",
+          "usd": 7722
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14807": {
+      "catalogNumber": "2290",
+      "cas": "28244-98-6",
+      "purity": "95-98%",
+      "name": "(2R,3R,4S,5R,6S)-2-(hydroxymethyl)-6-(p-tolylsulfanyl)tetrahydropyran-3,4,5-triol",
+      "url": "https://glycomindsynth.com/product_detail/2290/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 49
+        },
+        {
+          "label": "5 g",
+          "usd": 169
+        },
+        {
+          "label": "25 g",
+          "usd": 498
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14806": {
+      "catalogNumber": "2291",
+      "cas": "1042430-51-2",
+      "purity": "95-98%",
+      "name": "(4aR,6S,7R,8R,8aS)-8-(benzyloxy)-6-[(4-methylphenyl)sulfanyl]-2-phenyl-hexahydro-2H-pyrano[3,2-d][1,3]dioxin-7-ol",
+      "url": "https://glycomindsynth.com/product_detail/2291/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 298
+        },
+        {
+          "label": "5 g",
+          "usd": 795
+        },
+        {
+          "label": "25 g",
+          "usd": 2385
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14805": {
+      "catalogNumber": "2292",
+      "cas": "1042430-52-3",
+      "purity": "95-98%",
+      "name": "(4AR,6S,7R,8S,8aS)-7-acetoxy-2-phenyl-6-(p-tolylthio)hexahydropyrano[3,2-d][1,3]dioxin-8-yl benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2292/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 998
+        },
+        {
+          "label": "5 g",
+          "usd": 3193
+        },
+        {
+          "label": "25 g",
+          "usd": 9974
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14804": {
+      "catalogNumber": "2293",
+      "cas": "1042430-54-5",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 1-thio-, 2-acetate 3-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2293/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 498
+        },
+        {
+          "label": "5 g",
+          "usd": 1493
+        },
+        {
+          "label": "25 g",
+          "usd": 4250
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14803": {
+      "catalogNumber": "2294",
+      "cas": "1622066-82-3",
+      "purity": "95-98%",
+      "name": "β-D-Galactopyranoside, 4-methylphenyl 4,6-O-[(S)-phenylmethylene]-1-thio-, 3-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2294/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 498
+        },
+        {
+          "label": "5 g",
+          "usd": 1493
+        },
+        {
+          "label": "25 g",
+          "usd": 4250
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14802": {
+      "catalogNumber": "2295",
+      "cas": "20316-77-2",
+      "purity": "95-98%",
+      "name": "(3AR,5R,6S,6aR)-6-(allyloxy)-5-((R)-2,2-dimethyl-1,3-dioxolan-4-yl)-2,2-dimethyltetrahydrofuro[2,3-d][1,3]dioxole",
+      "url": "https://glycomindsynth.com/product_detail/2295/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 309
+        },
+        {
+          "label": "5 g",
+          "usd": 1080
+        },
+        {
+          "label": "25 g",
+          "usd": 3774
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14801": {
+      "catalogNumber": "2296",
+      "cas": "39698-00-5",
+      "purity": "95-98%",
+      "name": "(2S,3R,4S,5R,6R)-6-(Acetoxymethyl)-4-(allyloxy)tetrahydro-2H-pyran-2,3,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2296/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 98
+        },
+        {
+          "label": "5 g",
+          "usd": 390
+        },
+        {
+          "label": "25 g",
+          "usd": 1215
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14800": {
+      "catalogNumber": "2297",
+      "cas": "197005-22-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 3-O-2-propen-1-yl-1-thio-, 2,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2297/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 398
+        },
+        {
+          "label": "5 g",
+          "usd": 1393
+        },
+        {
+          "label": "25 g",
+          "usd": 4875
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14799": {
+      "catalogNumber": "2298",
+      "cas": "904301-50-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 3-O-2-propen-1-yl-1-thio-, 2,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2298/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 798
+        },
+        {
+          "label": "5 g",
+          "usd": 2393
+        },
+        {
+          "label": "25 g",
+          "usd": 6875
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14798": {
+      "catalogNumber": "2299",
+      "cas": "158198-55-1",
+      "purity": "95-98%",
+      "name": "(2r,3r,4s,5r,6s)-2-(Acetoxymethyl)-4-(benzyloxy)-6-(phenylthio)tetrahydro-2h-pyran-3,5-diyl diacetate",
+      "url": "https://glycomindsynth.com/product_detail/2299/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 590
+        },
+        {
+          "label": "25 g",
+          "usd": 1715
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14797": {
+      "catalogNumber": "712",
+      "cas": "",
+      "purity": "95-98%",
+      "name": "(2R,3R,4S,5S,6S)-2-(azidomethyl)-6-(((2R,3R,4S,5R,6S)-3,5-diacetoxy-2-methoxy-6-(methoxycarbonyl)tetrahydro-2H-pyran-4-yl)oxy)tetrahydro-2H-pyran-3,4,5-triyl triacetate",
+      "url": "https://glycomindsynth.com/product_detail/712/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3582
+        },
+        {
+          "label": "5 g",
+          "usd": 4912
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14792": {
+      "catalogNumber": "1194",
+      "cas": "30854-62-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl azide, 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1194/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 944
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14791": {
+      "catalogNumber": "1199",
+      "cas": "1980846-25-0",
+      "purity": "95-98%",
+      "name": "D-Glucopyranoside, 4-methylphenyl 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-1-thio-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1199/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1250
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14790": {
+      "catalogNumber": "1201",
+      "cas": "338744-55-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 3-chloropropyl 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1201/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1950
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14789": {
+      "catalogNumber": "1208",
+      "cas": "28022-13-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-1-thio-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1208/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1950
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14788": {
+      "catalogNumber": "1210",
+      "cas": "5329-58-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-β-D-galactopyranosyl-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1210/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 898
+        },
+        {
+          "label": "5 g",
+          "usd": 2675
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14787": {
+      "catalogNumber": "1212",
+      "cas": "87508-19-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-[4,6-O-[(S)-phenylmethylene]-β-D-galactopyranosyl]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1212/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2850
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14786": {
+      "catalogNumber": "1214",
+      "cas": "1294447-16-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-[2,3-di-O-acetyl-4,6-O-[(S)-phenylmethylene]-β-D-galactopyranosyl]-1-thio-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1214/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3050
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14785": {
+      "catalogNumber": "1216",
+      "cas": "87508-20-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-[2,3-bis-O-(phenylmethyl)-4,6-O-[(S)-phenylmethylene]-β-D-galactopyranosyl]-2,3,6-tris-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1216/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3050
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14784": {
+      "catalogNumber": "1219",
+      "cas": "73208-61-4",
+      "purity": "95-98%",
+      "name": "D-Glucopyranose, 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 1,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1219/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3250
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14783": {
+      "catalogNumber": "1221",
+      "cas": "32181-59-2",
+      "purity": "95-98%",
+      "name": "D-Glucose, 2-(acetylamino)-2-deoxy-4-O-β-D-galactopyranosyl-",
+      "url": "https://glycomindsynth.com/product_detail/1221/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3250
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14782": {
+      "catalogNumber": "1223",
+      "cas": "635704-63-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-azidoethyl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1223/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1980
+        },
+        {
+          "label": "5 g",
+          "usd": 5975
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14781": {
+      "catalogNumber": "1225",
+      "cas": "2280942-11-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-chloroethyl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1225/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14780": {
+      "catalogNumber": "1227",
+      "cas": "635704-59-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 2-hydroxyethyl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1227/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14779": {
+      "catalogNumber": "1229",
+      "cas": "2253673-57-1",
+      "purity": "95-98%",
+      "name": "α-D-Glucopyranoside, 2-propyn-1-yl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1229/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14778": {
+      "catalogNumber": "1231",
+      "cas": "134880-20-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-penten-1-yl 2-(acetylamino)-2-deoxy-4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 3,6-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1231/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14777": {
+      "catalogNumber": "343",
+      "cas": "23661-28-1",
+      "purity": "95-98%",
+      "name": "Phenyl 2,3,4,6-tetra-O-acetyl-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/343/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 45
+        },
+        {
+          "label": "25 g",
+          "usd": 180
+        },
+        {
+          "label": "100 g",
+          "usd": 576
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14776": {
+      "catalogNumber": "344",
+      "cas": "28244-94-2",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2,3,4,6-tetra-O-acetyl-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/344/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 42
+        },
+        {
+          "label": "25 g",
+          "usd": 175
+        },
+        {
+          "label": "100 g",
+          "usd": 554
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14775": {
+      "catalogNumber": "512",
+      "cas": "868241-49-0",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 4,6-O-benzylidene-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/512/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 85
+        },
+        {
+          "label": "5 g",
+          "usd": 340
+        },
+        {
+          "label": "25 g",
+          "usd": 1360
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14774": {
+      "catalogNumber": "513",
+      "cas": "87508-17-6",
+      "purity": "95-98%",
+      "name": "Phenyl 4,6-O-benzylidene-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/513/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 65
+        },
+        {
+          "label": "5 g",
+          "usd": 170
+        },
+        {
+          "label": "25 g",
+          "usd": 540
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14773": {
+      "catalogNumber": "518",
+      "cas": "38184-10-0",
+      "purity": "95-98%",
+      "name": "Phenyl 2,3,4,6-tetra-O-benzyl-b-D-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/518/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 55
+        },
+        {
+          "label": "5 g",
+          "usd": 198
+        },
+        {
+          "label": "25 g",
+          "usd": 675
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14772": {
+      "catalogNumber": "561",
+      "cas": "2936-70-1",
+      "purity": "95-98%",
+      "name": "Phenyl-beta-d-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/561/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 75
+        },
+        {
+          "label": "5 g",
+          "usd": 245
+        },
+        {
+          "label": "25 g",
+          "usd": 750
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14771": {
+      "catalogNumber": "717",
+      "cas": "13992-25-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl azide, 2,3,4,6-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/717/Monosaccharide",
+      "packs": [
+        {
+          "label": "2 g",
+          "usd": 128
+        },
+        {
+          "label": "10 g",
+          "usd": 449
+        },
+        {
+          "label": "25 g",
+          "usd": 1317
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14770": {
+      "catalogNumber": "729",
+      "cas": "20379-59-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl azide",
+      "url": "https://glycomindsynth.com/product_detail/729/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 325
+        },
+        {
+          "label": "5 g",
+          "usd": 998
+        },
+        {
+          "label": "25 g",
+          "usd": 2795
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14769": {
+      "catalogNumber": "732",
+      "cas": "7284-37-9",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosylamine",
+      "url": "https://glycomindsynth.com/product_detail/732/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 459
+        },
+        {
+          "label": "5 g",
+          "usd": 1572
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14768": {
+      "catalogNumber": "818",
+      "cas": "71676-30-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4,6-O-(phenylmethylene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/818/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 85
+        },
+        {
+          "label": "5 g",
+          "usd": 295
+        },
+        {
+          "label": "25 g",
+          "usd": 1046
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14767": {
+      "catalogNumber": "823",
+      "cas": "219518-19-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/823/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 554
+        },
+        {
+          "label": "5 g",
+          "usd": 1562
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14766": {
+      "catalogNumber": "826",
+      "cas": "273749-60-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4,6-O-[(R)-(4-methoxyphenyl)methylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/826/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14765": {
+      "catalogNumber": "1081",
+      "cas": "3254-16-8",
+      "purity": "95-98%",
+      "name": "α-D-Glucopyranose, 1,2-O-(1-methoxyethylidene)-, 3,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1081/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 175
+        },
+        {
+          "label": "5 g",
+          "usd": 539
+        },
+        {
+          "label": "25 g",
+          "usd": 1798
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14764": {
+      "catalogNumber": "1084",
+      "cas": "53270-12-5",
+      "purity": "95-98%",
+      "name": "α-D-Glucopyranose, 1,2-O-(1-ethoxyethylidene)-3,4,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/1084/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 374
+        },
+        {
+          "label": "5 g",
+          "usd": 748
+        },
+        {
+          "label": "25 g",
+          "usd": 1826
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14763": {
+      "catalogNumber": "1086",
+      "cas": "55628-56-3",
+      "purity": "95-98%",
+      "name": "D-Glucopyranose, 3,4,6-tris-O-(phenylmethyl)-, 1,2-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1086/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 372
+        },
+        {
+          "label": "5 g",
+          "usd": 746
+        },
+        {
+          "label": "25 g",
+          "usd": 1821
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14762": {
+      "catalogNumber": "1091",
+      "cas": "152871-96-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 3,4,6-tris-O-(phenylmethyl)-1-thio-, 2-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1091/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 470
+        },
+        {
+          "label": "5 g",
+          "usd": 840
+        },
+        {
+          "label": "25 g",
+          "usd": 1920
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14761": {
+      "catalogNumber": "1092",
+      "cas": "194807-96-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-, 2-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1092/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 874
+        },
+        {
+          "label": "5 g",
+          "usd": 2258
+        },
+        {
+          "label": "25 g",
+          "usd": 5206
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14760": {
+      "catalogNumber": "1094",
+      "cas": "149625-91-2",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-, benzoate",
+      "url": "https://glycomindsynth.com/product_detail/1094/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 991
+        },
+        {
+          "label": "5 g",
+          "usd": 2356
+        },
+        {
+          "label": "25 g",
+          "usd": 5209
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14759": {
+      "catalogNumber": "1096",
+      "cas": "74372-92-2",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl fluoride, 3,4,6-tris-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/1096/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 894
+        },
+        {
+          "label": "2 g",
+          "usd": 2358
+        },
+        {
+          "label": "3 g",
+          "usd": 5206
+        },
+        {
+          "label": "4 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14758": {
+      "catalogNumber": "1098",
+      "cas": "129519-28-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 2-deoxy-2-(1,3-dihydro-1,3-dioxo-2H-isoindol-2-yl)-4,6-O-(phenylmethylene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1098/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 244
+        },
+        {
+          "label": "5 g",
+          "usd": 848
+        },
+        {
+          "label": "25 g",
+          "usd": 2546
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14756": {
+      "catalogNumber": "1123",
+      "cas": "850416-39-6",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2,3-bis-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1123/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 695
+        },
+        {
+          "label": "25 g",
+          "usd": 2175
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14755": {
+      "catalogNumber": "1125",
+      "cas": "219518-20-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 4,6-O-[(R)-phenylmethylene]-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1125/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 225
+        },
+        {
+          "label": "5 g",
+          "usd": 895
+        },
+        {
+          "label": "25 g",
+          "usd": 2700
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14754": {
+      "catalogNumber": "1144",
+      "cas": "152983-23-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4,6-O-[(R)-phenylmethylene]-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1144/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 334
+        },
+        {
+          "label": "5 g",
+          "usd": 1158
+        },
+        {
+          "label": "25 g",
+          "usd": 3466
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14753": {
+      "catalogNumber": "1146",
+      "cas": "219518-21-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 6-O-(phenylmethyl)-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1146/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1958
+        },
+        {
+          "label": "25 g",
+          "usd": 5523
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14752": {
+      "catalogNumber": "1152",
+      "cas": "97974-19-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 6-O-(phenylmethyl)-1-thio-, 2,3-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/1152/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1958
+        },
+        {
+          "label": "25 g",
+          "usd": 5523
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14751": {
+      "catalogNumber": "1154",
+      "cas": "851895-41-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2,3,6-tris-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1154/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 494
+        },
+        {
+          "label": "5 g",
+          "usd": 1958
+        },
+        {
+          "label": "25 g",
+          "usd": 5523
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14750": {
+      "catalogNumber": "1156",
+      "cas": "89387-42-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2,3,6-tris-O-(phenylmethyl)-1-thio-, 4-acetate",
+      "url": "https://glycomindsynth.com/product_detail/1156/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 556
+        },
+        {
+          "label": "5 g",
+          "usd": 1654
+        },
+        {
+          "label": "25 g",
+          "usd": 4890
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14749": {
+      "catalogNumber": "1161",
+      "cas": "1801376-84-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 2,3,6-tris-O-(phenylmethyl)-1-thio-, 4-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/1161/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 556
+        },
+        {
+          "label": "5 g",
+          "usd": 1654
+        },
+        {
+          "label": "25 g",
+          "usd": 4890
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14747": {
+      "catalogNumber": "2220",
+      "cas": "1186083-21-5",
+      "purity": "95-98%",
+      "name": "1,2:5,6-Bis-O-(1-methylethylidene)-3-O-(phenylmethyl)-β-D-glucofuranose",
+      "url": "https://glycomindsynth.com/product_detail/2220/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3550
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14746": {
+      "catalogNumber": "2221",
+      "cas": "22529-61-9",
+      "purity": "95-98%",
+      "name": "3-O-Benzyl-1,2-O-isopropylidene-α-D-glucofuranose",
+      "url": "https://glycomindsynth.com/product_detail/2221/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 115
+        },
+        {
+          "label": "25 g",
+          "usd": 345
+        },
+        {
+          "label": "100 g",
+          "usd": 1050
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14745": {
+      "catalogNumber": "2226",
+      "cas": "884844-03-5",
+      "purity": "95-98%",
+      "name": "Ethyl 3-O-benzyl-1-thio-β-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2226/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 298
+        },
+        {
+          "label": "5 g",
+          "usd": 1043
+        },
+        {
+          "label": "25 g",
+          "usd": 3129
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14744": {
+      "catalogNumber": "2227",
+      "cas": "141810-60-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2227/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 598
+        },
+        {
+          "label": "5 g",
+          "usd": 1994
+        },
+        {
+          "label": "25 g",
+          "usd": 5485
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14743": {
+      "catalogNumber": "2228",
+      "cas": "187152-77-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 2-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2228/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 598
+        },
+        {
+          "label": "5 g",
+          "usd": 1994
+        },
+        {
+          "label": "25 g",
+          "usd": 5485
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14742": {
+      "catalogNumber": "2231",
+      "cas": "16713-80-7",
+      "purity": "95-98%",
+      "name": "α-D-Glucofuranose, 1,2:5,6-bis-O-(1-methylethylidene)-, 3-acetate",
+      "url": "https://glycomindsynth.com/product_detail/2231/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 82
+        },
+        {
+          "label": "5 g",
+          "usd": 178
+        },
+        {
+          "label": "25 g",
+          "usd": 798
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14741": {
+      "catalogNumber": "2235",
+      "cas": "2240158-11-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 2-O-(2-naphthalenylmethyl)-3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2235/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 998
+        },
+        {
+          "label": "5 g",
+          "usd": 2792
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14740": {
+      "catalogNumber": "2237",
+      "cas": "1011736-84-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 2-(9H-fluoren-9-ylmethyl carbonate)",
+      "url": "https://glycomindsynth.com/product_detail/2237/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2298
+        },
+        {
+          "label": "5 g",
+          "usd": 9192
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14739": {
+      "catalogNumber": "2238",
+      "cas": "1223406-06-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 2-(2-nitrobenzeneacetate)",
+      "url": "https://glycomindsynth.com/product_detail/2238/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2298
+        },
+        {
+          "label": "5 g",
+          "usd": 9192
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14738": {
+      "catalogNumber": "2239",
+      "cas": "1425503-73-6",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-2-O-2-propyn-1-yl-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2239/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1298
+        },
+        {
+          "label": "5 g",
+          "usd": 3192
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14737": {
+      "catalogNumber": "2240",
+      "cas": "1400594-74-2",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 2-(2-propen-1-yl carbonate)",
+      "url": "https://glycomindsynth.com/product_detail/2240/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2298
+        },
+        {
+          "label": "5 g",
+          "usd": 9192
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14736": {
+      "catalogNumber": "2241",
+      "cas": "1141973-77-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3,6-bis-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2241/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1698
+        },
+        {
+          "label": "5 g",
+          "usd": 5943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14735": {
+      "catalogNumber": "2242",
+      "cas": "201210-59-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3,4-bis-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2242/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1998
+        },
+        {
+          "label": "5 g",
+          "usd": 6943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14734": {
+      "catalogNumber": "2244",
+      "cas": "1253183-65-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 4,6-O-[(R)-1-naphthalenylmethylene]-3-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2244/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 998
+        },
+        {
+          "label": "5 g",
+          "usd": 2943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14733": {
+      "catalogNumber": "2245",
+      "cas": "151992-83-5",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 4,6-O-[(4-methoxyphenyl)methylene]-3-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2245/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2098
+        },
+        {
+          "label": "5 g",
+          "usd": 7943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14732": {
+      "catalogNumber": "2248",
+      "cas": "942043-30-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 2-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2248/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 598
+        },
+        {
+          "label": "5 g",
+          "usd": 1943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14731": {
+      "catalogNumber": "2250",
+      "cas": "942044-42-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 3,6-bis-O-(phenylmethyl)-1-thio-, 2-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2250/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 598
+        },
+        {
+          "label": "5 g",
+          "usd": 1943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14730": {
+      "catalogNumber": "2262",
+      "cas": "1157902-68-5",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2,3-di-O-acetyl-4,6-O-isopropylidene-1-thio-beta-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2262/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 575
+        },
+        {
+          "label": "25 g",
+          "usd": 1750
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14729": {
+      "catalogNumber": "2263",
+      "cas": "637316-98-4",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 2,3-bis-O-(phenylmethyl)-1-thio-, 6-acetate",
+      "url": "https://glycomindsynth.com/product_detail/2263/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 249
+        },
+        {
+          "label": "5 g",
+          "usd": 621
+        },
+        {
+          "label": "25 g",
+          "usd": 1875
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14728": {
+      "catalogNumber": "2264",
+      "cas": "959153-39-0",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2,4,6-tri-O-acetyl-3-O-benzyl-1-thio-beta-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2264/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 115
+        },
+        {
+          "label": "5 g",
+          "usd": 295
+        },
+        {
+          "label": "25 g",
+          "usd": 950
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14727": {
+      "catalogNumber": "2267",
+      "cas": "139563-66-9",
+      "purity": "95-98%",
+      "name": "1,2,4,6-Tetra-O-acetyl-3-O-benzyl-D-glucopyranose",
+      "url": "https://glycomindsynth.com/product_detail/2267/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 198
+        },
+        {
+          "label": "5 g",
+          "usd": 549
+        },
+        {
+          "label": "25 g",
+          "usd": 1595
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14726": {
+      "catalogNumber": "2268",
+      "cas": "1470304-14-3",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 3-O-(phenylmethyl)-1-thio-β-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2268/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 498
+        },
+        {
+          "label": "5 g",
+          "usd": 1493
+        },
+        {
+          "label": "25 g",
+          "usd": 3965
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14725": {
+      "catalogNumber": "2269",
+      "cas": "918948-16-0",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2-O-benzoyl-3-O-benzyl-1-thio-β-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2269/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 498
+        },
+        {
+          "label": "5 g",
+          "usd": 1493
+        },
+        {
+          "label": "25 g",
+          "usd": 3965
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14724": {
+      "catalogNumber": "2270",
+      "cas": "473711-83-0",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-β-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2270/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 491
+        },
+        {
+          "label": "5 g",
+          "usd": 1474
+        },
+        {
+          "label": "25 g",
+          "usd": 4275
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14723": {
+      "catalogNumber": "2280",
+      "cas": "173725-22-9",
+      "purity": "95-98%",
+      "name": "Octyl 2-acetamido-3,4,6-tri-O-acetyl-2-deoxy-b-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2280/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 698
+        },
+        {
+          "label": "5 g",
+          "usd": 2094
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14722": {
+      "catalogNumber": "2282",
+      "cas": "323195-40-0",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 4-methylphenyl 4,6-O-[(R)-phenylmethylene]-1-thio-, 2,3-dibenzoate",
+      "url": "https://glycomindsynth.com/product_detail/2282/Monosaccharide",
+      "packs": [
+        {
+          "label": "5 g",
+          "usd": 139
+        },
+        {
+          "label": "25 g",
+          "usd": 556
+        },
+        {
+          "label": "100 g",
+          "usd": 2224
+        },
+        {
+          "label": "500 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14721": {
+      "catalogNumber": "2283",
+      "cas": "152488-28-3",
+      "purity": "95-98%",
+      "name": "phenyl 4-O-acetyl-2,6-di-O-benzoyl-1-thio-beta-D-galactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2283/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 974
+        },
+        {
+          "label": "5 g",
+          "usd": 2885
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14720": {
+      "catalogNumber": "2288",
+      "cas": "190367-07-8",
+      "purity": "95-98%",
+      "name": "(2R,4aR,6S,7R,8S,8aR)-2-Phenyl-6-(phenylthio)hexahydropyrano[3,2-d][1,3]dioxine-7,8-diyl dibenzoate",
+      "url": "https://glycomindsynth.com/product_detail/2288/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 374
+        },
+        {
+          "label": "5 g",
+          "usd": 1209
+        },
+        {
+          "label": "25 g",
+          "usd": 3998
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14719": {
+      "catalogNumber": "2289",
+      "cas": "208644-75-1",
+      "purity": "95-98%",
+      "name": "(2S,4aR,6S,7R,8S,8aS)-2-Phenyl-6-(phenylthio)hexahydropyrano[3,2-d][1,3]dioxine-7,8-diyl dibenzoate",
+      "url": "https://glycomindsynth.com/product_detail/2289/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 374
+        },
+        {
+          "label": "5 g",
+          "usd": 1209
+        },
+        {
+          "label": "25 g",
+          "usd": 3998
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14718": {
+      "catalogNumber": "2301",
+      "cas": "146530-62-3",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-1-thio-, 2,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2301/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 149
+        },
+        {
+          "label": "5 g",
+          "usd": 495
+        },
+        {
+          "label": "25 g",
+          "usd": 1460
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14717": {
+      "catalogNumber": "1184",
+      "cas": "52554-32-2",
+      "purity": "95-98%",
+      "name": "D-Glucopyranose, 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 1,2,3,6-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/1184/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 944
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14716": {
+      "catalogNumber": "1194",
+      "cas": "30854-62-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl azide, 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1194/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 944
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14715": {
+      "catalogNumber": "1199",
+      "cas": "1980846-25-0",
+      "purity": "95-98%",
+      "name": "D-Glucopyranoside, 4-methylphenyl 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-1-thio-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1199/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1250
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14714": {
+      "catalogNumber": "1201",
+      "cas": "338744-55-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, 3-chloropropyl 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1201/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1950
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14713": {
+      "catalogNumber": "1208",
+      "cas": "28022-13-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-(2,3,4,6-tetra-O-acetyl-β-D-galactopyranosyl)-1-thio-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1208/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1950
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14712": {
+      "catalogNumber": "1210",
+      "cas": "5329-58-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-β-D-galactopyranosyl-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1210/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 898
+        },
+        {
+          "label": "5 g",
+          "usd": 2675
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14711": {
+      "catalogNumber": "1212",
+      "cas": "87508-19-8",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-[4,6-O-[(S)-phenylmethylene]-β-D-galactopyranosyl]-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1212/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2850
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14710": {
+      "catalogNumber": "1214",
+      "cas": "1294447-16-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-[2,3-di-O-acetyl-4,6-O-[(S)-phenylmethylene]-β-D-galactopyranosyl]-1-thio-, 2,3,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/1214/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3050
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14709": {
+      "catalogNumber": "1216",
+      "cas": "87508-20-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, phenyl 4-O-[2,3-bis-O-(phenylmethyl)-4,6-O-[(S)-phenylmethylene]-β-D-galactopyranosyl]-2,3,6-tris-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/1216/Disaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 3050
+        },
+        {
+          "label": "5 g",
+          "usd": null
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14708": {
+      "catalogNumber": "2222",
+      "cas": "42926-91-0",
+      "purity": "95-98%",
+      "name": "β-L-Idopyranose, 1,6-anhydro-3-O-(phenylmethyl)-",
+      "url": "https://glycomindsynth.com/product_detail/2222/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 598
+        },
+        {
+          "label": "5 g",
+          "usd": 1794
+        },
+        {
+          "label": "25 g",
+          "usd": 4485
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14707": {
+      "catalogNumber": "2223",
+      "cas": "61237-60-3",
+      "purity": "95-98%",
+      "name": "β-L-Idopyranose, 1,6-anhydro-3-O-(phenylmethyl)-, 2,4-diacetate",
+      "url": "https://glycomindsynth.com/product_detail/2223/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 398
+        },
+        {
+          "label": "5 g",
+          "usd": 1175
+        },
+        {
+          "label": "25 g",
+          "usd": 2976
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14706": {
+      "catalogNumber": "2224",
+      "cas": "118711-49-2",
+      "purity": "95-98%",
+      "name": "L-Idopyranose, 3-O-(phenylmethyl)-, 1,2,4,6-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/2224/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 350
+        },
+        {
+          "label": "5 g",
+          "usd": 945
+        },
+        {
+          "label": "25 g",
+          "usd": 2499
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14705": {
+      "catalogNumber": "3004",
+      "cas": "850637-30-8",
+      "purity": "95-97%",
+      "name": "L-Idopyranoside, Ethyl 3-O-(Phenylmethyl)-1-Thio-, Triacetate",
+      "url": "https://glycomindsynth.com/product_detail/3004/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 750
+        },
+        {
+          "label": "5 g",
+          "usd": 1945
+        },
+        {
+          "label": "25 g",
+          "usd": 4990
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14704": {
+      "catalogNumber": "2229",
+      "cas": "158325-38-3",
+      "purity": "95-98%",
+      "name": "L-Idopyranoside, ethyl 3-O-(phenylmethyl)-1-thio-, 2,4,6-triacetate",
+      "url": "https://glycomindsynth.com/product_detail/2229/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1460
+        },
+        {
+          "label": "5 g",
+          "usd": 4931
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14702": {
+      "catalogNumber": "2232",
+      "cas": "1242437-67-7",
+      "purity": "95-98%",
+      "name": "α-L-Idopyranoside, 4-methylphenyl 4,6-O-[(S)-(4-methoxyphenyl)methylene]-3-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/2232/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 1940
+        },
+        {
+          "label": "5 g",
+          "usd": 7760
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14701": {
+      "catalogNumber": "2233",
+      "cas": "1242437-68-8",
+      "purity": "95-98%",
+      "name": "α-L-Idopyranoside, 4-methylphenyl 4,6-O-[(S)-(4-methoxyphenyl)methylene]-3-O-(phenylmethyl)-1-thio-, 2-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2233/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2298
+        },
+        {
+          "label": "5 g",
+          "usd": 9192
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14699": {
+      "catalogNumber": "2236",
+      "cas": "449177-41-7",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranoside, ethyl 3-O-(phenylmethyl)-4,6-O-[(R)-phenylmethylene]-1-thio-, 4-nitrobenzoate",
+      "url": "https://glycomindsynth.com/product_detail/2236/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2298
+        },
+        {
+          "label": "5 g",
+          "usd": 9192
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14698": {
+      "catalogNumber": "2246",
+      "cas": "1163704-53-7",
+      "purity": "95-98%",
+      "name": "α-L-Idopyranoside, phenyl 3-O-(phenylmethyl)-4,6-O-[(S)-phenylmethylene]-1-thio-, 2-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2246/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2498
+        },
+        {
+          "label": "5 g",
+          "usd": 8543
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14697": {
+      "catalogNumber": "2247",
+      "cas": "1021490-97-0",
+      "purity": "95-98%",
+      "name": "α-L-Idopyranoside, phenyl 3,4-bis-O-(phenylmethyl)-1-thio-, 2-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/2247/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 2698
+        },
+        {
+          "label": "5 g",
+          "usd": 8943
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14696": {
+      "catalogNumber": "2265",
+      "cas": "18685-18-2",
+      "purity": "95-98%",
+      "name": "(3aR,5R,6S,6aR)-6-benzyloxy-5-[(4R)-2,2-dimethyl-1,3-dioxolan-4-yl]-2,2-dimethyl-3a,5,6,6a-tetrahydrofuro[2,3-d][1,3]dioxole",
+      "url": "https://glycomindsynth.com/product_detail/2265/Monosaccharide",
+      "packs": [
+        {
+          "label": "25 g",
+          "usd": 255
+        },
+        {
+          "label": "100 g",
+          "usd": 721
+        },
+        {
+          "label": "500 g",
+          "usd": 1998
+        },
+        {
+          "label": "1000 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14695": {
+      "catalogNumber": "2300",
+      "cas": "61237-60-3",
+      "purity": "95-98%",
+      "name": "2,4-Di-O-acetyl-1,6-anhydro-3-O-benzyl-β-L-idopyranose",
+      "url": "https://glycomindsynth.com/product_detail/2300/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 398
+        },
+        {
+          "label": "5 g",
+          "usd": 1175
+        },
+        {
+          "label": "25 g",
+          "usd": 2976
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14694": {
+      "catalogNumber": "611",
+      "cas": "24332-95-4",
+      "purity": "95-98%",
+      "name": "1,2,3,4-Tetra-O-acetyl-L-fucopyranose",
+      "url": "https://glycomindsynth.com/product_detail/611/Monosaccharide",
+      "packs": [
+        {
+          "label": "2 g",
+          "usd": 75
+        },
+        {
+          "label": "5 g",
+          "usd": 198
+        },
+        {
+          "label": "25 g",
+          "usd": 675
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14693": {
+      "catalogNumber": "614",
+      "cas": "153658-86-7",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 2,3,4-tri-O-acetyl-1-thio-β-L-fucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/614/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 355
+        },
+        {
+          "label": "5 g",
+          "usd": 1420
+        },
+        {
+          "label": "25 g",
+          "usd": 4480
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14692": {
+      "catalogNumber": "616",
+      "cas": "959774-86-8",
+      "purity": "95-98%",
+      "name": "4-Methylphenyl 1-thio-β-L-fucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/616/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 355
+        },
+        {
+          "label": "5 g",
+          "usd": 1420
+        },
+        {
+          "label": "25 g",
+          "usd": 4280
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14691": {
+      "catalogNumber": "619",
+      "cas": "211801-54-6",
+      "purity": "95-98%",
+      "name": "4-methylphenyl 2,3,4-tri-O-benzyl-6-deoxy-1-thio-beta-L-galactopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/619/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 255
+        },
+        {
+          "label": "5 g",
+          "usd": 720
+        },
+        {
+          "label": "25 g",
+          "usd": 2480
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14690": {
+      "catalogNumber": "628",
+      "cas": "620951-70-4",
+      "purity": "95-98%",
+      "name": "P-Tolyl 2,3,4-tri-O-acetyl-1-thio-alpha-l-rhamnopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/628/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 95
+        },
+        {
+          "label": "5 g",
+          "usd": 282
+        },
+        {
+          "label": "25 g",
+          "usd": 898
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14689": {
+      "catalogNumber": "629",
+      "cas": "807361-40-6",
+      "purity": "95-98%",
+      "name": "(2S,3R,4R,5S,6S)-3,4,5-Tris(benzyloxy)-2-methyl-6-(p-tolylthio)tetrahydro-2H-pyran",
+      "url": "https://glycomindsynth.com/product_detail/629/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 650
+        },
+        {
+          "label": "5 g",
+          "usd": 2450
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14686": {
+      "catalogNumber": "787",
+      "cas": "903906-55-8",
+      "purity": "95-98%",
+      "name": "α-L-Mannopyranoside, 4-methylphenyl 6-deoxy-2,3-O-(1-methylethylidene)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/787/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 514
+        },
+        {
+          "label": "5 g",
+          "usd": 1622
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14685": {
+      "catalogNumber": "805",
+      "cas": "578738-07-5",
+      "purity": "95-98%",
+      "name": "β-L-Mannopyranoside, phenyl 6-deoxy-2,3-O-(1-methylethylidene)-1-thio-, 4-acetate",
+      "url": "https://glycomindsynth.com/product_detail/805/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14684": {
+      "catalogNumber": "807",
+      "cas": "503065-77-8",
+      "purity": "95-98%",
+      "name": "β-L-Mannopyranoside, phenyl 6-deoxy-2,3-O-(1-methylethylidene)-4-O-(phenylmethyl)-1-thio-",
+      "url": "https://glycomindsynth.com/product_detail/807/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_14683": {
+      "catalogNumber": "809",
+      "cas": "1964478-69-0",
+      "purity": "95-98%",
+      "name": "β-L-Mannopyranoside, phenyl 6-deoxy-1-thio-, 4-benzoate",
+      "url": "https://glycomindsynth.com/product_detail/809/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 954
+        },
+        {
+          "label": "5 g",
+          "usd": 3125
+        },
+        {
+          "label": "25 g",
+          "usd": null
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_13219": {
+      "catalogNumber": "561",
+      "cas": "2936-70-1",
+      "purity": "95-98%",
+      "name": "Phenyl-beta-d-thioglucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/561/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 75
+        },
+        {
+          "label": "5 g",
+          "usd": 245
+        },
+        {
+          "label": "25 g",
+          "usd": 750
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_13075": {
+      "catalogNumber": "717",
+      "cas": "13992-25-1",
+      "purity": "95-98%",
+      "name": "β-D-Glucopyranosyl azide, 2,3,4,6-tetraacetate",
+      "url": "https://glycomindsynth.com/product_detail/717/Monosaccharide",
+      "packs": [
+        {
+          "label": "2 g",
+          "usd": 128
+        },
+        {
+          "label": "10 g",
+          "usd": 449
+        },
+        {
+          "label": "25 g",
+          "usd": 1317
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    },
+    "bprd_12989": {
+      "catalogNumber": "2226",
+      "cas": "884844-03-5",
+      "purity": "95-98%",
+      "name": "Ethyl 3-O-benzyl-1-thio-β-D-glucopyranoside",
+      "url": "https://glycomindsynth.com/product_detail/2226/Monosaccharide",
+      "packs": [
+        {
+          "label": "1 g",
+          "usd": 298
+        },
+        {
+          "label": "5 g",
+          "usd": 1043
+        },
+        {
+          "label": "25 g",
+          "usd": 3129
+        },
+        {
+          "label": "100 g",
+          "usd": null
+        }
+      ]
+    }
+  }
+}
