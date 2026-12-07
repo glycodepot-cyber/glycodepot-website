@@ -1,0 +1,68 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  CARD_IMAGE_PREFIX,
+  cardCasFromSlug,
+  cardImageSrc,
+  cardPacks,
+  cardSlug,
+  cardTitleFromSlug,
+  cardTitleSize,
+} from "../lib/catalog/card.ts";
+
+const importer = readFileSync(new URL("../scripts/import-glycoscitech.mjs", import.meta.url), "utf8");
+
+test("a listing's card URL is its slug under the card route", () => {
+  const src = cardImageSrc("heparin-sodium-salt-cas-9041-08-1");
+  assert.equal(src, "/product-image/heparin-sodium-salt-cas-9041-08-1.png");
+  assert.equal(cardSlug("heparin-sodium-salt-cas-9041-08-1.png"), "heparin-sodium-salt-cas-9041-08-1");
+  assert.equal(cardSlug(encodeURIComponent("a b.png")), "a b");
+});
+
+test("the importer writes the same card URL as the route serves", () => {
+  assert.ok(
+    importer.includes(`const CARD_SRC_PREFIX = "${CARD_IMAGE_PREFIX}";`),
+    "scripts/import-glycoscitech.mjs must use the prefix lib/catalog/card.ts serves",
+  );
+  assert.ok(importer.includes("cardSrc(slug)"), "the importer must point product_images at the card");
+  assert.ok(
+    !importer.includes("IMAGE_SRC_PREFIX"),
+    "the shared pack shots must not be written as product images any more",
+  );
+});
+
+test("the card reads the CAS from the slug when the listing has one", () => {
+  assert.equal(cardCasFromSlug("heparin-sodium-salt-cas-9041-08-1"), "9041-08-1");
+  assert.equal(cardCasFromSlug("heparinase-ii"), "");
+  assert.equal(cardCasFromSlug("some-product-cas-1234-56-7-2"), "");
+});
+
+test("the card name steps down as the name grows", () => {
+  const short = cardTitleSize("Heparin sodium salt");
+  const long = cardTitleSize("Fluorescein Chondroitin sulfate B sodium salt; Fluorescein Dermatan sulfate sodium salt (DS-Flu)");
+  assert.equal(short, 76);
+  assert.ok(long < short);
+  assert.ok(long >= 50, "the longest catalogue name must still fit");
+  assert.equal(cardTitleSize("a".repeat(96)), 50);
+});
+
+test("pack sizes are trimmed, de-duplicated and capped", () => {
+  assert.deepEqual(cardPacks(["2 g", " 10 g ", "2 G", "", null, undefined]), {
+    labels: ["2 g", "10 g"],
+    more: 0,
+  });
+  assert.deepEqual(cardPacks(["1 g", "5 g", "10 g", "25 g", "100 g"]), {
+    labels: ["1 g", "5 g", "10 g", "25 g"],
+    more: 1,
+  });
+  assert.deepEqual(cardPacks([]), { labels: [], more: 0 });
+});
+
+test("a card without a product record still names the product from its slug", () => {
+  assert.equal(
+    cardTitleFromSlug("heparin-sodium-salt-from-porcine-intestinal-mucosa-cas-9041-08-1"),
+    "Heparin sodium salt from porcine intestinal mucosa",
+  );
+  assert.equal(cardTitleFromSlug(""), "GlycoDepot product");
+});
