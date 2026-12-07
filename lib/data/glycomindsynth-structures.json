@@ -1,0 +1,1037 @@
+{
+  "generatedAt": "2026-12-07T03:20:18.033Z",
+  "source": "PubChem 2D depictions, with the supplier's own images for records PubChem does not hold",
+  "images": {
+    "790": {
+      "src": "/products/glycomindsynth/gms-790.png",
+      "source": "pubchem",
+      "file": "gms-790.png"
+    },
+    "812": {
+      "src": "/products/glycomindsynth/gms-812.png",
+      "source": "supplier",
+      "file": "gms-812.png"
+    },
+    "813": {
+      "src": "/products/glycomindsynth/gms-813.png",
+      "source": "supplier",
+      "file": "gms-813.png"
+    },
+    "2587": {
+      "src": "/products/glycomindsynth/gms-2587.png",
+      "source": "supplier",
+      "file": "gms-2587.png"
+    },
+    "2600": {
+      "src": "/products/glycomindsynth/gms-2600.png",
+      "source": "pubchem",
+      "file": "gms-2600.png"
+    },
+    "2601": {
+      "src": "/products/glycomindsynth/gms-2601.png",
+      "source": "pubchem",
+      "file": "gms-2601.png"
+    },
+    "2602": {
+      "src": "/products/glycomindsynth/gms-2602.png",
+      "source": "pubchem",
+      "file": "gms-2602.png"
+    },
+    "2603": {
+      "src": "/products/glycomindsynth/gms-2603.png",
+      "source": "supplier",
+      "file": "gms-2603.png"
+    },
+    "2604": {
+      "src": "/products/glycomindsynth/gms-2604.png",
+      "source": "supplier",
+      "file": "gms-2604.png"
+    },
+    "2605": {
+      "src": "/products/glycomindsynth/gms-2605.png",
+      "source": "supplier",
+      "file": "gms-2605.png"
+    },
+    "2606": {
+      "src": "/products/glycomindsynth/gms-2606.png",
+      "source": "supplier",
+      "file": "gms-2606.png"
+    },
+    "2607": {
+      "src": "/products/glycomindsynth/gms-2607.png",
+      "source": "supplier",
+      "file": "gms-2607.png"
+    },
+    "2609": {
+      "src": "/products/glycomindsynth/gms-2609.png",
+      "source": "pubchem",
+      "file": "gms-2609.png"
+    },
+    "2610": {
+      "src": "/products/glycomindsynth/gms-2610.png",
+      "source": "pubchem",
+      "file": "gms-2610.png"
+    },
+    "2611": {
+      "src": "/products/glycomindsynth/gms-2611.png",
+      "source": "pubchem",
+      "file": "gms-2611.png"
+    },
+    "2612": {
+      "src": "/products/glycomindsynth/gms-2612.png",
+      "source": "supplier",
+      "file": "gms-2612.png"
+    },
+    "2613": {
+      "src": "/products/glycomindsynth/gms-2613.png",
+      "source": "pubchem",
+      "file": "gms-2613.png"
+    },
+    "2614": {
+      "src": "/products/glycomindsynth/gms-2614.png",
+      "source": "pubchem",
+      "file": "gms-2614.png"
+    },
+    "2615": {
+      "src": "/products/glycomindsynth/gms-2615.png",
+      "source": "pubchem",
+      "file": "gms-2615.png"
+    },
+    "2616": {
+      "src": "/products/glycomindsynth/gms-2616.png",
+      "source": "supplier",
+      "file": "gms-2616.png"
+    },
+    "2617": {
+      "src": "/products/glycomindsynth/gms-2617.png",
+      "source": "pubchem",
+      "file": "gms-2617.png"
+    },
+    "2618": {
+      "src": "/products/glycomindsynth/gms-2618.png",
+      "source": "supplier",
+      "file": "gms-2618.png"
+    },
+    "2619": {
+      "src": "/products/glycomindsynth/gms-2619.png",
+      "source": "pubchem",
+      "file": "gms-2619.png"
+    },
+    "2620": {
+      "src": "/products/glycomindsynth/gms-2620.png",
+      "source": "supplier",
+      "file": "gms-2620.png"
+    },
+    "2621": {
+      "src": "/products/glycomindsynth/gms-2621.png",
+      "source": "supplier",
+      "file": "gms-2621.png"
+    },
+    "2622": {
+      "src": "/products/glycomindsynth/gms-2622.png",
+      "source": "supplier",
+      "file": "gms-2622.png"
+    },
+    "2623": {
+      "src": "/products/glycomindsynth/gms-2623.png",
+      "source": "pubchem",
+      "file": "gms-2623.png"
+    },
+    "2624": {
+      "src": "/products/glycomindsynth/gms-2624.png",
+      "source": "supplier",
+      "file": "gms-2624.png"
+    },
+    "2625": {
+      "src": "/products/glycomindsynth/gms-2625.png",
+      "source": "supplier",
+      "file": "gms-2625.png"
+    },
+    "2626": {
+      "src": "/products/glycomindsynth/gms-2626.png",
+      "source": "pubchem",
+      "file": "gms-2626.png"
+    },
+    "2627": {
+      "src": "/products/glycomindsynth/gms-2627.png",
+      "source": "pubchem",
+      "file": "gms-2627.png"
+    },
+    "2628": {
+      "src": "/products/glycomindsynth/gms-2628.png",
+      "source": "supplier",
+      "file": "gms-2628.png"
+    },
+    "2629": {
+      "src": "/products/glycomindsynth/gms-2629.png",
+      "source": "supplier",
+      "file": "gms-2629.png"
+    },
+    "2630": {
+      "src": "/products/glycomindsynth/gms-2630.png",
+      "source": "pubchem",
+      "file": "gms-2630.png"
+    },
+    "2631": {
+      "src": "/products/glycomindsynth/gms-2631.png",
+      "source": "supplier",
+      "file": "gms-2631.png"
+    },
+    "2632": {
+      "src": "/products/glycomindsynth/gms-2632.png",
+      "source": "supplier",
+      "file": "gms-2632.png"
+    },
+    "2633": {
+      "src": "/products/glycomindsynth/gms-2633.png",
+      "source": "pubchem",
+      "file": "gms-2633.png"
+    },
+    "2634": {
+      "src": "/products/glycomindsynth/gms-2634.png",
+      "source": "pubchem",
+      "file": "gms-2634.png"
+    },
+    "2635": {
+      "src": "/products/glycomindsynth/gms-2635.png",
+      "source": "pubchem",
+      "file": "gms-2635.png"
+    },
+    "2637": {
+      "src": "/products/glycomindsynth/gms-2637.png",
+      "source": "pubchem",
+      "file": "gms-2637.png"
+    },
+    "2638": {
+      "src": "/products/glycomindsynth/gms-2638.png",
+      "source": "supplier",
+      "file": "gms-2638.png"
+    },
+    "2639": {
+      "src": "/products/glycomindsynth/gms-2639.png",
+      "source": "supplier",
+      "file": "gms-2639.png"
+    },
+    "2640": {
+      "src": "/products/glycomindsynth/gms-2640.png",
+      "source": "supplier",
+      "file": "gms-2640.png"
+    },
+    "2641": {
+      "src": "/products/glycomindsynth/gms-2641.png",
+      "source": "supplier",
+      "file": "gms-2641.png"
+    },
+    "2642": {
+      "src": "/products/glycomindsynth/gms-2642.png",
+      "source": "supplier",
+      "file": "gms-2642.png"
+    },
+    "2643": {
+      "src": "/products/glycomindsynth/gms-2643.png",
+      "source": "supplier",
+      "file": "gms-2643.png"
+    },
+    "2644": {
+      "src": "/products/glycomindsynth/gms-2644.png",
+      "source": "supplier",
+      "file": "gms-2644.png"
+    },
+    "2645": {
+      "src": "/products/glycomindsynth/gms-2645.png",
+      "source": "supplier",
+      "file": "gms-2645.png"
+    },
+    "2646": {
+      "src": "/products/glycomindsynth/gms-2646.png",
+      "source": "supplier",
+      "file": "gms-2646.png"
+    },
+    "2647": {
+      "src": "/products/glycomindsynth/gms-2647.png",
+      "source": "supplier",
+      "file": "gms-2647.png"
+    },
+    "2648": {
+      "src": "/products/glycomindsynth/gms-2648.png",
+      "source": "supplier",
+      "file": "gms-2648.png"
+    },
+    "2649": {
+      "src": "/products/glycomindsynth/gms-2649.png",
+      "source": "supplier",
+      "file": "gms-2649.png"
+    },
+    "2650": {
+      "src": "/products/glycomindsynth/gms-2650.png",
+      "source": "supplier",
+      "file": "gms-2650.png"
+    },
+    "2651": {
+      "src": "/products/glycomindsynth/gms-2651.png",
+      "source": "supplier",
+      "file": "gms-2651.png"
+    },
+    "2653": {
+      "src": "/products/glycomindsynth/gms-2653.png",
+      "source": "supplier",
+      "file": "gms-2653.png"
+    },
+    "2654": {
+      "src": "/products/glycomindsynth/gms-2654.png",
+      "source": "supplier",
+      "file": "gms-2654.png"
+    },
+    "2655": {
+      "src": "/products/glycomindsynth/gms-2655.png",
+      "source": "supplier",
+      "file": "gms-2655.png"
+    },
+    "2656": {
+      "src": "/products/glycomindsynth/gms-2656.png",
+      "source": "supplier",
+      "file": "gms-2656.png"
+    },
+    "2657": {
+      "src": "/products/glycomindsynth/gms-2657.png",
+      "source": "supplier",
+      "file": "gms-2657.png"
+    },
+    "2658": {
+      "src": "/products/glycomindsynth/gms-2658.png",
+      "source": "supplier",
+      "file": "gms-2658.png"
+    },
+    "2659": {
+      "src": "/products/glycomindsynth/gms-2659.png",
+      "source": "pubchem",
+      "file": "gms-2659.png"
+    },
+    "2660": {
+      "src": "/products/glycomindsynth/gms-2660.png",
+      "source": "supplier",
+      "file": "gms-2660.png"
+    },
+    "2662": {
+      "src": "/products/glycomindsynth/gms-2662.png",
+      "source": "supplier",
+      "file": "gms-2662.png"
+    },
+    "2663": {
+      "src": "/products/glycomindsynth/gms-2663.png",
+      "source": "supplier",
+      "file": "gms-2663.png"
+    },
+    "2664": {
+      "src": "/products/glycomindsynth/gms-2664.png",
+      "source": "supplier",
+      "file": "gms-2664.png"
+    },
+    "2666": {
+      "src": "/products/glycomindsynth/gms-2666.png",
+      "source": "supplier",
+      "file": "gms-2666.png"
+    },
+    "2667": {
+      "src": "/products/glycomindsynth/gms-2667.png",
+      "source": "pubchem",
+      "file": "gms-2667.png"
+    },
+    "2668": {
+      "src": "/products/glycomindsynth/gms-2668.png",
+      "source": "pubchem",
+      "file": "gms-2668.png"
+    },
+    "2669": {
+      "src": "/products/glycomindsynth/gms-2669.png",
+      "source": "supplier",
+      "file": "gms-2669.png"
+    },
+    "2670": {
+      "src": "/products/glycomindsynth/gms-2670.png",
+      "source": "supplier",
+      "file": "gms-2670.png"
+    },
+    "2671": {
+      "src": "/products/glycomindsynth/gms-2671.png",
+      "source": "supplier",
+      "file": "gms-2671.png"
+    },
+    "2672": {
+      "src": "/products/glycomindsynth/gms-2672.png",
+      "source": "supplier",
+      "file": "gms-2672.png"
+    },
+    "2673": {
+      "src": "/products/glycomindsynth/gms-2673.png",
+      "source": "supplier",
+      "file": "gms-2673.png"
+    },
+    "2674": {
+      "src": "/products/glycomindsynth/gms-2674.png",
+      "source": "supplier",
+      "file": "gms-2674.png"
+    },
+    "2675": {
+      "src": "/products/glycomindsynth/gms-2675.png",
+      "source": "pubchem",
+      "file": "gms-2675.png"
+    },
+    "2676": {
+      "src": "/products/glycomindsynth/gms-2676.png",
+      "source": "pubchem",
+      "file": "gms-2676.png"
+    },
+    "2677": {
+      "src": "/products/glycomindsynth/gms-2677.png",
+      "source": "pubchem",
+      "file": "gms-2677.png"
+    },
+    "2678": {
+      "src": "/products/glycomindsynth/gms-2678.png",
+      "source": "pubchem",
+      "file": "gms-2678.png"
+    },
+    "2679": {
+      "src": "/products/glycomindsynth/gms-2679.png",
+      "source": "pubchem",
+      "file": "gms-2679.png"
+    },
+    "2680": {
+      "src": "/products/glycomindsynth/gms-2680.png",
+      "source": "supplier",
+      "file": "gms-2680.png"
+    },
+    "2681": {
+      "src": "/products/glycomindsynth/gms-2681.png",
+      "source": "pubchem",
+      "file": "gms-2681.png"
+    },
+    "2682": {
+      "src": "/products/glycomindsynth/gms-2682.png",
+      "source": "pubchem",
+      "file": "gms-2682.png"
+    },
+    "2683": {
+      "src": "/products/glycomindsynth/gms-2683.png",
+      "source": "supplier",
+      "file": "gms-2683.png"
+    },
+    "2684": {
+      "src": "/products/glycomindsynth/gms-2684.png",
+      "source": "supplier",
+      "file": "gms-2684.png"
+    },
+    "2685": {
+      "src": "/products/glycomindsynth/gms-2685.png",
+      "source": "supplier",
+      "file": "gms-2685.png"
+    },
+    "2687": {
+      "src": "/products/glycomindsynth/gms-2687.png",
+      "source": "supplier",
+      "file": "gms-2687.png"
+    },
+    "2688": {
+      "src": "/products/glycomindsynth/gms-2688.png",
+      "source": "supplier",
+      "file": "gms-2688.png"
+    },
+    "2691": {
+      "src": "/products/glycomindsynth/gms-2691.png",
+      "source": "supplier",
+      "file": "gms-2691.png"
+    },
+    "2693": {
+      "src": "/products/glycomindsynth/gms-2693.png",
+      "source": "supplier",
+      "file": "gms-2693.png"
+    },
+    "2695": {
+      "src": "/products/glycomindsynth/gms-2695.png",
+      "source": "supplier",
+      "file": "gms-2695.png"
+    },
+    "2697": {
+      "src": "/products/glycomindsynth/gms-2697.png",
+      "source": "supplier",
+      "file": "gms-2697.png"
+    },
+    "2698": {
+      "src": "/products/glycomindsynth/gms-2698.png",
+      "source": "supplier",
+      "file": "gms-2698.png"
+    },
+    "2743": {
+      "src": "/products/glycomindsynth/gms-2743.png",
+      "source": "supplier",
+      "file": "gms-2743.png"
+    },
+    "2747": {
+      "src": "/products/glycomindsynth/gms-2747.png",
+      "source": "supplier",
+      "file": "gms-2747.png"
+    },
+    "2748": {
+      "src": "/products/glycomindsynth/gms-2748.png",
+      "source": "supplier",
+      "file": "gms-2748.png"
+    },
+    "2750": {
+      "src": "/products/glycomindsynth/gms-2750.png",
+      "source": "supplier",
+      "file": "gms-2750.png"
+    },
+    "2753": {
+      "src": "/products/glycomindsynth/gms-2753.png",
+      "source": "supplier",
+      "file": "gms-2753.png"
+    },
+    "2755": {
+      "src": "/products/glycomindsynth/gms-2755.png",
+      "source": "supplier",
+      "file": "gms-2755.png"
+    },
+    "2757": {
+      "src": "/products/glycomindsynth/gms-2757.png",
+      "source": "supplier",
+      "file": "gms-2757.png"
+    },
+    "2758": {
+      "src": "/products/glycomindsynth/gms-2758.png",
+      "source": "supplier",
+      "file": "gms-2758.png"
+    },
+    "2759": {
+      "src": "/products/glycomindsynth/gms-2759.png",
+      "source": "supplier",
+      "file": "gms-2759.png"
+    },
+    "2760": {
+      "src": "/products/glycomindsynth/gms-2760.png",
+      "source": "supplier",
+      "file": "gms-2760.png"
+    },
+    "3039": {
+      "src": "/products/glycomindsynth/gms-3039.png",
+      "source": "supplier",
+      "file": "gms-3039.png"
+    },
+    "3040": {
+      "src": "/products/glycomindsynth/gms-3040.png",
+      "source": "supplier",
+      "file": "gms-3040.png"
+    },
+    "3074": {
+      "src": "/products/glycomindsynth/gms-3074.png",
+      "source": "supplier",
+      "file": "gms-3074.png"
+    },
+    "3078": {
+      "src": "/products/glycomindsynth/gms-3078.png",
+      "source": "supplier",
+      "file": "gms-3078.png"
+    },
+    "3081": {
+      "src": "/products/glycomindsynth/gms-3081.png",
+      "source": "pubchem",
+      "file": "gms-3081.png"
+    },
+    "3082": {
+      "src": "/products/glycomindsynth/gms-3082.png",
+      "source": "supplier",
+      "file": "gms-3082.png"
+    },
+    "3083": {
+      "src": "/products/glycomindsynth/gms-3083.png",
+      "source": "pubchem",
+      "file": "gms-3083.png"
+    },
+    "3084": {
+      "src": "/products/glycomindsynth/gms-3084.png",
+      "source": "supplier",
+      "file": "gms-3084.png"
+    },
+    "3085": {
+      "src": "/products/glycomindsynth/gms-3085.png",
+      "source": "supplier",
+      "file": "gms-3085.png"
+    },
+    "3086": {
+      "src": "/products/glycomindsynth/gms-3086.png",
+      "source": "supplier",
+      "file": "gms-3086.png"
+    },
+    "3087": {
+      "src": "/products/glycomindsynth/gms-3087.png",
+      "source": "supplier",
+      "file": "gms-3087.png"
+    },
+    "3088": {
+      "src": "/products/glycomindsynth/gms-3088.png",
+      "source": "supplier",
+      "file": "gms-3088.png"
+    },
+    "3089": {
+      "src": "/products/glycomindsynth/gms-3089.png",
+      "source": "supplier",
+      "file": "gms-3089.png"
+    },
+    "3090": {
+      "src": "/products/glycomindsynth/gms-3090.png",
+      "source": "supplier",
+      "file": "gms-3090.png"
+    },
+    "3091": {
+      "src": "/products/glycomindsynth/gms-3091.png",
+      "source": "pubchem",
+      "file": "gms-3091.png"
+    },
+    "3092": {
+      "src": "/products/glycomindsynth/gms-3092.png",
+      "source": "pubchem",
+      "file": "gms-3092.png"
+    },
+    "3093": {
+      "src": "/products/glycomindsynth/gms-3093.png",
+      "source": "supplier",
+      "file": "gms-3093.png"
+    },
+    "3094": {
+      "src": "/products/glycomindsynth/gms-3094.png",
+      "source": "supplier",
+      "file": "gms-3094.png"
+    },
+    "3095": {
+      "src": "/products/glycomindsynth/gms-3095.png",
+      "source": "supplier",
+      "file": "gms-3095.png"
+    },
+    "3096": {
+      "src": "/products/glycomindsynth/gms-3096.png",
+      "source": "supplier",
+      "file": "gms-3096.png"
+    },
+    "3097": {
+      "src": "/products/glycomindsynth/gms-3097.png",
+      "source": "supplier",
+      "file": "gms-3097.png"
+    },
+    "3098": {
+      "src": "/products/glycomindsynth/gms-3098.png",
+      "source": "supplier",
+      "file": "gms-3098.png"
+    },
+    "3099": {
+      "src": "/products/glycomindsynth/gms-3099.png",
+      "source": "supplier",
+      "file": "gms-3099.png"
+    },
+    "3100": {
+      "src": "/products/glycomindsynth/gms-3100.png",
+      "source": "supplier",
+      "file": "gms-3100.png"
+    },
+    "3101": {
+      "src": "/products/glycomindsynth/gms-3101.png",
+      "source": "supplier",
+      "file": "gms-3101.png"
+    },
+    "3102": {
+      "src": "/products/glycomindsynth/gms-3102.png",
+      "source": "supplier",
+      "file": "gms-3102.png"
+    },
+    "3103": {
+      "src": "/products/glycomindsynth/gms-3103.png",
+      "source": "supplier",
+      "file": "gms-3103.png"
+    },
+    "3104": {
+      "src": "/products/glycomindsynth/gms-3104.png",
+      "source": "supplier",
+      "file": "gms-3104.png"
+    },
+    "3105": {
+      "src": "/products/glycomindsynth/gms-3105.png",
+      "source": "supplier",
+      "file": "gms-3105.png"
+    },
+    "3106": {
+      "src": "/products/glycomindsynth/gms-3106.png",
+      "source": "supplier",
+      "file": "gms-3106.png"
+    },
+    "3107": {
+      "src": "/products/glycomindsynth/gms-3107.png",
+      "source": "supplier",
+      "file": "gms-3107.png"
+    },
+    "3108": {
+      "src": "/products/glycomindsynth/gms-3108.png",
+      "source": "supplier",
+      "file": "gms-3108.png"
+    },
+    "3109": {
+      "src": "/products/glycomindsynth/gms-3109.png",
+      "source": "supplier",
+      "file": "gms-3109.png"
+    },
+    "3110": {
+      "src": "/products/glycomindsynth/gms-3110.png",
+      "source": "supplier",
+      "file": "gms-3110.png"
+    },
+    "3111": {
+      "src": "/products/glycomindsynth/gms-3111.png",
+      "source": "supplier",
+      "file": "gms-3111.png"
+    },
+    "3112": {
+      "src": "/products/glycomindsynth/gms-3112.png",
+      "source": "supplier",
+      "file": "gms-3112.png"
+    },
+    "3113": {
+      "src": "/products/glycomindsynth/gms-3113.png",
+      "source": "supplier",
+      "file": "gms-3113.png"
+    },
+    "3114": {
+      "src": "/products/glycomindsynth/gms-3114.png",
+      "source": "supplier",
+      "file": "gms-3114.png"
+    },
+    "3115": {
+      "src": "/products/glycomindsynth/gms-3115.png",
+      "source": "pubchem",
+      "file": "gms-3115.png"
+    },
+    "3116": {
+      "src": "/products/glycomindsynth/gms-3116.png",
+      "source": "supplier",
+      "file": "gms-3116.png"
+    },
+    "3117": {
+      "src": "/products/glycomindsynth/gms-3117.png",
+      "source": "supplier",
+      "file": "gms-3117.png"
+    },
+    "3118": {
+      "src": "/products/glycomindsynth/gms-3118.png",
+      "source": "supplier",
+      "file": "gms-3118.png"
+    },
+    "3119": {
+      "src": "/products/glycomindsynth/gms-3119.png",
+      "source": "supplier",
+      "file": "gms-3119.png"
+    },
+    "3120": {
+      "src": "/products/glycomindsynth/gms-3120.png",
+      "source": "supplier",
+      "file": "gms-3120.png"
+    },
+    "3121": {
+      "src": "/products/glycomindsynth/gms-3121.png",
+      "source": "supplier",
+      "file": "gms-3121.png"
+    },
+    "3122": {
+      "src": "/products/glycomindsynth/gms-3122.png",
+      "source": "supplier",
+      "file": "gms-3122.png"
+    },
+    "3131": {
+      "src": "/products/glycomindsynth/gms-3131.png",
+      "source": "supplier",
+      "file": "gms-3131.png"
+    },
+    "3132": {
+      "src": "/products/glycomindsynth/gms-3132.png",
+      "source": "supplier",
+      "file": "gms-3132.png"
+    },
+    "3133": {
+      "src": "/products/glycomindsynth/gms-3133.png",
+      "source": "supplier",
+      "file": "gms-3133.png"
+    },
+    "3135": {
+      "src": "/products/glycomindsynth/gms-3135.png",
+      "source": "supplier",
+      "file": "gms-3135.png"
+    },
+    "3136": {
+      "src": "/products/glycomindsynth/gms-3136.png",
+      "source": "supplier",
+      "file": "gms-3136.png"
+    },
+    "3138": {
+      "src": "/products/glycomindsynth/gms-3138.png",
+      "source": "pubchem",
+      "file": "gms-3138.png"
+    },
+    "3139": {
+      "src": "/products/glycomindsynth/gms-3139.png",
+      "source": "pubchem",
+      "file": "gms-3139.png"
+    },
+    "3140": {
+      "src": "/products/glycomindsynth/gms-3140.png",
+      "source": "supplier",
+      "file": "gms-3140.png"
+    },
+    "3141": {
+      "src": "/products/glycomindsynth/gms-3141.png",
+      "source": "pubchem",
+      "file": "gms-3141.png"
+    },
+    "3142": {
+      "src": "/products/glycomindsynth/gms-3142.png",
+      "source": "pubchem",
+      "file": "gms-3142.png"
+    },
+    "3143": {
+      "src": "/products/glycomindsynth/gms-3143.png",
+      "source": "pubchem",
+      "file": "gms-3143.png"
+    },
+    "3146": {
+      "src": "/products/glycomindsynth/gms-3146.png",
+      "source": "supplier",
+      "file": "gms-3146.png"
+    },
+    "3147": {
+      "src": "/products/glycomindsynth/gms-3147.png",
+      "source": "supplier",
+      "file": "gms-3147.png"
+    },
+    "3148": {
+      "src": "/products/glycomindsynth/gms-3148.png",
+      "source": "supplier",
+      "file": "gms-3148.png"
+    },
+    "3149": {
+      "src": "/products/glycomindsynth/gms-3149.png",
+      "source": "supplier",
+      "file": "gms-3149.png"
+    },
+    "3150": {
+      "src": "/products/glycomindsynth/gms-3150.png",
+      "source": "pubchem",
+      "file": "gms-3150.png"
+    },
+    "3151": {
+      "src": "/products/glycomindsynth/gms-3151.png",
+      "source": "supplier",
+      "file": "gms-3151.png"
+    },
+    "3152": {
+      "src": "/products/glycomindsynth/gms-3152.png",
+      "source": "supplier",
+      "file": "gms-3152.png"
+    },
+    "3153": {
+      "src": "/products/glycomindsynth/gms-3153.png",
+      "source": "supplier",
+      "file": "gms-3153.png"
+    },
+    "3154": {
+      "src": "/products/glycomindsynth/gms-3154.png",
+      "source": "supplier",
+      "file": "gms-3154.png"
+    },
+    "3155": {
+      "src": "/products/glycomindsynth/gms-3155.png",
+      "source": "supplier",
+      "file": "gms-3155.png"
+    },
+    "3157": {
+      "src": "/products/glycomindsynth/gms-3157.png",
+      "source": "supplier",
+      "file": "gms-3157.png"
+    },
+    "3158": {
+      "src": "/products/glycomindsynth/gms-3158.png",
+      "source": "supplier",
+      "file": "gms-3158.png"
+    },
+    "3159": {
+      "src": "/products/glycomindsynth/gms-3159.png",
+      "source": "supplier",
+      "file": "gms-3159.png"
+    },
+    "3161": {
+      "src": "/products/glycomindsynth/gms-3161.png",
+      "source": "supplier",
+      "file": "gms-3161.png"
+    }
+  },
+  "chemistry": {
+    "121512-91-2": {
+      "formula": "C22H33NO12S",
+      "molecularWeight": 535.6
+    },
+    "1235555-31-3": {
+      "formula": "C18H23NO8S",
+      "molecularWeight": 413.4
+    },
+    "1242060-83-8": {
+      "formula": "C21H27NO8S",
+      "molecularWeight": 453.5
+    },
+    "1261568-35-7": {
+      "formula": "C26H36N2O12",
+      "molecularWeight": 568.6
+    },
+    "1332358-24-3": {
+      "formula": "C30H43NO14",
+      "molecularWeight": 641.7
+    },
+    "1352561-81-9": {
+      "formula": "C28H30O6S",
+      "molecularWeight": 494.6
+    },
+    "137896-02-7": {
+      "formula": "C18H20ClN5O8",
+      "molecularWeight": 469.8
+    },
+    "1384242-56-1": {
+      "formula": "C28H31ClO10",
+      "molecularWeight": 563
+    },
+    "138493-93-3": {
+      "formula": "C13H19N3O8",
+      "molecularWeight": 345.31
+    },
+    "138493-94-4": {
+      "formula": "C7H13N3O5",
+      "molecularWeight": 219.2
+    },
+    "148579-56-0": {
+      "formula": "C20H22O11",
+      "molecularWeight": 438.4
+    },
+    "148579-57-1": {
+      "formula": "C20H24O11",
+      "molecularWeight": 440.4
+    },
+    "153253-46-4": {
+      "formula": "C21H34N4O11",
+      "molecularWeight": 518.5
+    },
+    "153984-54-4": {
+      "formula": "C14H18O4S",
+      "molecularWeight": 282.36
+    },
+    "1818295-41-8": {
+      "formula": "C28H28O7S",
+      "molecularWeight": 508.6
+    },
+    "1839603-10-9": {
+      "formula": "C31H32O8S",
+      "molecularWeight": 564.6
+    },
+    "189744-09-0": {
+      "formula": "C26H30O8S",
+      "molecularWeight": 502.6
+    },
+    "205932-77-0": {
+      "formula": "C7H13ClO5",
+      "molecularWeight": 212.63
+    },
+    "22256-76-4": {
+      "formula": "C9H17NO6",
+      "molecularWeight": 235.23
+    },
+    "25218-22-8": {
+      "formula": "C19H23NO10",
+      "molecularWeight": 425.4
+    },
+    "25875-99-4": {
+      "formula": "C12H19NO8",
+      "molecularWeight": 305.28
+    },
+    "26399-82-6": {
+      "formula": "C12H14O6S",
+      "molecularWeight": 286.3
+    },
+    "2763252-27-1": {
+      "formula": "C37H38N2O14",
+      "molecularWeight": 734.7
+    },
+    "2763252-28-2": {
+      "formula": "C44H41N3O18",
+      "molecularWeight": 899.8
+    },
+    "37739-05-2": {
+      "formula": "C15H20ClN5O4",
+      "molecularWeight": 369.8
+    },
+    "39541-20-3": {
+      "formula": "C14H20N4O8",
+      "molecularWeight": 372.33
+    },
+    "4258-00-8": {
+      "formula": "C13H18O9",
+      "molecularWeight": 318.28
+    },
+    "54946-48-4": {
+      "formula": "C12H16O5",
+      "molecularWeight": 240.25
+    },
+    "61025-08-9": {
+      "formula": "C18H22O7S",
+      "molecularWeight": 382.4
+    },
+    "616876-73-4": {
+      "formula": "C27H26O7S",
+      "molecularWeight": 494.6
+    },
+    "62446-93-9": {
+      "formula": "C13H18O9",
+      "molecularWeight": 318.28
+    },
+    "62812-42-4": {
+      "formula": "C19H22O9S",
+      "molecularWeight": 426.4
+    },
+    "6730-26-3": {
+      "formula": "C13H23NO9",
+      "molecularWeight": 337.32
+    },
+    "6739-54-4": {
+      "formula": "C13H18O8S",
+      "molecularWeight": 334.34
+    },
+    "67670-69-3": {
+      "formula": "C20H28ClNO12",
+      "molecularWeight": 509.9
+    },
+    "70797-93-2": {
+      "formula": "C12H16O5",
+      "molecularWeight": 240.25
+    },
+    "76487-51-9": {
+      "formula": "C11H18N4O8",
+      "molecularWeight": 334.28
+    },
+    "819798-56-6": {
+      "formula": "C27H28O6S",
+      "molecularWeight": 480.6
+    },
+    "879004-91-8": {
+      "formula": "C22H36N4O12",
+      "molecularWeight": 548.5
+    },
+    "934591-76-1": {
+      "formula": "C25H29NO12S",
+      "molecularWeight": 567.6
+    },
+    "956143-46-7": {
+      "formula": "C11H18O7",
+      "molecularWeight": 262.26
+    }
+  }
+}

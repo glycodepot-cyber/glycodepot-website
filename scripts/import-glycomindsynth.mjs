@@ -79,7 +79,7 @@ export async function readMatches() {
     .map(([id, match]) => ({ id, ...match }));
 }
 
-async function ensureVendor(sql) {
+export async function ensureVendor(sql) {
   await sql`CREATE TABLE IF NOT EXISTS vendors (
     id text PRIMARY KEY,
     slug text NOT NULL UNIQUE,
