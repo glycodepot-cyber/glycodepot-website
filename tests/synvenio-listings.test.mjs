@@ -20,7 +20,7 @@ import {
   seoTitleFor,
   selectUnlisted,
   shortDescriptionFor,
-  supplierCategorySlugFor,
+  previousCategorySlugFor,
   supplierPriceLabel,
 } from "../scripts/synvenio-listings.mjs";
 import { cardImageSrc } from "../lib/catalog/card.ts";
@@ -128,16 +128,21 @@ test("the category follows what the compound is: handles, protected sugars, then
   );
 });
 
-test("the supplier's own filing is still known, so a listing can be moved out of it", () => {
+test("the category an earlier build gave a listing is still recognised, so it can be moved", () => {
   assert.equal(
-    supplierCategorySlugFor(
+    previousCategorySlugFor(
       product({ name: "P-GlcNAz", categories: ["/product-category/carbohydrates/carbohydrates-n-glycans/"] }),
     ),
     "n-glycans",
   );
   assert.equal(
-    supplierCategorySlugFor(product({ name: "P-ManNAz", categories: ["/product-category/carbohydrates/carbohydrates-glycolipids/"] })),
+    previousCategorySlugFor(product({ name: "P-ManNAz", categories: ["/product-category/carbohydrates/carbohydrates-glycolipids/"] })),
     "glycolipid-oligosaccharides",
+  );
+  // The first build filed a free HMO by its family, the new rule by its size.
+  assert.equal(
+    previousCategorySlugFor(product({ name: "6'-Galactosyllactose", categories: ["/product-category/carbohydrates/human-oligosaccharide-hmo/"] })),
+    "human-milk-oligosaccharides",
   );
 });
 
@@ -211,8 +216,8 @@ test("a listing carries the card, then the drawing, and the internal supplier fi
   assert.equal(listing.id, "syn_3581");
   assert.equal(listing.slug, "p-galnac-cas-76375-60-5");
   assert.equal(listing.categorySlug, "building-blocks");
-  // Where Synvenio filed it, kept so a stale placement can be corrected.
-  assert.equal(listing.supplierCategorySlug, "monosaccharides");
+  // Where the first build put it, kept so a stale placement can be corrected.
+  assert.equal(listing.previousCategorySlug, "monosaccharides");
   assert.deepEqual(listing.image, {
     src: "/products/synvenio/syn-3581.png",
     alt: "P-GalNAc, CAS 76375-60-5 — chemical structure",

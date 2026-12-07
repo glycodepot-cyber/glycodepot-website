@@ -141,15 +141,42 @@ const ROOT_ONLY_CATEGORY = {
   "1,3-β-Galactobiose": "disaccharides",
 };
 
-/** Where Synvenio itself files the product, mapped onto a storefront category. */
-export function supplierCategorySlugFor(product) {
+/**
+ * Where the first build of this fill put a listing: Synvenio's own tree, mapped
+ * one-to-one. It is kept apart from the rule below because a listing already in
+ * the database has to be recognised at the category it actually sits in, even
+ * after this mapping changes.
+ */
+const PREVIOUS_CATEGORY_BY_PATH = [
+  ["human-oligosaccharide-hmo", "human-milk-oligosaccharides"],
+  ["carbohydrates-n-glycans", "n-glycans"],
+  ["carbohydrates-o-glycans", "oligosaccharides"],
+  ["carbohydrates-glycolipids", "glycolipid-oligosaccharides"],
+  ["carbohydrates-sialic-acids", "monosaccharides"],
+  ["carbohydrates-fucose", "monosaccharides"],
+  ["carbohydrates-glcnac-galnac", "monosaccharides"],
+  ["carbohydrates-proteoglycans", "glycosaminoglycans-gags"],
+  ["carbohydrates-metabolic-labeling", "building-blocks"],
+];
+
+const matchPath = (product, table) => {
   const paths = (Array.isArray(product?.categories) ? product.categories : []).map((entry) =>
     String(entry).replace("/product-category/", "").replace(/\/$/, ""),
   );
-  for (const [needle, slug] of CATEGORY_BY_PATH) {
+  for (const [needle, slug] of table) {
     if (paths.some((entry) => entry === needle || entry.endsWith(`/${needle}`))) return slug;
   }
-  return ROOT_ONLY_CATEGORY[asDisplayName(product?.name)] ?? null;
+  return null;
+};
+
+/** The category the previous build gave this listing, or null. */
+export function previousCategorySlugFor(product) {
+  return matchPath(product, PREVIOUS_CATEGORY_BY_PATH) ?? ROOT_ONLY_CATEGORY[asDisplayName(product?.name)] ?? null;
+}
+
+/** Where Synvenio itself files the product, mapped onto a storefront category. */
+export function supplierCategorySlugFor(product) {
+  return matchPath(product, CATEGORY_BY_PATH) ?? ROOT_ONLY_CATEGORY[asDisplayName(product?.name)] ?? null;
 }
 
 /**
@@ -392,7 +419,7 @@ export async function buildListing(product, structures) {
     purity,
     packs,
     categorySlug: categorySlugFor(product),
-    supplierCategorySlug: supplierCategorySlugFor(product),
+    previousCategorySlug: previousCategorySlugFor(product),
     slug: listingSlug(product),
     attributes: {
       ...(purity ? { Purity: purity } : {}),
