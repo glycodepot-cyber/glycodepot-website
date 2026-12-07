@@ -21,6 +21,7 @@ import {
 } from "@/lib/cart/client";
 import { productReferences } from "@/lib/content/product-enrichment";
 import { productBaseName, productChemistry, productDescription, productBreadcrumbs, productSpecs, productTitle, serializeJsonLd } from "@/lib/seo/product-data";
+import { chairForStructure } from "@/lib/catalog/glycomindsynth-chairs";
 import { cn } from "@/lib/utils";
 
 /**
@@ -169,6 +170,8 @@ export default async function ProductPage({ params }: PageProps) {
   // Glyco MindSynth listings carry their structure drawing behind the card, so
   // the chemistry is on the page and not only in the specification table.
   const structure = product.images[1];
+  // A chair drawing, where the compound has one, sits beside the flat depiction.
+  const chair = chairForStructure(structure?.src);
   const references = productReferences(product.id);
   const canonical = canonicalSiteUrl(product.canonicalUrl, `/products/${cat.slug}/${product.slug}`);
   const seo = isUdpGalnaz(product.slug) ? udpGalnazSeo : null;
@@ -282,6 +285,24 @@ export default async function ProductPage({ params }: PageProps) {
                 </div>
               )}
 
+              {chair ? (
+                <figure className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-6">
+                  <Image
+                    src={chair.src}
+                    alt={`${product.name} — chair conformation`}
+                    width={480}
+                    height={480}
+                    className="mx-auto h-auto w-full max-w-[340px] object-contain"
+                  />
+                  <figcaption className="mt-3 text-center text-[13px] leading-relaxed text-[var(--color-muted-foreground)]">
+                    Chair conformation, drawn from the compound&rsquo;s PubChem 3D
+                    conformer: the ring is set to the standard chair, so the axial
+                    and equatorial positions of each substituent read the way the
+                    chemistry does, up or down the page.
+                  </figcaption>
+                </figure>
+              ) : null}
+
               {structure ? (
                 <figure className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-6">
                   <Image
@@ -293,8 +314,8 @@ export default async function ProductPage({ params }: PageProps) {
                   />
                   <figcaption className="mt-3 text-center text-[13px] leading-relaxed text-[var(--color-muted-foreground)]">
                     {chemistry
-                      ? `Chemical structure — ${chemistry.formula}, MW ${chemistry.molecularWeight} g/mol.`
-                      : "Chemical structure."}{" "}
+                      ? `Flat depiction — ${chemistry.formula}, MW ${chemistry.molecularWeight} g/mol.`
+                      : "Flat depiction."}{" "}
                     The lot-specific CoA carries the specification that ships.
                   </figcaption>
                 </figure>
