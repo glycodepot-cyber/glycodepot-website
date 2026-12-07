@@ -48,9 +48,33 @@ export function cardTitleSize(name: string): number {
   return 50;
 }
 
+/** Grams in one of each unit the catalogue quotes packs in. */
+const GRAMS: Record<string, number> = {
+  kg: 1000,
+  g: 1,
+  mg: 0.001,
+  ug: 0.000001,
+  "µg": 0.000001,
+  "μg": 0.000001,
+  ng: 0.000000001,
+};
+
 /**
- * Pack sizes for the card: trimmed, de-duplicated, at most four chips so long
- * lists cannot push the footer off the tile, with the rest counted.
+ * Pack chips read smallest first: "2 g, 10 g", not the alphabetical "10 g,
+ * 2 g". Sizes that are not a weight (a pack, a vial) follow the weights, in
+ * catalogue order.
+ */
+function packOrder(label: string): [number, number, string] {
+  const match = label.match(/^([\d.]+)\s*(kg|mg|µg|μg|ug|ng|g)\b/i);
+  if (!match) return [1, 0, label.toLowerCase()];
+  const grams = Number(match[1]) * (GRAMS[match[2].toLowerCase()] ?? 1);
+  return [0, Number.isFinite(grams) ? grams : 0, label.toLowerCase()];
+}
+
+/**
+ * Pack sizes for the card: trimmed, de-duplicated, smallest first, and at most
+ * four chips so a long list cannot push the footer off the tile (the rest are
+ * counted).
  */
 export function cardPacks(
   names: Array<string | null | undefined>,
@@ -66,5 +90,11 @@ export function cardPacks(
     seen.add(key);
     labels.push(label);
   }
-  return { labels: labels.slice(0, max), more: Math.max(0, labels.length - max) };
+  const ordered = labels
+    .map((label, index) => ({ label, index, order: packOrder(label) }))
+    .sort((a, b) =>
+      a.order[0] - b.order[0] || a.order[1] - b.order[1] || a.order[2].localeCompare(b.order[2]) || a.index - b.index,
+    )
+    .map((entry) => entry.label);
+  return { labels: ordered.slice(0, max), more: Math.max(0, ordered.length - max) };
 }
