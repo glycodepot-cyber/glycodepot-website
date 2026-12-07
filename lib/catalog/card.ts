@@ -42,10 +42,23 @@ export function cardTitleFromSlug(slug: string): string {
  */
 export function cardTitleSize(name: string): number {
   const length = String(name ?? "").length;
-  if (length <= 55) return 76;
-  if (length <= 75) return 64;
-  if (length <= 90) return 56;
-  return 50;
+  if (length <= 55) return 52;
+  if (length <= 75) return 44;
+  if (length <= 90) return 39;
+  return 34;
+}
+
+/**
+ * The name as it fits on the bottle label: the label is a fixed 236 px wide box,
+ * so a long catalogue name is cut at a word boundary and ended with an ellipsis
+ * rather than run into the pack sizes below it.
+ */
+export function cardLabelName(name: string, max = 54): string {
+  const text = String(name ?? "").replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.5 ? cut.slice(0, space) : cut).replace(/[,;:.]$/, "")}…`;
 }
 
 /** Grams in one of each unit the catalogue quotes packs in. */
