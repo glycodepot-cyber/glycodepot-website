@@ -10,6 +10,37 @@
 
 export const CARD_IMAGE_PREFIX = "/product-image";
 
+/**
+ * The stock vial the card prints onto — the same amber-glass vial the supplier
+ * photographs, shot on white at 560x1319 (`public/images/brand/product-vial.jpg`).
+ * Its background is pure white, so it sits on the card's white stage with no
+ * cut-out and keeps its real glass, powder and shadow.
+ */
+export const CARD_VIAL = { width: 560, height: 1319 };
+
+/**
+ * Where the vial's blank label sits on that shot, as fractions of the vial box,
+ * measured from the image once. The card prints the name and quantity inside it.
+ */
+export const CARD_LABEL = { left: 0.0625, top: 0.359, right: 0.9269, bottom: 0.8376 };
+
+/**
+ * Vials are drawn one per pack size — a two-variant listing shows two bottles,
+ * each labelled with its own quantity. Two is the most that stay legible on a
+ * 1024 px card; the pack chips still list every size.
+ */
+export const CARD_VIALS_MAX = 2;
+
+/** The pack sizes that each get a bottle, smallest first, capped at two. */
+export function cardVials(packs: Array<string | null | undefined>): string[] {
+  return (packs ?? []).map((pack) => String(pack ?? "").trim()).filter(Boolean).slice(0, CARD_VIALS_MAX);
+}
+
+/** The bottle width for how many bottles share the card's product stage. */
+export function cardVialWidth(count: number): number {
+  return count > 1 ? 216 : 256;
+}
+
 /** The public URL of a listing's card: `/product-image/<slug>.png`. */
 export function cardImageSrc(slug: string): string {
   return `${CARD_IMAGE_PREFIX}/${slug}.png`;
