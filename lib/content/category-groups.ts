@@ -38,6 +38,7 @@ export const categoryGroups: CategoryGroup[] = [
     categorySlugs: [
       "glycochemistry",
       "building-blocks",
+      "labelling-reagents",
       "monosaccharides",
       "disaccharides",
       "sugar-nucleotides",

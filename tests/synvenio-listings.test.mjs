@@ -20,6 +20,7 @@ import {
   seoTitleFor,
   selectUnlisted,
   shortDescriptionFor,
+  supplierCategorySlugFor,
   supplierPriceLabel,
 } from "../scripts/synvenio-listings.mjs";
 import { cardImageSrc } from "../lib/catalog/card.ts";
@@ -82,29 +83,62 @@ test("pack sizes keep the supplier's order and its EUR figures, duplicates dropp
   assert.equal(supplierPriceLabel(packs), "€75.00 (1 mg); inquire (5 mg)");
 });
 
-test("the storefront category follows the supplier's own filing, most specific first", () => {
-  assert.equal(categorySlugFor(product()), "monosaccharides");
-  assert.equal(
-    categorySlugFor(product({ categories: ["/product-category/carbohydrates/", "/product-category/carbohydrates/human-oligosaccharide-hmo/"] })),
-    "human-milk-oligosaccharides",
-  );
+test("the category follows what the compound is: handles, protected sugars, then free sugars by size", () => {
+  // An azide, an alkyne, a TCO or a biotin tag makes it a labelling reagent,
+  // whatever family the supplier files it in.
   assert.equal(
     categorySlugFor(
-      product({
-        categories: [
-          "/product-category/carbohydrates/",
-          "/product-category/carbohydrates/carbohydrates-glcnac-galnac/",
-          "/product-category/carbohydrates/carbohydrates-metabolic-labeling/",
-        ],
-      }),
+      product({ name: "P-GlcNAz", categories: ["/product-category/carbohydrates/carbohydrates-n-glycans/"] }),
     ),
+    "labelling-reagents",
+  );
+  assert.equal(categorySlugFor(product({ name: "P-GlcNAlk" })), "labelling-reagents");
+  assert.equal(categorySlugFor(product({ name: "P-GalNAc6Az" })), "labelling-reagents");
+  assert.equal(categorySlugFor(product({ name: "Neu5Ac9Az" })), "labelling-reagents");
+  assert.equal(categorySlugFor(product({ name: "P-ManNDAz" })), "labelling-reagents");
+  assert.equal(categorySlugFor(product({ name: "BiotinAz" })), "labelling-reagents");
+  assert.equal(categorySlugFor(product({ name: "(exo)-sTCO-COOEt" })), "labelling-reagents");
+
+  // A protected sugar is a building block, whether it is per-O-acetylated,
+  // benzylated or carrying a protected amine.
+  assert.equal(categorySlugFor(product({ name: "P-GalNAc" })), "building-blocks");
+  assert.equal(categorySlugFor(product({ name: "P-Fuc2F" })), "building-blocks");
+  assert.equal(categorySlugFor(product({ name: "BnGalNAc" })), "building-blocks");
+  assert.equal(categorySlugFor(product({ name: "Neu5NPoc" })), "building-blocks");
+  assert.equal(categorySlugFor(product({ name: "P-GlcNTFA" })), "building-blocks");
+
+  // A free sugar goes by size.
+  assert.equal(categorySlugFor(product({ name: "Fuc2F", categories: ["/product-category/carbohydrates/carbohydrates-fucose/"] })), "monosaccharides");
+  assert.equal(
+    categorySlugFor(product({ name: "Legionaminic acid", categories: ["/product-category/carbohydrates/carbohydrates-sialic-acids/"] })),
     "monosaccharides",
   );
   assert.equal(
-    categorySlugFor(product({ categories: ["/product-category/carbohydrates/carbohydrates-metabolic-labeling/"] })),
-    "building-blocks",
+    categorySlugFor(product({ name: "6'-Galactosyllactose", categories: ["/product-category/carbohydrates/human-oligosaccharide-hmo/"] })),
+    "oligosaccharides",
   );
-  assert.equal(categorySlugFor(product({ categories: ["/product-category/carbohydrates/"] })), null);
+  assert.equal(
+    categorySlugFor(product({ name: "Tn antigen", categories: ["/product-category/carbohydrates/carbohydrates-o-glycans/"] })),
+    "oligosaccharides",
+  );
+  assert.equal(categorySlugFor(product({ name: "1,3-β-Galactobiose", categories: ["/product-category/carbohydrates/"] })), "disaccharides");
+  assert.equal(
+    categorySlugFor(product({ name: "XylPNP", categories: ["/product-category/carbohydrates/carbohydrates-proteoglycans/"] })),
+    "glycosaminoglycans-gags",
+  );
+});
+
+test("the supplier's own filing is still known, so a listing can be moved out of it", () => {
+  assert.equal(
+    supplierCategorySlugFor(
+      product({ name: "P-GlcNAz", categories: ["/product-category/carbohydrates/carbohydrates-n-glycans/"] }),
+    ),
+    "n-glycans",
+  );
+  assert.equal(
+    supplierCategorySlugFor(product({ name: "P-ManNAz", categories: ["/product-category/carbohydrates/carbohydrates-glycolipids/"] })),
+    "glycolipid-oligosaccharides",
+  );
 });
 
 test("the landing entry that names no compound is not imported", () => {
@@ -176,7 +210,9 @@ test("a listing carries the card, then the drawing, and the internal supplier fi
   const listing = await buildListing(product(), structures);
   assert.equal(listing.id, "syn_3581");
   assert.equal(listing.slug, "p-galnac-cas-76375-60-5");
-  assert.equal(listing.categorySlug, "monosaccharides");
+  assert.equal(listing.categorySlug, "building-blocks");
+  // Where Synvenio filed it, kept so a stale placement can be corrected.
+  assert.equal(listing.supplierCategorySlug, "monosaccharides");
   assert.deepEqual(listing.image, {
     src: "/products/synvenio/syn-3581.png",
     alt: "P-GalNAc, CAS 76375-60-5 — chemical structure",
