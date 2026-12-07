@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/prebake-catalog.mjs && node scripts/import-glyconovo-content.mjs && node scripts/attach-repo-images.mjs && node scripts/seed-vendors.mjs && node scripts/import-glycoscitech.mjs",
+    "prebuild": "node scripts/prebake-catalog.mjs && node scripts/repair-product-names.mjs && node scripts/import-glyconovo-content.mjs && node scripts/attach-repo-images.mjs && node scripts/seed-vendors.mjs && node scripts/import-glycoscitech.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
