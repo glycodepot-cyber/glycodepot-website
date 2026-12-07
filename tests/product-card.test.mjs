@@ -59,6 +59,13 @@ test("pack sizes are trimmed, de-duplicated and capped", () => {
   assert.deepEqual(cardPacks([]), { labels: [], more: 0 });
 });
 
+test("pack sizes read smallest first, weights before packs", () => {
+  assert.deepEqual(cardPacks(["10 g", "2 g"]).labels, ["2 g", "10 g"]);
+  assert.deepEqual(cardPacks(["50 mg", "10 mg", "1 g"]).labels, ["10 mg", "50 mg", "1 g"]);
+  assert.deepEqual(cardPacks(["1 pack", "2 g"]).labels, ["2 g", "1 pack"]);
+  assert.deepEqual(cardPacks(["1 kg", "500 mg"]).labels, ["500 mg", "1 kg"]);
+});
+
 test("a card without a product record still names the product from its slug", () => {
   assert.equal(
     cardTitleFromSlug("heparin-sodium-salt-from-porcine-intestinal-mucosa-cas-9041-08-1"),
