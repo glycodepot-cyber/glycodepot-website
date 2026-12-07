@@ -48,7 +48,10 @@ async function loadRepairs() {
   const map = JSON.parse(await fs.readFile(MAP_PATH, "utf-8"));
   return Object.entries(map)
     .map(([from, to]) => [String(from), String(to)])
-    .filter(([from, to]) => from && to && from !== to);
+    .filter(([from, to]) => from && to && from !== to)
+    // Longest first: a full name is occasionally the opening words of a longer
+    // one, and the longer name has to be rewritten before its prefix is.
+    .sort(([a], [b]) => b.length - a.length);
 }
 
 /** Rewrite every place a product's own name is stored in the prebaked catalog. */
