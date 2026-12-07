@@ -1,0 +1,391 @@
+{
+  "images": {
+    "2431": {
+      "src": "/products/synvenio/syn-2431.png",
+      "source": "synvenio",
+      "bytes": 33234
+    },
+    "2443": {
+      "src": "/products/synvenio/syn-2443.png",
+      "source": "synvenio",
+      "bytes": 31712
+    },
+    "2474": {
+      "src": "/products/synvenio/syn-2474.png",
+      "source": "synvenio",
+      "bytes": 26151
+    },
+    "2479": {
+      "src": "/products/synvenio/syn-2479.png",
+      "source": "pubchem",
+      "bytes": 3324
+    },
+    "2489": {
+      "src": "/products/synvenio/syn-2489.png",
+      "source": "pubchem",
+      "bytes": 2846
+    },
+    "2498": {
+      "src": "/products/synvenio/syn-2498.png",
+      "source": "pubchem",
+      "bytes": 3307
+    },
+    "2503": {
+      "src": "/products/synvenio/syn-2503.png",
+      "source": "pubchem",
+      "bytes": 3730
+    },
+    "2514": {
+      "src": "/products/synvenio/syn-2514.png",
+      "source": "pubchem",
+      "bytes": 2920
+    },
+    "2519": {
+      "src": "/products/synvenio/syn-2519.png",
+      "source": "pubchem",
+      "bytes": 2390
+    },
+    "2524": {
+      "src": "/products/synvenio/syn-2524.png",
+      "source": "pubchem",
+      "bytes": 3947
+    },
+    "3731": {
+      "src": "/products/synvenio/syn-3731.png",
+      "source": "synvenio",
+      "bytes": 92587
+    },
+    "3768": {
+      "src": "/products/synvenio/syn-3768.png",
+      "source": "pubchem",
+      "bytes": 2916
+    },
+    "3783": {
+      "src": "/products/synvenio/syn-3783.png",
+      "source": "pubchem",
+      "bytes": 3688
+    },
+    "3812": {
+      "src": "/products/synvenio/syn-3812.png",
+      "source": "synvenio",
+      "bytes": 24611
+    },
+    "3822": {
+      "src": "/products/synvenio/syn-3822.png",
+      "source": "synvenio",
+      "bytes": 25972
+    },
+    "3831": {
+      "src": "/products/synvenio/syn-3831.png",
+      "source": "synvenio",
+      "bytes": 25596
+    },
+    "3863": {
+      "src": "/products/synvenio/syn-3863.png",
+      "source": "pubchem",
+      "bytes": 3256
+    },
+    "3881": {
+      "src": "/products/synvenio/syn-3881.png",
+      "source": "pubchem",
+      "bytes": 3712
+    },
+    "3892": {
+      "src": "/products/synvenio/syn-3892.png",
+      "source": "pubchem",
+      "bytes": 2695
+    },
+    "3903": {
+      "src": "/products/synvenio/syn-3903.png",
+      "source": "pubchem",
+      "bytes": 2276
+    },
+    "3915": {
+      "src": "/products/synvenio/syn-3915.png",
+      "source": "synvenio",
+      "bytes": 25590
+    },
+    "3926": {
+      "src": "/products/synvenio/syn-3926.png",
+      "source": "pubchem",
+      "bytes": 3327
+    },
+    "3937": {
+      "src": "/products/synvenio/syn-3937.png",
+      "source": "pubchem",
+      "bytes": 3293
+    },
+    "3949": {
+      "src": "/products/synvenio/syn-3949.png",
+      "source": "synvenio",
+      "bytes": 18620
+    },
+    "4017": {
+      "src": "/products/synvenio/syn-4017.png",
+      "source": "synvenio",
+      "bytes": 18374
+    },
+    "4037": {
+      "src": "/products/synvenio/syn-4037.png",
+      "source": "pubchem",
+      "bytes": 3907
+    },
+    "4681": {
+      "src": "/products/synvenio/syn-4681.png",
+      "source": "pubchem",
+      "bytes": 2618
+    },
+    "5700": {
+      "src": "/products/synvenio/syn-5700.png",
+      "source": "pubchem",
+      "bytes": 2819
+    },
+    "5753": {
+      "src": "/products/synvenio/syn-5753.png",
+      "source": "synvenio",
+      "bytes": 23934
+    },
+    "6528": {
+      "src": "/products/synvenio/syn-6528.png",
+      "source": "pubchem",
+      "bytes": 3473
+    },
+    "6542": {
+      "src": "/products/synvenio/syn-6542.png",
+      "source": "pubchem",
+      "bytes": 3522
+    },
+    "6694": {
+      "src": "/products/synvenio/syn-6694.png",
+      "source": "synvenio",
+      "bytes": 4887
+    },
+    "7030": {
+      "src": "/products/synvenio/syn-7030.png",
+      "source": "synvenio",
+      "bytes": 4438
+    },
+    "7042": {
+      "src": "/products/synvenio/syn-7042.png",
+      "source": "synvenio",
+      "bytes": 8276
+    },
+    "7046": {
+      "src": "/products/synvenio/syn-7046.png",
+      "source": "synvenio",
+      "bytes": 8207
+    },
+    "7050": {
+      "src": "/products/synvenio/syn-7050.png",
+      "source": "synvenio",
+      "bytes": 8425
+    },
+    "7054": {
+      "src": "/products/synvenio/syn-7054.png",
+      "source": "synvenio",
+      "bytes": 8356
+    },
+    "7058": {
+      "src": "/products/synvenio/syn-7058.png",
+      "source": "pubchem",
+      "bytes": 1426
+    },
+    "7243": {
+      "src": "/products/synvenio/syn-7243.png",
+      "source": "synvenio",
+      "bytes": 17976
+    },
+    "7249": {
+      "src": "/products/synvenio/syn-7249.png",
+      "source": "synvenio",
+      "bytes": 12075
+    },
+    "7286": {
+      "src": "/products/synvenio/syn-7286.png",
+      "source": "synvenio",
+      "bytes": 11889
+    },
+    "7328": {
+      "src": "/products/synvenio/syn-7328.png",
+      "source": "pubchem",
+      "bytes": 3414
+    },
+    "7333": {
+      "src": "/products/synvenio/syn-7333.png",
+      "source": "pubchem",
+      "bytes": 4019
+    },
+    "7337": {
+      "src": "/products/synvenio/syn-7337.png",
+      "source": "pubchem",
+      "bytes": 3395
+    },
+    "7581": {
+      "src": "/products/synvenio/syn-7581.png",
+      "source": "pubchem",
+      "bytes": 2844
+    },
+    "7588": {
+      "src": "/products/synvenio/syn-7588.png",
+      "source": "synvenio",
+      "bytes": 17185
+    },
+    "7600": {
+      "src": "/products/synvenio/syn-7600.png",
+      "source": "pubchem",
+      "bytes": 3696
+    },
+    "7646": {
+      "src": "/products/synvenio/syn-7646.png",
+      "source": "synvenio",
+      "bytes": 48265
+    },
+    "7689": {
+      "src": "/products/synvenio/syn-7689.png",
+      "source": "synvenio",
+      "bytes": 41543
+    },
+    "7692": {
+      "src": "/products/synvenio/syn-7692.png",
+      "source": "synvenio",
+      "bytes": 42388
+    },
+    "7697": {
+      "src": "/products/synvenio/syn-7697.png",
+      "source": "synvenio",
+      "bytes": 24534
+    }
+  },
+  "chemistry": {
+    "32694-82-9": {
+      "cid": 189088,
+      "formula": "C18H32O16",
+      "molecularWeight": 504.4
+    },
+    "6587-31-1": {
+      "cid": 165512,
+      "formula": "C18H32O16",
+      "molecularWeight": 504.4
+    },
+    "85081-69-2": {
+      "cid": 5381510,
+      "formula": "C8H14O",
+      "molecularWeight": 126.2
+    },
+    "32581-31-0": {
+      "cid": 101916624,
+      "formula": "C18H32O16",
+      "molecularWeight": 504.4
+    },
+    "1262681-31-1": {
+      "cid": 75409985,
+      "formula": "C21H35N3O6S",
+      "molecularWeight": 457.6
+    },
+    "875770-34-6": {
+      "cid": 60146223,
+      "formula": "C18H32N6O5S",
+      "molecularWeight": 444.6
+    },
+    "3554-93-6": {
+      "cid": 122253,
+      "formula": "C15H21NO6",
+      "molecularWeight": 311.33
+    },
+    "70763-62-1": {
+      "cid": 125766,
+      "formula": "C6H11FO4",
+      "molecularWeight": 166.15
+    },
+    "7772-94-3": {
+      "cid": 11096158,
+      "formula": "C8H15NO6",
+      "molecularWeight": 221.21
+    },
+    "921-40-4": {
+      "cid": 150864,
+      "formula": "C11H18FNO9",
+      "molecularWeight": 327.26
+    },
+    "76487-51-9": {
+      "cid": 195944,
+      "formula": "C11H18N4O8",
+      "molecularWeight": 334.28
+    },
+    "1220979-75-8": {
+      "cid": 78092327,
+      "formula": "C11H18N4O9",
+      "molecularWeight": 350.28
+    },
+    "141019-71-8": {
+      "cid": 14160909,
+      "formula": "C21H27NO9",
+      "molecularWeight": 437.4
+    },
+    "64913-16-2": {
+      "cid": 11088873,
+      "formula": "C14H20O9",
+      "molecularWeight": 332.3
+    },
+    "188783-78-0": {
+      "cid": 18661011,
+      "formula": "C12H17FO7",
+      "molecularWeight": 292.26
+    },
+    "76375-60-5": {
+      "cid": 11710828,
+      "formula": "C16H23NO10",
+      "molecularWeight": 389.35
+    },
+    "653600-56-7": {
+      "cid": 71311754,
+      "formula": "C16H22N4O10",
+      "molecularWeight": 430.37
+    },
+    "14086-90-9": {
+      "cid": 2817447,
+      "formula": "C16H23NO10",
+      "molecularWeight": 389.35
+    },
+    "857677-98-6": {
+      "cid": 71510793,
+      "formula": "C16H22N4O10",
+      "molecularWeight": 430.37
+    },
+    "7139-63-1": {
+      "cid": 269900,
+      "formula": "C16H20F3NO10",
+      "molecularWeight": 443.33
+    },
+    "6730-10-5": {
+      "cid": 29980855,
+      "formula": "C16H23NO10",
+      "molecularWeight": 389.35
+    },
+    "2001-96-9": {
+      "cid": 91509,
+      "formula": "C11H13NO7",
+      "molecularWeight": 271.22
+    },
+    "1015698-39-1": {
+      "cid": 122400676,
+      "formula": "C19H27N3O10",
+      "molecularWeight": 457.4
+    },
+    "117405-58-0": {
+      "cid": 14101556,
+      "formula": "C22H30FNO14",
+      "molecularWeight": 551.5
+    },
+    "73208-82-9": {
+      "cid": 10864413,
+      "formula": "C22H31NO14",
+      "molecularWeight": 533.5
+    },
+    "67262-86-6": {
+      "cid": 447272,
+      "formula": "C11H20N2O8",
+      "molecularWeight": 308.29
+    }
+  }
+}

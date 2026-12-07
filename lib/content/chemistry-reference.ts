@@ -1,4 +1,5 @@
 import chemistrySupplement from "../data/glycomindsynth-structures.json";
+import synvenioChemistry from "../data/synvenio-structures.json";
 
 /**
  * Verified chemical identity for catalogue entries, keyed by CAS number.
@@ -1005,6 +1006,21 @@ const SUPPLEMENT: Record<string, ChemistrySupplement> =
   (chemistrySupplement as { chemistry?: Record<string, ChemistrySupplement> }).chemistry ?? {};
 
 for (const [cas, row] of Object.entries(SUPPLEMENT)) {
+  if (PARSED[cas]) continue;
+  const weight = Number(row?.molecularWeight);
+  if (row?.formula && Number.isFinite(weight)) PARSED[cas] = [String(row.formula), weight];
+}
+
+/**
+ * The Synvenio compounds added under the same rule: PubChem by CAS, kept only
+ * where PubChem's formula agrees with the one the supplier publishes for that
+ * number (scripts/download-synvenio-structures.mjs does the comparison). A CAS
+ * the generated table above already answers is never overwritten.
+ */
+const SYNVENIO_SUPPLEMENT: Record<string, ChemistrySupplement> =
+  (synvenioChemistry as { chemistry?: Record<string, ChemistrySupplement> }).chemistry ?? {};
+
+for (const [cas, row] of Object.entries(SYNVENIO_SUPPLEMENT)) {
   if (PARSED[cas]) continue;
   const weight = Number(row?.molecularWeight);
   if (row?.formula && Number.isFinite(weight)) PARSED[cas] = [String(row.formula), weight];
