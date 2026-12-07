@@ -52,9 +52,38 @@ export const VENDOR = {
     "are held against the listings it supplies.",
 };
 
+/**
+ * The storefront category the labelling reagents live in. Synvenio ships 21
+ * azide, alkyne, TCO and biotin reagents and the catalogue has no home for them,
+ * so this fill creates one: a top-level category under Glycochemistry.
+ */
+export const LABELLING_CATEGORY = {
+  id: "cat_labelling_reagents",
+  slug: "labelling-reagents",
+  name: "Labelling reagents",
+  description:
+    "Azide-, alkyne-, TCO- and biotin-tagged sugars for metabolic labelling, click chemistry " +
+    "and glycan detection: peracetylated ManNAc, GalNAc, GlcNAc and sialic acid analogues, their " +
+    "6-azido and 9-azido derivatives, strained trans-cyclooctenes and biotin affinity tags. " +
+    "Supplied to order for laboratory research with lot-specific documentation.",
+};
+
 const describe = (error) =>
   `${error && typeof error === "object" && "code" in error ? `${String(error.code)} ` : ""}` +
   `${error instanceof Error ? error.message : String(error)}`;
+
+export async function ensureLabellingCategory(sql) {
+  await sql`INSERT INTO categories (id, slug, name, description)
+    VALUES (${LABELLING_CATEGORY.id}, ${LABELLING_CATEGORY.slug}, ${LABELLING_CATEGORY.name},
+            ${LABELLING_CATEGORY.description})
+    ON CONFLICT (id) DO NOTHING`;
+  // The name and the slug are ours to keep in step; a description edited in the
+  // admin form stays.
+  await sql`UPDATE categories SET
+      name = ${LABELLING_CATEGORY.name},
+      updated_at = now()
+    WHERE id = ${LABELLING_CATEGORY.id} AND name <> ${LABELLING_CATEGORY.name}`;
+}
 
 export async function ensureVendor(sql) {
   await sql`CREATE TABLE IF NOT EXISTS vendors (
@@ -114,6 +143,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
   }
 
   await ensureVendor(sql);
+  await ensureLabellingCategory(sql);
 
   const categoryRows = await sql`SELECT id, slug FROM categories`;
   const categoryIdBySlug = new Map(categoryRows.map((row) => [String(row.slug), String(row.id)]));
@@ -123,6 +153,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
   const report = {
     created: 0,
     kept: 0,
+    recategorised: 0,
     variants: 0,
     images: 0,
     links: 0,
@@ -157,6 +188,26 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
       if (!created.length) {
         report.kept += 1;
+        // Place an earlier build's listing where it belongs now. Only a row still
+        // sitting in the category the previous rule (Synvenio's own filing) gave
+        // it is moved, so a category set by hand is never overwritten.
+        const targetId = listing.categorySlug ? categoryIdBySlug.get(listing.categorySlug) ?? null : null;
+        const previousId = listing.supplierCategorySlug
+          ? categoryIdBySlug.get(listing.supplierCategorySlug) ?? null
+          : null;
+        if (targetId && previousId && targetId !== previousId) {
+          const current = await sql`SELECT primary_category_id FROM products
+            WHERE id = ${listing.id} AND vendor_id = ${VENDOR.id}`;
+          if (current.length && String(current[0].primary_category_id) === previousId) {
+            await sql`UPDATE products SET primary_category_id = ${targetId}, updated_at = now()
+              WHERE id = ${listing.id}`;
+            await sql`DELETE FROM product_categories
+              WHERE product_id = ${listing.id} AND category_id = ${previousId}`;
+            await sql`INSERT INTO product_categories (product_id, category_id)
+              VALUES (${listing.id}, ${targetId}) ON CONFLICT DO NOTHING`;
+            report.recategorised += 1;
+          }
+        }
         continue;
       }
       report.created += 1;
@@ -196,8 +247,8 @@ export async function runImport(sql, { dryRun = false } = {}) {
   }
 
   log(
-    `created ${report.created}, already present ${report.kept}, ${report.variants} pack sizes, ` +
-      `${report.images} images, ${report.links} category links`,
+    `created ${report.created}, already present ${report.kept}, ${report.recategorised} recategorised, ` +
+      `${report.variants} pack sizes, ${report.images} images, ${report.links} category links`,
   );
   if (report.noCategory.length) {
     log(`WARNING ${report.noCategory.length} listings had no matching category: ${report.noCategory.slice(0, 5).join(", ")}`);

@@ -121,7 +121,7 @@ export function supplierPriceLabel(packs) {
  * the human milk oligosaccharides whatever else it also carries.
  */
 const CATEGORY_BY_PATH = [
-  ["human-oligosaccharide-hmo", "human-milk-oligosaccharides"],
+  ["human-oligosaccharide-hmo", "oligosaccharides"],
   ["carbohydrates-n-glycans", "n-glycans"],
   ["carbohydrates-o-glycans", "oligosaccharides"],
   ["carbohydrates-glycolipids", "glycolipid-oligosaccharides"],
@@ -141,7 +141,8 @@ const ROOT_ONLY_CATEGORY = {
   "1,3-β-Galactobiose": "disaccharides",
 };
 
-export function categorySlugFor(product) {
+/** Where Synvenio itself files the product, mapped onto a storefront category. */
+export function supplierCategorySlugFor(product) {
   const paths = (Array.isArray(product?.categories) ? product.categories : []).map((entry) =>
     String(entry).replace("/product-category/", "").replace(/\/$/, ""),
   );
@@ -149,6 +150,37 @@ export function categorySlugFor(product) {
     if (paths.some((entry) => entry === needle || entry.endsWith(`/${needle}`))) return slug;
   }
   return ROOT_ONLY_CATEGORY[asDisplayName(product?.name)] ?? null;
+}
+
+/**
+ * A bioorthogonal handle: an azide (`…Az`, `9Az`, `6Az`), an alkyne (`…Alk`), a
+ * strained trans-cyclooctene (`TCO`) or a biotin affinity tag. A diazirine shows
+ * up as `DAz` and is caught by the azide test. These are the reagents that make
+ * a sugar visible or conjugatable, so they are filed as labelling reagents
+ * whatever else their name carries.
+ */
+const LABELLING_HANDLE = /Az|Alk|TCO|Biotin/;
+
+/** A sugar whose hydroxyls or amine are carried as a synthesis protecting group. */
+const PROTECTED_SUGAR = /^P-|^Bn|NPoc|TFA/;
+
+/**
+ * The storefront category, decided by what the compound is:
+ *
+ *   labelling reagents   azide, alkyne, TCO and biotin handles
+ *   building blocks      protected sugars (per-O-acetyl `P-`, benzyl `Bn-`,
+ *                        `NPoc`- and `TFA`-protected amines)
+ *   free sugars          by size, from the family Synvenio files them in
+ *
+ * Synvenio's own filing is used only for the last group, where it settles which
+ * free sugar family a compound belongs to; it is not used to place the reagents,
+ * because it files a peracetylated label under the glycans it labels.
+ */
+export function categorySlugFor(product) {
+  const name = asDisplayName(product?.name);
+  if (LABELLING_HANDLE.test(name)) return "labelling-reagents";
+  if (PROTECTED_SUGAR.test(name)) return "building-blocks";
+  return supplierCategorySlugFor(product);
 }
 
 /** The role the supplier files the product under, with the article it takes. */
@@ -360,6 +392,7 @@ export async function buildListing(product, structures) {
     purity,
     packs,
     categorySlug: categorySlugFor(product),
+    supplierCategorySlug: supplierCategorySlugFor(product),
     slug: listingSlug(product),
     attributes: {
       ...(purity ? { Purity: purity } : {}),
