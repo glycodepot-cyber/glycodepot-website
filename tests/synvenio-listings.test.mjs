@@ -1,0 +1,212 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  asDisplayName,
+  buildListing,
+  cardSrc,
+  categorySlugFor,
+  describeListing,
+  isCarried,
+  isCompound,
+  isValidCas,
+  listingId,
+  listingPacks,
+  listingSlug,
+  seoDescriptionFor,
+  seoTitleFor,
+  selectUnlisted,
+  shortDescriptionFor,
+  supplierPriceLabel,
+} from "../scripts/synvenio-listings.mjs";
+import { cardImageSrc } from "../lib/catalog/card.ts";
+import { sameFormula } from "../scripts/download-synvenio-structures.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+const product = (overrides = {}) => ({
+  id: "3581",
+  name: "P-GalNAc",
+  cas: "76375-60-5",
+  purity: "> 95%",
+  formula: "C16H23NO10",
+  molecularWeight: "389.35",
+  storageTemperature: "-20°C",
+  shippingTemperature: "20°C",
+  leadTime: "1-3 days",
+  functions: ["Natural monosaccharide"],
+  categories: ["/product-category/carbohydrates/", "/product-category/carbohydrates/carbohydrates-glcnac-galnac/"],
+  summary: "Control compound for experiments utilizing galactosamine derivatives",
+  packs: [
+    { label: "1 mg", eur: 75 },
+    { label: "5 mg", eur: 100 },
+    { label: "10 mg", eur: 125 },
+  ],
+  ...overrides,
+});
+
+test("a CAS number is only trusted when its check digit matches", () => {
+  assert.equal(isValidCas("76375-60-5"), true);
+  assert.equal(isValidCas("32694-82-9"), true);
+  assert.equal(isValidCas("76375-60-4"), false);
+  // The supplier's own two-number and annotated cells never reach here as one id.
+  assert.equal(isValidCas("2152-85-4, 5188-48-7"), false);
+  assert.equal(isValidCas(""), false);
+  assert.equal(isValidCas("NA"), false);
+});
+
+test("the slug carries the CAS so two packs of one name cannot collide", () => {
+  assert.equal(listingSlug(product()), "p-galnac-cas-76375-60-5");
+  assert.equal(listingSlug(product({ cas: "" })), "p-galnac");
+  assert.equal(listingSlug(product({ name: "3'-Galactosyllactose 13C6", cas: "" })), "3-galactosyllactose-13c6");
+  assert.equal(listingId(product()), "syn_3581");
+});
+
+test("the supplier's name is published as written, without trailing punctuation", () => {
+  assert.equal(asDisplayName("3'-Galactosyllactose 13C6"), "3'-Galactosyllactose 13C6");
+  assert.equal(asDisplayName("1,3-β-Galactobiose"), "1,3-β-Galactobiose");
+  assert.equal(asDisplayName("  BiotinAz - "), "BiotinAz");
+});
+
+test("pack sizes keep the supplier's order and its EUR figures, duplicates dropped", () => {
+  const packs = listingPacks(
+    product({ packs: [{ label: "1 mg", eur: 75 }, { label: "5 mg", eur: null }, { label: "1 MG", eur: 80 }] }),
+  );
+  assert.deepEqual(packs, [
+    { label: "1 mg", eur: 75 },
+    { label: "5 mg", eur: null },
+  ]);
+  assert.equal(supplierPriceLabel(packs), "€75.00 (1 mg); inquire (5 mg)");
+});
+
+test("the storefront category follows the supplier's own filing, most specific first", () => {
+  assert.equal(categorySlugFor(product()), "monosaccharides");
+  assert.equal(
+    categorySlugFor(product({ categories: ["/product-category/carbohydrates/", "/product-category/carbohydrates/human-oligosaccharide-hmo/"] })),
+    "human-milk-oligosaccharides",
+  );
+  assert.equal(
+    categorySlugFor(
+      product({
+        categories: [
+          "/product-category/carbohydrates/",
+          "/product-category/carbohydrates/carbohydrates-glcnac-galnac/",
+          "/product-category/carbohydrates/carbohydrates-metabolic-labeling/",
+        ],
+      }),
+    ),
+    "monosaccharides",
+  );
+  assert.equal(
+    categorySlugFor(product({ categories: ["/product-category/carbohydrates/carbohydrates-metabolic-labeling/"] })),
+    "building-blocks",
+  );
+  assert.equal(categorySlugFor(product({ categories: ["/product-category/carbohydrates/"] })), null);
+});
+
+test("the landing entry that names no compound is not imported", () => {
+  assert.equal(isCompound(product()), true);
+  assert.equal(isCompound(product({ cas: "", formula: "" })), false);
+  const rows = selectUnlisted(
+    [product({ id: "1", name: "Click reagents", cas: "", formula: "" }), product({ id: "2" })],
+    { names: [], slugs: [], text: [] },
+  );
+  assert.deepEqual(rows.map((row) => row.id), ["2"]);
+});
+
+test("a row already on the storefront is not listed twice, by name or by CAS", () => {
+  const catalogue = {
+    names: ["ManNAc", "3'-Galactosyllactose ,  b-D-Gal-(1→3)-b-D-Gal-(1→4)-D-Glc", "1,3,4,6-tetra-O-acetyl-b-D-GlcNAc"],
+    slugs: ["b-d-galactosaminepentaacetate-cas-76375-60-5"],
+    text: [
+      "ManNAc ManNAc",
+      "3'-Galactosyllactose ,  b-D-Gal-(1→3)-b-D-Gal-(1→4)-D-Glc 3-galactosyllactose-b-d-gal",
+      "1,3,4,6-tetra-O-acetyl-b-D-GlcNAc 13-4-6-tetra-o-acetyl-b-d-glcnac",
+      "b-D-galactosaminepentaacetate, CAS:76375-60-5 b-d-galactosaminepentaacetate-cas-76375-60-5",
+    ],
+  };
+  assert.equal(isCarried(product({ name: "ManNAc", cas: "7772-94-3" }), catalogue), true);
+  assert.equal(isCarried(product({ name: "3'-Galactosyllactose", cas: "32694-82-9" }), catalogue), true);
+  // Same compound, different supplier shorthand: the CAS is what proves it.
+  assert.equal(isCarried(product(), catalogue), true);
+  // A name that merely shares a prefix is a different compound.
+  assert.equal(isCarried(product({ name: "1,3-β-Galactobiose", cas: "" }), catalogue), false);
+  assert.equal(isCarried(product({ name: "P-GlcNAz", cas: "857677-98-6" }), catalogue), false);
+});
+
+test("the About copy says only what the row supports", () => {
+  const chemistry = { formula: "C16H23NO10", molecularWeight: 389.35 };
+  const copy = describeListing(product(), { packs: listingPacks(product()), chemistry, name: "P-GalNAc" });
+  assert.match(copy, /P-GalNAc \(CAS 76375-60-5\) is a natural monosaccharide in the Synvenio carbohydrate catalogue/);
+  assert.match(copy, /Synvenio describes it as: “Control compound for experiments utilizing galactosamine derivatives\.”/);
+  assert.match(copy, /Purity > 95% by the supplier's specification\./);
+  assert.match(copy, /molecular formula C16H23NO10, molecular weight 389\.35 g\/mol/);
+  assert.match(copy, /Synvenio ships in 1-3 days; its storage guidance for the product is -20°C\./);
+  assert.match(copy, /For research use only\./);
+  // The article follows the role: an internal standard, not a internal standard.
+  assert.match(
+    describeListing(product({ functions: ["Internal standard"] }), { packs: listingPacks(product()) }),
+    /is an internal standard in the Synvenio carbohydrate catalogue/,
+  );
+
+  // No verified chemistry means no formula and no weight anywhere in the copy.
+  const bare = describeListing(product({ cas: "" }), { packs: listingPacks(product({ cas: "" })) });
+  assert.doesNotMatch(bare, /molecular formula/);
+  assert.doesNotMatch(bare, /g\/mol/);
+});
+
+test("the SEO fields fit the search result and never exceed the meta budget", () => {
+  assert.equal(seoTitleFor(product()), "P-GalNAc, CAS 76375-60-5 | GlycoDepot");
+  const description = seoDescriptionFor(product());
+  assert.ok(description.length <= 158, description);
+  assert.match(description, /^CAS 76375-60-5: P-GalNAc\./);
+  const short = shortDescriptionFor(product());
+  assert.match(short, /P-GalNAc \(CAS 76375-60-5\) — Control compound/);
+  assert.match(short, /> 95% purity, 1 mg, 5 mg and 10 mg\./);
+});
+
+test("a listing carries the card, then the drawing, and the internal supplier fields", async () => {
+  const structures = {
+    images: { 3581: { src: "/products/synvenio/syn-3581.png", source: "synvenio" } },
+    chemistry: { "76375-60-5": { cid: 1234, formula: "C16H23NO10", molecularWeight: 389.35 } },
+  };
+  const listing = await buildListing(product(), structures);
+  assert.equal(listing.id, "syn_3581");
+  assert.equal(listing.slug, "p-galnac-cas-76375-60-5");
+  assert.equal(listing.categorySlug, "monosaccharides");
+  assert.deepEqual(listing.image, {
+    src: "/products/synvenio/syn-3581.png",
+    alt: "P-GalNAc, CAS 76375-60-5 — chemical structure",
+    source: "synvenio",
+  });
+  assert.equal(listing.attributes.Purity, "> 95%");
+  assert.equal(listing.attributes.Storage, "-20°C");
+  assert.equal(listing.attributes["supplier catalog number"], "3581");
+  assert.equal(listing.attributes["supplier price"], "€75.00 (1 mg); €100.00 (5 mg); €125.00 (10 mg)");
+  // The card URL is the one lib/catalog/card.ts serves.
+  assert.equal(cardSrc("p-galnac-cas-76375-60-5"), cardImageSrc("p-galnac-cas-76375-60-5"));
+});
+
+test("every committed drawing in the manifest is on disk", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "lib", "data", "synvenio-structures.json"), "utf-8"));
+  const entries = Object.entries(manifest.images ?? {});
+  assert.ok(entries.length > 0, "no drawings in the manifest");
+  for (const [id, image] of entries) {
+    assert.match(image.src, /^\/products\/synvenio\/syn-\d+\.(png|jpg|webp|svg)$/, `${id} has an unexpected src`);
+    assert.ok(fs.existsSync(path.join(ROOT, "public", image.src)), `${image.src} is missing`);
+  }
+  for (const [cas, chemistry] of Object.entries(manifest.chemistry ?? {})) {
+    assert.equal(isValidCas(cas), true, `${cas} is not a CAS number`);
+    assert.ok(chemistry.formula && Number(chemistry.molecularWeight) > 0, `${cas} has no formula or weight`);
+  }
+});
+
+test("a PubChem formula only counts as the same compound when the elements agree", () => {
+  assert.equal(sameFormula("C18H32O16", "C18H32O16"), true);
+  assert.equal(sameFormula("C16H22N4O10", "C16H22N4O11"), false);
+  assert.equal(sameFormula("C16H23NO10", "C16H23NO1"), false);
+  assert.equal(sameFormula("", "C6H12O6"), false);
+});
