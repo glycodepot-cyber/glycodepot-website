@@ -189,11 +189,11 @@ export async function runImport(sql, { dryRun = false } = {}) {
       if (!created.length) {
         report.kept += 1;
         // Place an earlier build's listing where it belongs now. Only a row still
-        // sitting in the category the previous rule (Synvenio's own filing) gave
-        // it is moved, so a category set by hand is never overwritten.
+        // sitting in the category the previous build gave it is moved, so a
+        // category set by hand is never overwritten.
         const targetId = listing.categorySlug ? categoryIdBySlug.get(listing.categorySlug) ?? null : null;
-        const previousId = listing.supplierCategorySlug
-          ? categoryIdBySlug.get(listing.supplierCategorySlug) ?? null
+        const previousId = listing.previousCategorySlug
+          ? categoryIdBySlug.get(listing.previousCategorySlug) ?? null
           : null;
         if (targetId && previousId && targetId !== previousId) {
           const current = await sql`SELECT primary_category_id FROM products
