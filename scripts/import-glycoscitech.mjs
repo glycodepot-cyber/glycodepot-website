@@ -10,12 +10,14 @@
  * What a row becomes:
  *   products          one active quote-only listing, slug carries the CAS where it has one
  *   product_variants  one variant per pack size, with no storefront price
- *   product_images    one photo from public/products/glycoscitech, by sub-category
+ *   product_images    the listing's own branded card, /product-image/<slug>.png
  *   product_categories a link to the sub-category's parent category
  *   vendors           the Glycoscitech vendor, assigned as the listing owner
  *
- * Images ship with the repository rather than Vercel Blob, so the deployment
- * needs no read-write token and nothing is hotlinked from the supplier.
+ * The image is not the supplier's: their pictures carry blank labels, so each
+ * listing points at the GlycoDepot card rendered from its own name and pack
+ * sizes (app/product-image/[file]/route.tsx). Nothing is hotlinked and the
+ * deployment needs no read-write token.
  *
  * Safety rules, same as the other catalogue fills:
  *  - Listings are matched by id, which is derived from the catalogue number.
@@ -40,9 +42,12 @@ import { parseCsv } from "./import-glyconovo-content.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSV_PATH = path.join(ROOT, "docs", "glycoscitech-products.csv");
 const CORRECTIONS_PATH = path.join(ROOT, "lib", "data", "glycoscitech-corrections.json");
-const IMAGE_DIR = path.join(ROOT, "public", "products", "glycoscitech");
-const IMAGE_SRC_PREFIX = "/products/glycoscitech";
+// Kept in step with lib/catalog/card.ts, which serves and tests these URLs; a
+// test asserts the two produce the same string.
+const CARD_SRC_PREFIX = "/product-image";
 const ID_PREFIX = "gsc_";
+
+export const cardSrc = (slug) => `${CARD_SRC_PREFIX}/${slug}.png`;
 // The catalogue's USD figures are the supplier's own figures, not a price
 // GlycoDepot has confirmed, so they are never written to price_cents: they go
 // into the internal "supplier price" attribute, which the vendor enquiry draft
@@ -68,19 +73,19 @@ const VENDOR = {
  * still lands in a navigable page.
  */
 const CATEGORY_BY_SUBCATEGORY = {
-  "Glycosaminoglycans (GAGs)": { slug: "glycosaminoglycans-gags", image: "gags.jpg" },
-  Oligosaccharides: { slug: "oligosaccharides", image: "oligosaccharides.jpg" },
-  Enzymes: { slug: "enzymes", image: "enzymes.jpg" },
-  Hydrolase: { slug: "hydrolase", image: "enzymes.jpg" },
-  Glycosidases: { slug: "glycosidases", image: "enzymes.jpg" },
-  Antibodies: { slug: "glycobiology", image: "probes.jpg" },
-  "Labelled Lectins": { slug: "labelled-lectins", image: "probes.jpg" },
-  "Reference standards": { slug: "glycoanalysis", image: "standards.jpg" },
+  "Glycosaminoglycans (GAGs)": "glycosaminoglycans-gags",
+  Oligosaccharides: "oligosaccharides",
+  Enzymes: "enzymes",
+  Hydrolase: "hydrolase",
+  Glycosidases: "glycosidases",
+  Antibodies: "glycobiology",
+  "Labelled Lectins": "labelled-lectins",
+  "Reference standards": "glycoanalysis",
 };
 
 const CATEGORY_BY_DEPARTMENT = {
-  Glycobiology: { slug: "glycobiology", image: "gags.jpg" },
-  Glycoanalysis: { slug: "glycoanalysis", image: "standards.jpg" },
+  Glycobiology: "glycobiology",
+  Glycoanalysis: "glycoanalysis",
 };
 
 const log = (...args) => console.log("[glycoscitech]", ...args);
@@ -132,11 +137,9 @@ export function parsePacks(cell) {
   return packs;
 }
 
-/** The pack shot for a listing, chosen by department then sub-category. */
-export function imageFor(department, subCategory) {
-  return (
-    CATEGORY_BY_SUBCATEGORY[subCategory] ?? CATEGORY_BY_DEPARTMENT[department] ?? null
-  );
+/** The storefront category slug for a listing, by sub-category then department. */
+export function categorySlugFor(department, subCategory) {
+  return CATEGORY_BY_SUBCATEGORY[subCategory] ?? CATEGORY_BY_DEPARTMENT[department] ?? null;
 }
 
 /** The listing name: the pack title without the catalogue number in brackets. */
@@ -185,15 +188,17 @@ export async function readListings() {
       .map((word) => word.trim())
       .filter((word) => word && word.toLowerCase() !== code.toLowerCase())
       .join(", ");
-    const category = imageFor(row["glycodepot department"], row["glycodepot sub-category"]);
+    const categorySlug = categorySlugFor(
+      row["glycodepot department"],
+      row["glycodepot sub-category"],
+    );
     return {
       code,
       name,
       cas,
       department: row["glycodepot department"],
       subCategory: row["glycodepot sub-category"],
-      categorySlug: category?.slug ?? null,
-      image: category?.image ?? null,
+      categorySlug,
       purity: row["purity"] ?? "",
       storage: row["storage"] ?? "",
       shortDescription: row["short description"] ?? "",
@@ -263,6 +268,44 @@ export async function hideCataloguePrices(sql) {
 }
 
 /**
+ * The listings first shipped with a shared pack shot per sub-category: a photo
+ * of vials whose labels are blank, which says nothing about the product. Each
+ * listing now gets its own GlycoDepot card, so the rows that still point at the
+ * old shot are moved over once. Runs once, recorded in catalog_imports; nothing
+ * an admin has chosen since is touched.
+ */
+const PRODUCT_CARD_RUN = "glycoscitech-product-cards-2026-12-07";
+
+export async function applyProductCards(sql) {
+  const done = await sql`SELECT 1 FROM catalog_imports WHERE source_filename = ${PRODUCT_CARD_RUN} LIMIT 1`;
+  if (done.length) return 0;
+
+  const rows = await sql`SELECT id, slug, name FROM products WHERE id LIKE 'gsc\\_%'`;
+  let moved = 0;
+  for (const row of rows) {
+    const src = cardSrc(String(row.slug));
+    const alt = String(row.name);
+    const stale = await sql`UPDATE product_images SET src = ${src}, alt = ${alt}
+      WHERE product_id = ${row.id} AND src LIKE '/products/glycoscitech/%'
+      RETURNING product_id`;
+    if (stale.length) {
+      moved += stale.length;
+      continue;
+    }
+    const missing = await sql`INSERT INTO product_images (product_id, src, alt, position)
+      SELECT ${row.id}, ${src}, ${alt}, 0
+      WHERE NOT EXISTS (SELECT 1 FROM product_images WHERE product_id = ${row.id})
+      RETURNING product_id`;
+    moved += missing.length;
+  }
+
+  await sql`INSERT INTO catalog_imports (source_filename, source_sha256, imported_products, notes)
+    VALUES (${PRODUCT_CARD_RUN}, ${"one-shot"}, ${moved},
+            ${JSON.stringify({ cardImages: moved })}::jsonb)`;
+  return moved;
+}
+
+/**
  * Apply the listings through any tagged-template SQL function (the Neon driver
  * at build time, PGlite in the replay test).
  */
@@ -274,12 +317,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
     if (codes.has(listing.code)) throw new Error(`catalogue number ${listing.code} appears twice`);
     codes.add(listing.code);
   }
-  const missingImages = [];
-  for (const file of new Set(listings.map((listing) => listing.image).filter(Boolean))) {
-    await fs.access(path.join(IMAGE_DIR, file)).catch(() => missingImages.push(file));
-  }
   log(`${listings.length} listings, ${new Set(listings.map((l) => l.code)).size} catalogue numbers`);
-  if (missingImages.length) log(`WARNING missing pack shots in public/products/glycoscitech: ${missingImages.join(", ")}`);
 
   if (dryRun) {
     for (const listing of listings.slice(0, 5)) {
@@ -444,16 +482,15 @@ export async function runImport(sql, { dryRun = false } = {}) {
           report.variants += variant.length;
         }
 
-        if (listing.image) {
-          const alt = `${listing.name}${isValidCas(listing.cas) ? `, CAS ${listing.cas}` : ""}`;
-          const image = await sql`INSERT INTO product_images (product_id, src, alt, position)
-            SELECT ${id}, ${`${IMAGE_SRC_PREFIX}/${listing.image}`}, ${alt}, 0
-            WHERE NOT EXISTS (
-              SELECT 1 FROM product_images WHERE product_id = ${id} AND src = ${`${IMAGE_SRC_PREFIX}/${listing.image}`}
-            )
-            RETURNING product_id`;
-          report.images += image.length;
-        }
+        const alt = `${listing.name}${isValidCas(listing.cas) ? `, CAS ${listing.cas}` : ""}`;
+        const src = cardSrc(slug);
+        const image = await sql`INSERT INTO product_images (product_id, src, alt, position)
+          SELECT ${id}, ${src}, ${alt}, 0
+          WHERE NOT EXISTS (
+            SELECT 1 FROM product_images WHERE product_id = ${id} AND src = ${src}
+          )
+          RETURNING product_id`;
+        report.images += image.length;
       }
     } catch (error) {
       // One bad row must not stop the other 203; the log names it.
@@ -462,12 +499,14 @@ export async function runImport(sql, { dryRun = false } = {}) {
   }
 
   const pricesMoved = await hideCataloguePrices(sql);
+  const cardsMoved = await applyProductCards(sql);
 
   log(
     `created ${report.created}, already present ${report.kept} (vendor link filled on ${report.vendorLinked}), ` +
       `${report.variants} pack sizes, ${report.images} photos, ${report.links} category links` +
       (report.slugRenamed ? `, ${report.slugRenamed} slugs renamed` : "") +
-      (pricesMoved ? `, ${pricesMoved} catalogue prices moved out of the storefront` : ""),
+      (pricesMoved ? `, ${pricesMoved} catalogue prices moved out of the storefront` : "") +
+      (cardsMoved ? `, ${cardsMoved} listing${cardsMoved === 1 ? "" : "s"} moved to their own product card` : ""),
   );
   if (report.noCategory.length) {
     log(`WARNING ${report.noCategory.length} listings had no matching category: ${report.noCategory.slice(0, 5).join(", ")}`);
