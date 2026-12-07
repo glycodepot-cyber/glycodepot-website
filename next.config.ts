@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   // Next's file tracer can't see fs.readFile reads — declare explicitly.
   outputFileTracingIncludes: {
     "/**/*": ["./lib/data/catalog.json"],
+    // The product card composes these at request time (see
+    // app/product-image/[file]/route.tsx), the same fs.readFile blind spot.
+    "/product-image/**": ["./public/images/brand/**"],
   },
   images: {
     // Vercel's Image Optimization quota (Hobby plan) is exhausted — every

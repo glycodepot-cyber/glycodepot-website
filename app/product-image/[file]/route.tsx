@@ -1,22 +1,30 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
 import {
+  CARD_LABEL,
+  CARD_VIAL,
   cardCasFromSlug,
   cardLabelName,
   cardPacks,
   cardSlug,
   cardTitleFromSlug,
   cardTitleSize,
+  cardVials,
+  cardVialWidth,
 } from "@/lib/catalog/card";
 
 /**
  * One branded card per catalogue listing, drawn from the listing's own record:
- * a stock bottle whose label is printed with the product's name and pack sizes,
- * beside the name, CAS and pack chips, at `/product-image/<slug>.png`.
+ * a real stock vial whose blank label is printed with the product's name and
+ * its pack size — one vial per pack, so a two-variant product shows two bottles
+ * — beside the name, CAS and pack chips, at `/product-image/<slug>.png`.
  *
- * The supplier's photos are vials with blank labels, so the bottle here is drawn
- * rather than photographed: the label geometry is ours, which is what lets the
- * name and pack sizes sit on it squarely for all 204 listings.
+ * The supplier's photos are the same blank-label vials, so the card uses a
+ * studio shot of that vial and prints onto its label: the label geometry is
+ * ours, which is what lets each name and quantity sit on it squarely for all
+ * 204 listings, and the photographic glass, powder and shadow stay realistic.
  *
  * Rendered on demand so the card follows the product data; the CDN keeps it for
  * a day, and the path ends in `.png` so neither the Clerk proxy nor the image
@@ -32,9 +40,22 @@ const BRAND = {
   dark: "#08301f",
   lime: "#c5f21a",
   chip: "#eaffbd",
-  label: "#fbfaf3",
-  labelInk: "#0c3d2c",
+  ink: "#12402d",
 };
+
+/** A brand asset as a data URI: the card must render even if a read fails. */
+function asset(folder: string, file: string, mime: string): string {
+  try {
+    const bytes = readFileSync(path.join(process.cwd(), "public", "images", folder, file));
+    return `data:${mime};base64,${bytes.toString("base64")}`;
+  } catch (error) {
+    console.error(`[product-image] missing brand asset ${file}`, error);
+    return "";
+  }
+}
+
+const VIAL_SRC = asset("brand", "product-vial.jpg", "image/jpeg");
+const LOGO_SRC = asset("brand", "glycodepot-logo.png", "image/png");
 
 type Card = { name: string; cas: string; packs: string[]; more: number };
 
@@ -60,150 +81,89 @@ async function loadCard(slug: string): Promise<Card> {
   return { name: cardTitleFromSlug(slug), cas: cardCasFromSlug(slug), packs: [], more: 0 };
 }
 
-/** The amber stock bottle with a printed label: the product shot itself. */
-function Vial({ name, cas, packs }: Card) {
-  const packLine = packs.length ? packs.join(" · ") : "Quote on request";
+/**
+ * The stock vial with its label printed: the label box is measured from the
+ * shot, so the text sits inside the label at any vial size.
+ */
+function Vial({ width, name, pack, cas }: { width: number; name: string; pack: string; cas: string }) {
+  const height = Math.round((width * CARD_VIAL.height) / CARD_VIAL.width);
+  const box = {
+    left: Math.round(width * CARD_LABEL.left),
+    top: Math.round(height * CARD_LABEL.top),
+    width: Math.round(width * (CARD_LABEL.right - CARD_LABEL.left)),
+    height: Math.round(height * (CARD_LABEL.bottom - CARD_LABEL.top)),
+  };
+  const padX = Math.round(box.width * 0.1);
+  const padY = Math.round(box.height * 0.055);
+  const nameSize = Math.max(12, Math.round(box.width * 0.085));
+  const packSize = Math.max(11, Math.round(box.width * 0.078));
+  const brandSize = Math.max(7, Math.round(box.width * 0.043));
+  const smallSize = Math.max(8, Math.round(box.width * 0.048));
+
   return (
-    <div
-      style={{
-        width: 340,
-        height: 560,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "flex-end",
-        position: "relative",
-      }}
-    >
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        {/* screw cap */}
-        <div
-          style={{
-            width: 122,
-            height: 70,
-            borderRadius: "14px 14px 5px 5px",
-            background: "linear-gradient(90deg, #161616 0%, #454545 26%, #1d1d1d 58%, #3a3a3a 100%)",
-            border: "1px solid #0b0b0b",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            paddingBottom: 9,
-            gap: 6,
-          }}
-        >
-          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((ridge) => (
-            <div
-              key={ridge}
-              style={{ display: "flex", width: 4, height: 38, borderRadius: 2, background: "rgba(255,255,255,0.10)" }}
-            />
-          ))}
-        </div>
-        {/* neck */}
-        <div
-          style={{
-            width: 82,
-            height: 26,
-            background: "linear-gradient(90deg, #6b3f14 0%, #c78b42 38%, #8d5622 72%, #5a3410 100%)",
-            display: "flex",
-          }}
-        />
-        {/* shoulders */}
-        <div
-          style={{
-            width: 174,
-            height: 34,
-            borderRadius: "64px 64px 0 0",
-            background: "linear-gradient(90deg, #5f3812 0%, #a76829 32%, #b87a35 54%, #7b4a1b 82%, #4e2d0d 100%)",
-            display: "flex",
-          }}
-        />
-        {/* body */}
-        <div
-          style={{
-            width: 262,
-            height: 434,
-            borderRadius: "14px 14px 30px 30px",
-            background: "linear-gradient(90deg, #4f2c0d 0%, #9c6225 16%, #d1974f 34%, #b07530 56%, #7c4a1b 80%, #452608 100%)",
-            border: "1px solid rgba(0,0,0,0.28)",
-            position: "relative",
-            display: "flex",
-          }}
-        >
-          {/* printed label */}
-          <div
-            style={{
-              position: "absolute",
-              left: 10,
-              top: 64,
-              width: 242,
-              height: 250,
-              borderRadius: 6,
-              background: BRAND.label,
-              boxShadow: "0 3px 8px rgba(0,0,0,0.28)",
-              padding: "16px 18px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <div
-                style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: 6,
-                  background: BRAND.mid,
-                  color: BRAND.lime,
-                  fontSize: 14,
-                  fontWeight: 700,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                G
-              </div>
-              <div style={{ display: "flex", fontSize: 13, fontWeight: 700, letterSpacing: "0.16em", color: BRAND.mid }}>
-                GLYCODEPOT
-              </div>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontSize: 21,
-                fontWeight: 700,
-                lineHeight: 1.16,
-                color: BRAND.labelInk,
-                overflow: "hidden",
-              }}
-            >
-              {cardLabelName(name)}
-            </div>
-            <div style={{ display: "flex", height: 2, background: "#dbe6d4" }} />
-            <div style={{ display: "flex", fontSize: 16, fontWeight: 700, color: BRAND.mid }}>{packLine}</div>
-            <div style={{ display: "flex", fontSize: 12, color: "#6b7a70" }}>
-              {cas ? `CAS ${cas}` : "Research use only"}
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* contact shadow */}
+    <div style={{ display: "flex", position: "relative", width, height }}>
+      {VIAL_SRC ? (
+        <img src={VIAL_SRC} width={width} height={height} style={{ width, height }} alt="" />
+      ) : (
+        <div style={{ display: "flex", width, height }} />
+      )}
       <div
         style={{
-          position: "absolute",
-          bottom: 6,
-          width: 250,
-          height: 16,
-          borderRadius: "50%",
-          background: "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.38) 50%, rgba(0,0,0,0) 100%)",
           display: "flex",
+          position: "absolute",
+          left: box.left,
+          top: box.top,
+          width: box.width,
+          height: box.height,
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingTop: padY,
+          paddingBottom: padY,
+          paddingLeft: padX,
+          paddingRight: padX,
         }}
-      />
+      >
+        <div
+          style={{
+            display: "flex",
+            fontSize: brandSize,
+            fontWeight: 700,
+            letterSpacing: "0.14em",
+            color: BRAND.mid,
+          }}
+        >
+          GLYCODEPOT
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: nameSize,
+            fontWeight: 700,
+            lineHeight: 1.18,
+            color: BRAND.ink,
+            textAlign: "center",
+            overflow: "hidden",
+          }}
+        >
+          {cardLabelName(name, width < CARD_VIAL.width / 2 ? 46 : 68)}
+        </div>
+        <div style={{ display: "flex", width: "100%", height: 2, background: "#d5e1d8" }} />
+        {pack ? (
+          <div style={{ display: "flex", fontSize: packSize, fontWeight: 700, color: BRAND.mid }}>{pack}</div>
+        ) : null}
+        <div style={{ display: "flex", fontSize: smallSize, color: "#6d7c72" }}>
+          {cas ? `CAS ${cas}` : "Research use only"}
+        </div>
+      </div>
     </div>
   );
 }
 
 function CardImage({ name, cas, packs, more }: Card) {
+  const vials = cardVials(packs);
+  const bottles = vials.length ? vials : [""];
+  const vialWidth = cardVialWidth(bottles.length);
   return (
     <div
       style={{
@@ -213,7 +173,7 @@ function CardImage({ name, cas, packs, more }: Card) {
         flexDirection: "column",
         justifyContent: "space-between",
         position: "relative",
-        padding: "56px 60px",
+        padding: "52px 56px",
         background: `linear-gradient(155deg, ${BRAND.deep} 0%, ${BRAND.mid} 52%, ${BRAND.dark} 100%)`,
         color: "#ffffff",
         fontFamily: "sans-serif",
@@ -232,34 +192,28 @@ function CardImage({ name, cas, packs, more }: Card) {
         }}
       />
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 11,
-              background: BRAND.lime,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: BRAND.deep,
-              fontSize: 24,
-              fontWeight: 700,
-            }}
-          >
-            G
-          </div>
-          <div style={{ fontSize: 27, fontWeight: 700, letterSpacing: "0.16em", color: BRAND.lime }}>
-            GLYCODEPOT
-          </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            background: "#ffffff",
+            borderRadius: 18,
+            padding: "13px 22px",
+          }}
+        >
+          {LOGO_SRC ? (
+            <img src={LOGO_SRC} width={210} height={66} style={{ width: 210, height: 66 }} alt="" />
+          ) : (
+            <div style={{ display: "flex", fontSize: 26, fontWeight: 700, color: BRAND.deep }}>GLYCODEPOT</div>
+          )}
         </div>
         <div style={{ display: "flex", fontSize: 18, letterSpacing: "0.22em", color: "rgba(255,255,255,0.55)" }}>
           CATALOGUE
         </div>
       </div>
 
-      <div style={{ display: "flex", flexGrow: 1, alignItems: "center", gap: 34, paddingBottom: 24 }}>
-        <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, maxWidth: 520 }}>
+      <div style={{ display: "flex", flexGrow: 1, alignItems: "center", gap: 30, paddingTop: 18, paddingBottom: 18 }}>
+        <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, maxWidth: 396 }}>
           <div
             style={{
               display: "flex",
@@ -272,23 +226,23 @@ function CardImage({ name, cas, packs, more }: Card) {
             {name}
           </div>
           {cas ? (
-            <div style={{ display: "flex", marginTop: 16, fontSize: 22, color: "rgba(255,255,255,0.66)" }}>
+            <div style={{ display: "flex", marginTop: 14, fontSize: 21, color: "rgba(255,255,255,0.66)" }}>
               {`CAS ${cas}`}
             </div>
           ) : null}
           {packs.length ? (
-            <div style={{ display: "flex", flexDirection: "column", marginTop: 28 }}>
-              <div style={{ display: "flex", fontSize: 16, letterSpacing: "0.22em", color: BRAND.lime }}>
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 26 }}>
+              <div style={{ display: "flex", fontSize: 15, letterSpacing: "0.22em", color: BRAND.lime }}>
                 PACK SIZES
               </div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 9, marginTop: 13 }}>
                 {packs.map((pack) => (
                   <div
                     key={pack}
                     style={{
                       display: "flex",
-                      fontSize: 22,
-                      padding: "9px 20px",
+                      fontSize: 21,
+                      padding: "8px 18px",
                       borderRadius: 999,
                       border: "2px solid rgba(197, 242, 26, 0.45)",
                       color: BRAND.chip,
@@ -301,8 +255,8 @@ function CardImage({ name, cas, packs, more }: Card) {
                   <div
                     style={{
                       display: "flex",
-                      fontSize: 22,
-                      padding: "9px 20px",
+                      fontSize: 21,
+                      padding: "8px 18px",
                       borderRadius: 999,
                       color: "rgba(255,255,255,0.7)",
                     }}
@@ -314,7 +268,31 @@ function CardImage({ name, cas, packs, more }: Card) {
             </div>
           ) : null}
         </div>
-        <Vial name={name} cas={cas} packs={packs} more={more} />
+
+        {/* The product shot: a white studio stage so the vials' own backdrop disappears into it. */}
+        <div
+          style={{
+            display: "flex",
+            width: 452,
+            height: 640,
+            borderRadius: 34,
+            background: "#ffffff",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+            overflow: "hidden",
+          }}
+        >
+          {bottles.map((pack, index) => (
+            <Vial
+              key={`${pack}-${index}`}
+              width={vialWidth}
+              name={name}
+              pack={pack}
+              cas={cas}
+            />
+          ))}
+        </div>
       </div>
 
       <div
@@ -323,7 +301,7 @@ function CardImage({ name, cas, packs, more }: Card) {
           alignItems: "center",
           justifyContent: "space-between",
           borderTop: "1px solid rgba(255,255,255,0.18)",
-          paddingTop: 22,
+          paddingTop: 20,
           fontSize: 20,
           color: "rgba(255,255,255,0.75)",
         }}

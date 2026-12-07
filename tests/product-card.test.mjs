@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   CARD_IMAGE_PREFIX,
+  CARD_LABEL,
+  CARD_VIAL,
   cardCasFromSlug,
   cardImageSrc,
   cardLabelName,
@@ -10,6 +12,8 @@ import {
   cardSlug,
   cardTitleFromSlug,
   cardTitleSize,
+  cardVials,
+  cardVialWidth,
 } from "../lib/catalog/card.ts";
 
 const importer = readFileSync(new URL("../scripts/import-glycoscitech.mjs", import.meta.url), "utf8");
@@ -75,6 +79,20 @@ test("pack sizes read smallest first, weights before packs", () => {
   assert.deepEqual(cardPacks(["50 mg", "10 mg", "1 g"]).labels, ["10 mg", "50 mg", "1 g"]);
   assert.deepEqual(cardPacks(["1 pack", "2 g"]).labels, ["2 g", "1 pack"]);
   assert.deepEqual(cardPacks(["1 kg", "500 mg"]).labels, ["500 mg", "1 kg"]);
+});
+
+test("the vials stand one per pack size, two at most", () => {
+  assert.deepEqual(cardVials(["2 g", "10 g"]), ["2 g", "10 g"]);
+  assert.deepEqual(cardVials([" 1 g ", "", null, "5 g", "25 g"]), ["1 g", "5 g"]);
+  assert.deepEqual(cardVials([]), []);
+  assert.ok(cardVialWidth(2) < cardVialWidth(1), "two bottles must be drawn smaller than one");
+});
+
+test("the label box sits inside the vial shot", () => {
+  for (const value of Object.values(CARD_LABEL)) assert.ok(value > 0 && value < 1, `${value}`);
+  assert.ok(CARD_LABEL.right - CARD_LABEL.left > 0.7, "the label covers most of the bottle's width");
+  assert.ok(CARD_LABEL.bottom - CARD_LABEL.top > 0.4, "the label covers most of the bottle's body");
+  assert.ok(CARD_VIAL.height > CARD_VIAL.width, "the bottle is taller than it is wide");
 });
 
 test("a card without a product record still names the product from its slug", () => {
