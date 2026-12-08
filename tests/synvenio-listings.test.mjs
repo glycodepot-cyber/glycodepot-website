@@ -16,6 +16,7 @@ import {
   listingId,
   listingPacks,
   listingSlug,
+  namesSupplier,
   seoDescriptionFor,
   seoTitleFor,
   selectUnlisted,
@@ -179,22 +180,31 @@ test("a row already on the storefront is not listed twice, by name or by CAS", (
 test("the About copy says only what the row supports", () => {
   const chemistry = { formula: "C16H23NO10", molecularWeight: 389.35 };
   const copy = describeListing(product(), { packs: listingPacks(product()), chemistry, name: "P-GalNAc" });
-  assert.match(copy, /P-GalNAc \(CAS 76375-60-5\) is a natural monosaccharide in the Synvenio carbohydrate catalogue/);
-  assert.match(copy, /Synvenio describes it as: “Control compound for experiments utilizing galactosamine derivatives\.”/);
-  assert.match(copy, /Purity > 95% by the supplier's specification\./);
+  assert.match(copy, /P-GalNAc \(CAS 76375-60-5\) is a natural monosaccharide, supplied to order by GlycoDepot/);
+  assert.match(copy, /The catalogue describes it as: “Control compound for experiments utilizing galactosamine derivatives\.”/);
+  assert.match(copy, /Purity > 95% as specified\./);
   assert.match(copy, /molecular formula C16H23NO10, molecular weight 389\.35 g\/mol/);
-  assert.match(copy, /Synvenio ships in 1-3 days; its storage guidance for the product is -20°C\./);
+  assert.match(copy, /Ships in 1-3 days; storage guidance for the product is -20°C\./);
   assert.match(copy, /For research use only\./);
+  // The supplier is back-office only: no customer-visible string names it.
+  assert.doesNotMatch(copy, /synvenio/i);
   // The article follows the role: an internal standard, not a internal standard.
   assert.match(
     describeListing(product({ functions: ["Internal standard"] }), { packs: listingPacks(product()) }),
-    /is an internal standard in the Synvenio carbohydrate catalogue/,
+    /is an internal standard, supplied to order by GlycoDepot/,
   );
 
   // No verified chemistry means no formula and no weight anywhere in the copy.
   const bare = describeListing(product({ cas: "" }), { packs: listingPacks(product({ cas: "" })) });
   assert.doesNotMatch(bare, /molecular formula/);
   assert.doesNotMatch(bare, /g\/mol/);
+});
+
+test("a listing stored by an earlier build that names the supplier is rewritten", () => {
+  assert.equal(namesSupplier({ description: "P-GalNAc is in the Synvenio carbohydrate catalogue." }), true);
+  assert.equal(namesSupplier({ short_description: "P-GalNAc (CAS 76375-60-5) — > 95% purity." }), false);
+  assert.equal(namesSupplier({ seo_description: "Synvenio supplies P-GalNAc." }), true);
+  assert.equal(namesSupplier(undefined), false);
 });
 
 test("the SEO fields fit the search result and never exceed the meta budget", () => {

@@ -8,6 +8,7 @@ import {
   listingId,
   listingPacks,
   listingSlug,
+  namesSupplier,
   seoDescriptionFor,
   selectUnlisted,
   supplierPriceLabel,
@@ -111,7 +112,12 @@ test("the copy names the compound, its CAS and its packs, and never leaks the su
   assert.equal(listing.packs.length, 3);
   assert.match(listing.description, /CAS 76487-51-9/);
   assert.match(listing.description, /1 g, 5 g and 25 g/);
+  assert.match(listing.description, /supplied to order by GlycoDepot for laboratory research/);
   assert.match(listing.description, /For research use only/);
+  // The supplier is back-office only: no customer-visible string names it.
+  assert.doesNotMatch(listing.description, /mindsynth/i);
+  assert.doesNotMatch(listing.shortDescription, /mindsynth/i);
+  assert.doesNotMatch(listing.seoDescription, /mindsynth/i);
   assert.match(listing.seoTitle, /CAS 76487-51-9 \| GlycoDepot$/);
   assert.match(listing.shortDescription, /95 to 98 % purity/);
   assert.ok(listing.seoDescription.length <= 159, listing.seoDescription);
@@ -119,6 +125,13 @@ test("the copy names the compound, its CAS and its packs, and never leaks the su
   assert.equal(listing.attributes["supplier price"], "$960.00 (1 g); $2790.00 (5 g); inquire (25 g)");
   assert.equal(listing.attributes.Purity, "95 to 98 %");
   assert.equal(listing.image, null);
+});
+
+test("a listing stored by an earlier build that names the supplier is rewritten", () => {
+  assert.equal(namesSupplier({ description: "… from the Glyco MindSynth carbohydrate catalogue." }), true);
+  assert.equal(namesSupplier({ description: "… the GlycoMindSynth catalogue." }), true);
+  assert.equal(namesSupplier({ description: "… supplied to order by GlycoDepot." }), false);
+  assert.equal(namesSupplier(undefined), false);
 });
 
 test("the reference chemistry is used in the copy when PubChem had a record", async () => {

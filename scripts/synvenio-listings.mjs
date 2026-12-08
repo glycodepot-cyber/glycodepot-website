@@ -240,24 +240,39 @@ export function describeListing(product, { packs, chemistry, name } = {}) {
     ? `Reference data: molecular formula ${chemistry.formula}, molecular weight ${chemistry.molecularWeight} g/mol, from the compound's PubChem record. `
     : "";
   return [
-    `${shownName}${cas ? ` (CAS ${cas})` : ""} is ${roleSentence(product)} in the Synvenio carbohydrate catalogue, ` +
-      `listed by GlycoDepot and supplied to order for laboratory research.` +
-      (String(product.summary ?? "").trim() ? ` Synvenio describes it as: “${sentence(product.summary)}”` : ""),
-    `${purity ? `Purity ${purity} by the supplier's specification. ` : ""}Supplied in ${packSentence(packList)}. ` +
-      `Every quotation is confirmed against the batch the supplier holds, and the lot-specific certificate of analysis — ` +
+    `${shownName}${cas ? ` (CAS ${cas})` : ""} is ${roleSentence(product)}, ` +
+      `supplied to order by GlycoDepot for laboratory research.` +
+      (String(product.summary ?? "").trim() ? ` The catalogue describes it as: “${sentence(product.summary)}”` : ""),
+    `${purity ? `Purity ${purity} as specified. ` : ""}Supplied in ${packSentence(packList)}. ` +
+      `Every quotation is confirmed against the batch on hand, and the lot-specific certificate of analysis — ` +
       `identity, purity and the analytical method behind the figure — travels with the shipment.`,
     `${chemistryText}` +
-      `The catalogue name is the supplier's own and carries the chemistry it sells, so an abbreviation in it is part ` +
+      `The catalogue name carries the chemistry as published, so an abbreviation in it is part ` +
       `of the specification rather than a description of the pack.`,
     (lead || storage
-      ? `${lead ? `Synvenio ships in ${lead}` : "Synvenio supplies to order"}` +
-        `${storage ? `; its storage guidance for the product is ${storage}` : ""}. ` +
+      ? `${lead ? `Ships in ${lead}` : "Supplied to order"}` +
+        `${storage ? `; storage guidance for the product is ${storage}` : ""}. ` +
         `Confirm both against the lot documentation before the material is booked in. `
       : "") +
       `Pricing is by quotation instead of a list price: the pack you need and the batch on the shelf both move the figure. ` +
       `Ask for the pack size you want and GlycoDepot comes back with price, lead time and the CoA for that lot.`,
     `For research use only. Not for human or veterinary diagnostic or therapeutic use.`,
   ].join("\n\n");
+}
+
+/**
+ * Supplier identity is internal: no customer-visible string names the supplier.
+ * True when a stored row's copy still does, so the importer can rewrite it from
+ * the builder above. Copy that no longer names the supplier — including copy
+ * edited in the admin form — is left untouched.
+ */
+export const SUPPLIER_WORDING = /synvenio/i;
+
+export function namesSupplier(stored) {
+  return SUPPLIER_WORDING.test(
+    `${stored?.description ?? ""} ${stored?.short_description ?? ""} ${stored?.seo_description ?? ""} ` +
+      `${stored?.shortDescription ?? ""} ${stored?.seoDescription ?? ""}`,
+  );
 }
 
 export function shortDescriptionFor(product, { packs, name } = {}) {
