@@ -32,7 +32,14 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { CARD_SRC_PREFIX, buildListing, cardSrc, readListings, readStructures } from "./synvenio-listings.mjs";
+import {
+  CARD_SRC_PREFIX,
+  buildListing,
+  cardSrc,
+  namesSupplier,
+  readListings,
+  readStructures,
+} from "./synvenio-listings.mjs";
 
 const log = (...args) => console.log("[synvenio-listings]", ...args);
 
@@ -150,9 +157,16 @@ export async function runImport(sql, { dryRun = false } = {}) {
   const existingSlugs = new Set((await sql`SELECT slug FROM products`).map((row) => String(row.slug)));
   log(`${categoryIdBySlug.size} categories and ${existingSlugs.size} existing slugs read`);
 
+  // Copy inserted by an earlier build may still name the supplier. Only the
+  // text is read here; a row is rewritten below when that copy still does.
+  const ownedRows = await sql`SELECT id, description, short_description, seo_description
+    FROM products WHERE vendor_id = ${VENDOR.id}`;
+  const storedById = new Map(ownedRows.map((row) => [String(row.id), row]));
+
   const report = {
     created: 0,
     kept: 0,
+    copyScrubbed: 0,
     recategorised: 0,
     variants: 0,
     images: 0,
@@ -188,6 +202,18 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
       if (!created.length) {
         report.kept += 1;
+        // The supplier is never named on the storefront, so a listing an
+        // earlier build stored with its name is rewritten from this build's
+        // copy. Copy edited in the admin form keeps its wording.
+        if (namesSupplier(storedById.get(listing.id))) {
+          await sql`UPDATE products SET
+              description = ${listing.description || null},
+              short_description = ${listing.shortDescription || null},
+              seo_description = ${listing.seoDescription || null},
+              updated_at = now()
+            WHERE id = ${listing.id} AND vendor_id = ${VENDOR.id}`;
+          report.copyScrubbed += 1;
+        }
         // Place an earlier build's listing where it belongs now. Only a row still
         // sitting in the category the previous build gave it is moved, so a
         // category set by hand is never overwritten.
@@ -247,8 +273,8 @@ export async function runImport(sql, { dryRun = false } = {}) {
   }
 
   log(
-    `created ${report.created}, already present ${report.kept}, ${report.recategorised} recategorised, ` +
-      `${report.variants} pack sizes, ${report.images} images, ${report.links} category links`,
+    `created ${report.created}, already present ${report.kept}, ${report.copyScrubbed} supplier-naming copies scrubbed, ` +
+      `${report.recategorised} recategorised, ${report.variants} pack sizes, ${report.images} images, ${report.links} category links`,
   );
   if (report.noCategory.length) {
     log(`WARNING ${report.noCategory.length} listings had no matching category: ${report.noCategory.slice(0, 5).join(", ")}`);

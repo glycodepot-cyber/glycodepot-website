@@ -44,7 +44,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ensureVendor, VENDOR } from "./import-glycomindsynth.mjs";
-import { buildListing, readListings, readStructures } from "./glycomindsynth-listings.mjs";
+import { buildListing, namesSupplier, readListings, readStructures } from "./glycomindsynth-listings.mjs";
 
 // Kept in step with lib/catalog/card.ts, which serves these URLs; a test asserts
 // the two produce the same string.
@@ -88,9 +88,16 @@ export async function runImport(sql, { dryRun = false } = {}) {
   const existingSlugs = new Set((await sql`SELECT slug FROM products`).map((row) => String(row.slug)));
   log(`${categoryIdBySlug.size} categories and ${existingSlugs.size} existing slugs read`);
 
+  // Copy inserted by an earlier build may still name the supplier. Only the
+  // text is read here; a row is rewritten below when that copy still does.
+  const ownedRows = await sql`SELECT id, description, short_description, seo_description
+    FROM products WHERE vendor_id = ${VENDOR.id}`;
+  const storedById = new Map(ownedRows.map((row) => [String(row.id), row]));
+
   const report = {
     created: 0,
     kept: 0,
+    copyScrubbed: 0,
     variants: 0,
     images: 0,
     links: 0,
@@ -125,6 +132,18 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
       if (!created.length) {
         report.kept += 1;
+        // The supplier is never named on the storefront, so a listing an
+        // earlier build stored with its name is rewritten from this build's
+        // copy. Copy edited in the admin form keeps its wording.
+        if (namesSupplier(storedById.get(listing.id))) {
+          await sql`UPDATE products SET
+              description = ${listing.description || null},
+              short_description = ${listing.shortDescription || null},
+              seo_description = ${listing.seoDescription || null},
+              updated_at = now()
+            WHERE id = ${listing.id} AND vendor_id = ${VENDOR.id}`;
+          report.copyScrubbed += 1;
+        }
         continue;
       }
       report.created += 1;
@@ -164,7 +183,8 @@ export async function runImport(sql, { dryRun = false } = {}) {
   }
 
   log(
-    `created ${report.created}, already present ${report.kept}, ${report.variants} pack sizes, ` +
+    `created ${report.created}, already present ${report.kept}, ` +
+      `${report.copyScrubbed} supplier-naming copies scrubbed, ${report.variants} pack sizes, ` +
       `${report.images} images, ${report.links} category links`,
   );
   if (report.noCategory.length) {

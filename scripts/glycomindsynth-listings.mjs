@@ -136,17 +136,32 @@ export function describeListing(offering, { packs, chemistry, name } = {}) {
   const purity = String(offering.purity ?? "").trim();
   return [
     `${shownName}${isValidCas(offering.cas) ? ` (CAS ${offering.cas})` : ""} is a ${familyOf(offering).noun} ` +
-      `supplied to order from the Glyco MindSynth carbohydrate catalogue and listed by GlycoDepot for laboratory research.`,
-    `${purity ? `Purity ${purity} by the supplier's specification. ` : ""}Supplied in ${packSentence(packList)}. ` +
-      `Every quotation is confirmed against the batch the supplier holds, and the lot-specific certificate of analysis — identity, ` +
+      `supplied to order by GlycoDepot for laboratory research.`,
+    `${purity ? `Purity ${purity} as specified. ` : ""}Supplied in ${packSentence(packList)}. ` +
+      `Every quotation is confirmed against the batch on hand, and the lot-specific certificate of analysis — identity, ` +
       `purity and the analytical method behind the figure — travels with the shipment.`,
     `${chemistryText}` +
-      `The catalogue name gives the stereochemistry exactly as the supplier publishes it, so an anomeric prefix in the name is ` +
+      `The catalogue name gives the stereochemistry as published, so an anomeric prefix in the name is ` +
       `part of the specification rather than a description of the pack.`,
     `Pricing is by quotation instead of a list price: the pack you need and the batch on the shelf both move the figure. ` +
       `Ask for the pack size you want and GlycoDepot comes back with price, lead time and the CoA for that lot.`,
     `For research use only. Not for human or veterinary diagnostic or therapeutic use.`,
   ].join("\n\n");
+}
+
+/**
+ * Supplier identity is internal: no customer-visible string names the supplier.
+ * True when a stored row's copy still does, so the importer can rewrite it from
+ * the builder above. Copy that no longer names the supplier — including copy
+ * edited in the admin form — is left untouched.
+ */
+export const SUPPLIER_WORDING = /glyco\s*mindsynth/i;
+
+export function namesSupplier(stored) {
+  return SUPPLIER_WORDING.test(
+    `${stored?.description ?? ""} ${stored?.short_description ?? ""} ${stored?.seo_description ?? ""} ` +
+      `${stored?.shortDescription ?? ""} ${stored?.seoDescription ?? ""}`,
+  );
 }
 
 export function shortDescriptionFor(offering, { packs, name } = {}) {
