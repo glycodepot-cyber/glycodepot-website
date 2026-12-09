@@ -32,7 +32,7 @@ const SUPPLIER_PATH = path.join(ROOT, "lib", "data", "synvenio-catalogue.json");
 const STRUCTURES_PATH = path.join(ROOT, "lib", "data", "synvenio-structures.json");
 
 export const ID_PREFIX = "syn_";
-export const STRUCTURE_DIR = "/products/synvenio";
+export const STRUCTURE_DIR = "/product-structure";
 export const CARD_SRC_PREFIX = "/product-image";
 
 export const cardSrc = (slug) => `${CARD_SRC_PREFIX}/${slug}.png`;
@@ -326,7 +326,27 @@ export function structureAlt(product, { name } = {}) {
   return `${shownName}${isValidCas(product.cas) ? `, CAS ${product.cas}` : ""} — chemical structure`;
 }
 
-/** True when the supplier's product page publishes no drawing we could download. */
+/**
+ * The file name of one listing's drawing: its CAS number, or the compound name
+ * when the catalogue's CAS is not a real registry number. Neither names the
+ * supplier, so the URL the page serves says nothing about where it came from.
+ *
+ * A CAS number can answer to more than one listing — the same compound under two
+ * catalogues, or one catalogue reusing a number on two rows — so a name already
+ * taken gets the catalogue number appended and one drawing never overwrites
+ * another.
+ */
+export function structureFileName(product, { extension = "png", taken = new Set() } = {}) {
+  const stem = isValidCas(product?.cas)
+    ? String(product.cas)
+    : slugify(asDisplayName(product?.name)).slice(0, 100);
+  const file = `${stem}.${extension}`;
+  return taken.has(file) ? `${stem}-${String(product?.id ?? "").trim()}.${extension}` : file;
+}
+
+export const structureSrc = (product, options) => `${STRUCTURE_DIR}/${structureFileName(product, options)}`;
+
+/** The drawing an earlier run recorded for this listing, or null. */
 export const structureSrcFor = (manifest, product) => manifest?.images?.[String(product.id)]?.src ?? null;
 
 export async function readSupplierCatalogue() {
@@ -448,7 +468,7 @@ export async function buildListing(product, structures) {
     seoDescription: seoDescriptionFor(product, { packs, name }),
     focusKeyword: focusKeywordFor(product, { name }),
     image: image
-      ? { src: image.src ?? structureSrcFor(store, product), alt: structureAlt(product, { name }), source: image.source ?? "synvenio" }
+      ? { src: image.src ?? structureSrcFor(store, product), alt: structureAlt(product, { name }), source: image.source ?? "supplier" }
       : null,
   };
 }

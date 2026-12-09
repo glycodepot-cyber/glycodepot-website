@@ -94,10 +94,18 @@ export async function runImport(sql, { dryRun = false } = {}) {
     FROM products WHERE vendor_id = ${VENDOR.id}`;
   const storedById = new Map(ownedRows.map((row) => [String(row.id), row]));
 
+  // The drawings left a folder named after the supplier for /product-structure.
+  // A row an earlier build stored with the old path is moved over here, so no
+  // page serves a URL that names the supplier.
+  const legacyImages = await sql`SELECT product_id, src FROM product_images
+    WHERE src LIKE ${"/products/glycomindsynth/%"}`;
+  const legacySrcByProduct = new Map(legacyImages.map((row) => [String(row.product_id), String(row.src)]));
+
   const report = {
     created: 0,
     kept: 0,
     copyScrubbed: 0,
+    imagesRepointed: 0,
     variants: 0,
     images: 0,
     links: 0,
@@ -144,6 +152,12 @@ export async function runImport(sql, { dryRun = false } = {}) {
             WHERE id = ${listing.id} AND vendor_id = ${VENDOR.id}`;
           report.copyScrubbed += 1;
         }
+        const legacySrc = legacySrcByProduct.get(listing.id);
+        if (listing.image && legacySrc && legacySrc !== listing.image.src) {
+          const moved = await sql`UPDATE product_images SET src = ${listing.image.src}
+            WHERE product_id = ${listing.id} AND src = ${legacySrc} RETURNING product_id`;
+          report.imagesRepointed += moved.length;
+        }
         continue;
       }
       report.created += 1;
@@ -184,8 +198,8 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
   log(
     `created ${report.created}, already present ${report.kept}, ` +
-      `${report.copyScrubbed} supplier-naming copies scrubbed, ${report.variants} pack sizes, ` +
-      `${report.images} images, ${report.links} category links`,
+      `${report.copyScrubbed} supplier-naming copies scrubbed, ${report.imagesRepointed} drawings repointed, ` +
+      `${report.variants} pack sizes, ${report.images} images, ${report.links} category links`,
   );
   if (report.noCategory.length) {
     log(`WARNING ${report.noCategory.length} listings had no matching category: ${report.noCategory.slice(0, 5).join(", ")}`);

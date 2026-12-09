@@ -22,6 +22,8 @@ import {
   selectUnlisted,
   shortDescriptionFor,
   previousCategorySlugFor,
+  structureFileName,
+  structureSrc,
   supplierPriceLabel,
 } from "../scripts/synvenio-listings.mjs";
 import { cardImageSrc } from "../lib/catalog/card.ts";
@@ -219,7 +221,7 @@ test("the SEO fields fit the search result and never exceed the meta budget", ()
 
 test("a listing carries the card, then the drawing, and the internal supplier fields", async () => {
   const structures = {
-    images: { 3581: { src: "/products/synvenio/syn-3581.png", source: "synvenio" } },
+    images: { 3581: { src: "/product-structure/76375-60-5.png", source: "supplier" } },
     chemistry: { "76375-60-5": { cid: 1234, formula: "C16H23NO10", molecularWeight: 389.35 } },
   };
   const listing = await buildListing(product(), structures);
@@ -229,9 +231,9 @@ test("a listing carries the card, then the drawing, and the internal supplier fi
   // Where the first build put it, kept so a stale placement can be corrected.
   assert.equal(listing.previousCategorySlug, "monosaccharides");
   assert.deepEqual(listing.image, {
-    src: "/products/synvenio/syn-3581.png",
+    src: "/product-structure/76375-60-5.png",
     alt: "P-GalNAc, CAS 76375-60-5 — chemical structure",
-    source: "synvenio",
+    source: "supplier",
   });
   assert.equal(listing.attributes.Purity, "> 95%");
   assert.equal(listing.attributes.Storage, "-20°C");
@@ -241,12 +243,24 @@ test("a listing carries the card, then the drawing, and the internal supplier fi
   assert.equal(cardSrc("p-galnac-cas-76375-60-5"), cardImageSrc("p-galnac-cas-76375-60-5"));
 });
 
-test("every committed drawing in the manifest is on disk", () => {
+test("a drawing is named by its CAS number, or by the compound name when the CAS is not real", () => {
+  assert.equal(structureSrc(product()), "/product-structure/76375-60-5.png");
+  assert.equal(structureSrc(product({ cas: "" })), "/product-structure/p-galnac.png");
+  // A name another listing already holds gets the catalogue number, so one
+  // drawing never overwrites another.
+  const taken = new Set(["76375-60-5.png"]);
+  assert.equal(structureFileName(product(), { taken }), "76375-60-5-3581.png");
+  // The supplier is never part of the URL a page serves.
+  assert.doesNotMatch(structureSrc(product({ cas: "" }), undefined), /synvenio/i);
+});
+
+test("every committed drawing in the manifest is on disk, under a neutral name", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "lib", "data", "synvenio-structures.json"), "utf-8"));
   const entries = Object.entries(manifest.images ?? {});
   assert.ok(entries.length > 0, "no drawings in the manifest");
   for (const [id, image] of entries) {
-    assert.match(image.src, /^\/products\/synvenio\/syn-\d+\.(png|jpg|webp|svg)$/, `${id} has an unexpected src`);
+    assert.match(image.src, /^\/product-structure\/[^/]+\.(png|jpg|webp|svg)$/, `${id} has an unexpected src`);
+    assert.doesNotMatch(image.src, /synvenio|mindsynth/i, `${id} names the supplier in its URL`);
     assert.ok(fs.existsSync(path.join(ROOT, "public", image.src)), `${image.src} is missing`);
   }
   for (const [cas, chemistry] of Object.entries(manifest.chemistry ?? {})) {

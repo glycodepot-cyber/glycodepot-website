@@ -1,259 +1,310 @@
 {
   "images": {
     "2431": {
-      "src": "/products/synvenio/syn-2431.png",
-      "source": "synvenio",
-      "bytes": 33234
+      "src": "/product-structure/1803107-65-4.png",
+      "source": "supplier",
+      "bytes": 33234,
+      "file": "1803107-65-4.png"
     },
     "2443": {
-      "src": "/products/synvenio/syn-2443.png",
-      "source": "synvenio",
-      "bytes": 31712
+      "src": "/product-structure/p-neu5naz.png",
+      "source": "supplier",
+      "bytes": 31712,
+      "file": "p-neu5naz.png"
     },
     "2474": {
-      "src": "/products/synvenio/syn-2474.png",
-      "source": "synvenio",
-      "bytes": 26151
+      "src": "/product-structure/neu5npoc.png",
+      "source": "supplier",
+      "bytes": 26151,
+      "file": "neu5npoc.png"
     },
     "2479": {
-      "src": "/products/synvenio/syn-2479.png",
+      "src": "/product-structure/1220979-75-8.png",
       "source": "pubchem",
-      "bytes": 3324
+      "bytes": 3324,
+      "file": "1220979-75-8.png"
     },
     "2489": {
-      "src": "/products/synvenio/syn-2489.png",
+      "src": "/product-structure/2001-96-9.png",
       "source": "pubchem",
-      "bytes": 2846
+      "bytes": 2846,
+      "file": "2001-96-9.png"
     },
     "2498": {
-      "src": "/products/synvenio/syn-2498.png",
+      "src": "/product-structure/3554-93-6.png",
       "source": "pubchem",
-      "bytes": 3307
+      "bytes": 3307,
+      "file": "3554-93-6.png"
     },
     "2503": {
-      "src": "/products/synvenio/syn-2503.png",
+      "src": "/product-structure/141019-71-8.png",
       "source": "pubchem",
-      "bytes": 3730
+      "bytes": 3730,
+      "file": "141019-71-8.png"
     },
     "2514": {
-      "src": "/products/synvenio/syn-2514.png",
+      "src": "/product-structure/1015698-39-1.png",
       "source": "pubchem",
-      "bytes": 2920
+      "bytes": 2920,
+      "file": "1015698-39-1.png"
     },
     "2519": {
-      "src": "/products/synvenio/syn-2519.png",
+      "src": "/product-structure/76487-51-9.png",
       "source": "pubchem",
-      "bytes": 2390
+      "bytes": 2390,
+      "file": "76487-51-9.png"
     },
     "2524": {
-      "src": "/products/synvenio/syn-2524.png",
+      "src": "/product-structure/921-40-4.png",
       "source": "pubchem",
-      "bytes": 3947
+      "bytes": 3947,
+      "file": "921-40-4.png"
     },
     "3731": {
-      "src": "/products/synvenio/syn-3731.png",
-      "source": "synvenio",
-      "bytes": 92587
+      "src": "/product-structure/xylnap.png",
+      "source": "supplier",
+      "bytes": 92587,
+      "file": "xylnap.png"
     },
     "3768": {
-      "src": "/products/synvenio/syn-3768.png",
+      "src": "/product-structure/64913-16-2.png",
       "source": "pubchem",
-      "bytes": 2916
+      "bytes": 2916,
+      "file": "64913-16-2.png"
     },
     "3783": {
-      "src": "/products/synvenio/syn-3783.png",
+      "src": "/product-structure/73208-82-9.png",
       "source": "pubchem",
-      "bytes": 3688
+      "bytes": 3688,
+      "file": "73208-82-9.png"
     },
     "3812": {
-      "src": "/products/synvenio/syn-3812.png",
-      "source": "synvenio",
-      "bytes": 24611
+      "src": "/product-structure/1431120-36-3.png",
+      "source": "supplier",
+      "bytes": 24611,
+      "file": "1431120-36-3.png"
     },
     "3822": {
-      "src": "/products/synvenio/syn-3822.png",
-      "source": "synvenio",
-      "bytes": 25972
+      "src": "/product-structure/488744-00-9.png",
+      "source": "supplier",
+      "bytes": 25972,
+      "file": "488744-00-9.png"
     },
     "3831": {
-      "src": "/products/synvenio/syn-3831.png",
-      "source": "synvenio",
-      "bytes": 25596
+      "src": "/product-structure/1431120-34-1.png",
+      "source": "supplier",
+      "bytes": 25596,
+      "file": "1431120-34-1.png"
     },
     "3863": {
-      "src": "/products/synvenio/syn-3863.png",
+      "src": "/product-structure/7139-63-1.png",
       "source": "pubchem",
-      "bytes": 3256
+      "bytes": 3256,
+      "file": "7139-63-1.png"
     },
     "3881": {
-      "src": "/products/synvenio/syn-3881.png",
+      "src": "/product-structure/6730-10-5.png",
       "source": "pubchem",
-      "bytes": 3712
+      "bytes": 3712,
+      "file": "6730-10-5.png"
     },
     "3892": {
-      "src": "/products/synvenio/syn-3892.png",
+      "src": "/product-structure/188783-78-0.png",
       "source": "pubchem",
-      "bytes": 2695
+      "bytes": 2695,
+      "file": "188783-78-0.png"
     },
     "3903": {
-      "src": "/products/synvenio/syn-3903.png",
+      "src": "/product-structure/70763-62-1.png",
       "source": "pubchem",
-      "bytes": 2276
+      "bytes": 2276,
+      "file": "70763-62-1.png"
     },
     "3915": {
-      "src": "/products/synvenio/syn-3915.png",
-      "source": "synvenio",
-      "bytes": 25590
+      "src": "/product-structure/p-glcnalk.png",
+      "source": "supplier",
+      "bytes": 25590,
+      "file": "p-glcnalk.png"
     },
     "3926": {
-      "src": "/products/synvenio/syn-3926.png",
+      "src": "/product-structure/857677-98-6.png",
       "source": "pubchem",
-      "bytes": 3327
+      "bytes": 3327,
+      "file": "857677-98-6.png"
     },
     "3937": {
-      "src": "/products/synvenio/syn-3937.png",
+      "src": "/product-structure/653600-56-7.png",
       "source": "pubchem",
-      "bytes": 3293
+      "bytes": 3293,
+      "file": "653600-56-7.png"
     },
     "3949": {
-      "src": "/products/synvenio/syn-3949.png",
-      "source": "synvenio",
-      "bytes": 18620
+      "src": "/product-structure/p-glcnac6az.png",
+      "source": "supplier",
+      "bytes": 18620,
+      "file": "p-glcnac6az.png"
     },
     "4017": {
-      "src": "/products/synvenio/syn-4017.png",
-      "source": "synvenio",
-      "bytes": 18374
+      "src": "/product-structure/p-galnac6az.png",
+      "source": "supplier",
+      "bytes": 18374,
+      "file": "p-galnac6az.png"
     },
     "4037": {
-      "src": "/products/synvenio/syn-4037.png",
+      "src": "/product-structure/117405-58-0.png",
       "source": "pubchem",
-      "bytes": 3907
+      "bytes": 3907,
+      "file": "117405-58-0.png"
     },
     "4681": {
-      "src": "/products/synvenio/syn-4681.png",
+      "src": "/product-structure/1262681-31-1.png",
       "source": "pubchem",
-      "bytes": 2618
+      "bytes": 2618,
+      "file": "1262681-31-1.png"
     },
     "5700": {
-      "src": "/products/synvenio/syn-5700.png",
+      "src": "/product-structure/875770-34-6.png",
       "source": "pubchem",
-      "bytes": 2819
+      "bytes": 2819,
+      "file": "875770-34-6.png"
     },
     "5753": {
-      "src": "/products/synvenio/syn-5753.png",
-      "source": "synvenio",
-      "bytes": 23934
+      "src": "/product-structure/click-reagents.png",
+      "source": "supplier",
+      "bytes": 23934,
+      "file": "click-reagents.png"
     },
     "6528": {
-      "src": "/products/synvenio/syn-6528.png",
+      "src": "/product-structure/14086-90-9.png",
       "source": "pubchem",
-      "bytes": 3473
+      "bytes": 3473,
+      "file": "14086-90-9.png"
     },
     "6542": {
-      "src": "/products/synvenio/syn-6542.png",
+      "src": "/product-structure/76375-60-5.png",
       "source": "pubchem",
-      "bytes": 3522
+      "bytes": 3522,
+      "file": "76375-60-5.png"
     },
     "6694": {
-      "src": "/products/synvenio/syn-6694.png",
-      "source": "synvenio",
-      "bytes": 4887
+      "src": "/product-structure/3-oac-tco.png",
+      "source": "supplier",
+      "bytes": 4887,
+      "file": "3-oac-tco.png"
     },
     "7030": {
-      "src": "/products/synvenio/syn-7030.png",
-      "source": "synvenio",
-      "bytes": 4438
+      "src": "/product-structure/5-oac-tco.png",
+      "source": "supplier",
+      "bytes": 4438,
+      "file": "5-oac-tco.png"
     },
     "7042": {
-      "src": "/products/synvenio/syn-7042.png",
-      "source": "synvenio",
-      "bytes": 8276
+      "src": "/product-structure/endo-stco-cooet.png",
+      "source": "supplier",
+      "bytes": 8276,
+      "file": "endo-stco-cooet.png"
     },
     "7046": {
-      "src": "/products/synvenio/syn-7046.png",
-      "source": "synvenio",
-      "bytes": 8207
+      "src": "/product-structure/endo-stco-cooh.png",
+      "source": "supplier",
+      "bytes": 8207,
+      "file": "endo-stco-cooh.png"
     },
     "7050": {
-      "src": "/products/synvenio/syn-7050.png",
-      "source": "synvenio",
-      "bytes": 8425
+      "src": "/product-structure/exo-stco-cooet.png",
+      "source": "supplier",
+      "bytes": 8425,
+      "file": "exo-stco-cooet.png"
     },
     "7054": {
-      "src": "/products/synvenio/syn-7054.png",
-      "source": "synvenio",
-      "bytes": 8356
+      "src": "/product-structure/exo-stco-cooh.png",
+      "source": "supplier",
+      "bytes": 8356,
+      "file": "exo-stco-cooh.png"
     },
     "7058": {
-      "src": "/products/synvenio/syn-7058.png",
+      "src": "/product-structure/85081-69-2.png",
       "source": "pubchem",
-      "bytes": 1426
+      "bytes": 1426,
+      "file": "85081-69-2.png"
     },
     "7243": {
-      "src": "/products/synvenio/syn-7243.png",
-      "source": "synvenio",
-      "bytes": 17976
+      "src": "/product-structure/legionaminic-acid.png",
+      "source": "supplier",
+      "bytes": 17976,
+      "file": "legionaminic-acid.png"
     },
     "7249": {
-      "src": "/products/synvenio/syn-7249.png",
-      "source": "synvenio",
-      "bytes": 12075
+      "src": "/product-structure/ax-ho-exo-stco-cooet-releasing.png",
+      "source": "supplier",
+      "bytes": 12075,
+      "file": "ax-ho-exo-stco-cooet-releasing.png"
     },
     "7286": {
-      "src": "/products/synvenio/syn-7286.png",
-      "source": "synvenio",
-      "bytes": 11889
+      "src": "/product-structure/eq-ho-exo-stco-cooet-non-releasing.png",
+      "source": "supplier",
+      "bytes": 11889,
+      "file": "eq-ho-exo-stco-cooet-non-releasing.png"
     },
     "7328": {
-      "src": "/products/synvenio/syn-7328.png",
+      "src": "/product-structure/32694-82-9.png",
       "source": "pubchem",
-      "bytes": 3414
+      "bytes": 3414,
+      "file": "32694-82-9.png"
     },
     "7333": {
-      "src": "/products/synvenio/syn-7333.png",
+      "src": "/product-structure/6587-31-1.png",
       "source": "pubchem",
-      "bytes": 4019
+      "bytes": 4019,
+      "file": "6587-31-1.png"
     },
     "7337": {
-      "src": "/products/synvenio/syn-7337.png",
+      "src": "/product-structure/32581-31-0.png",
       "source": "pubchem",
-      "bytes": 3395
+      "bytes": 3395,
+      "file": "32581-31-0.png"
     },
     "7581": {
-      "src": "/products/synvenio/syn-7581.png",
+      "src": "/product-structure/7772-94-3.png",
       "source": "pubchem",
-      "bytes": 2844
+      "bytes": 2844,
+      "file": "7772-94-3.png"
     },
     "7588": {
-      "src": "/products/synvenio/syn-7588.png",
-      "source": "synvenio",
-      "bytes": 17185
+      "src": "/product-structure/361154-30-5.png",
+      "source": "supplier",
+      "bytes": 17185,
+      "file": "361154-30-5.png"
     },
     "7600": {
-      "src": "/products/synvenio/syn-7600.png",
+      "src": "/product-structure/67262-86-6.png",
       "source": "pubchem",
-      "bytes": 3696
+      "bytes": 3696,
+      "file": "67262-86-6.png"
     },
     "7646": {
-      "src": "/products/synvenio/syn-7646.png",
-      "source": "synvenio",
-      "bytes": 48265
+      "src": "/product-structure/3-galactosyllactose-13c6.png",
+      "source": "supplier",
+      "bytes": 48265,
+      "file": "3-galactosyllactose-13c6.png"
     },
     "7689": {
-      "src": "/products/synvenio/syn-7689.png",
-      "source": "synvenio",
-      "bytes": 41543
+      "src": "/product-structure/4-galactosyllactose-13c6.png",
+      "source": "supplier",
+      "bytes": 41543,
+      "file": "4-galactosyllactose-13c6.png"
     },
     "7692": {
-      "src": "/products/synvenio/syn-7692.png",
-      "source": "synvenio",
-      "bytes": 42388
+      "src": "/product-structure/6-galactosyllactose-13c6.png",
+      "source": "supplier",
+      "bytes": 42388,
+      "file": "6-galactosyllactose-13c6.png"
     },
     "7697": {
-      "src": "/products/synvenio/syn-7697.png",
-      "source": "synvenio",
-      "bytes": 24534
+      "src": "/product-structure/1-3-galactobiose.png",
+      "source": "supplier",
+      "bytes": 24534,
+      "file": "1-3-galactobiose.png"
     }
   },
   "chemistry": {
