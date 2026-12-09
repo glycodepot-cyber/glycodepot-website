@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import {
   asDisplayName,
@@ -11,8 +14,10 @@ import {
   namesSupplier,
   seoDescriptionFor,
   selectUnlisted,
-  supplierPriceLabel,
   structureAlt,
+  structureFileName,
+  structureSrc,
+  supplierPriceLabel,
 } from "../scripts/glycomindsynth-listings.mjs";
 import { cardSrc } from "../scripts/import-glycomindsynth-listings.mjs";
 import { cardImageSrc } from "../lib/catalog/card.ts";
@@ -145,10 +150,10 @@ test("the reference chemistry is used in the copy when PubChem had a record", as
 
 test("the structure drawing keeps its own alt text and path", async () => {
   const listing = await buildListing(offering(), {
-    images: { "2627": { src: "/products/glycomindsynth/gms-2627.png", source: "pubchem" } },
+    images: { "2627": { src: "/product-structure/76487-51-9-2627.png", source: "pubchem" } },
     chemistry: {},
   });
-  assert.equal(listing.image.src, "/products/glycomindsynth/gms-2627.png");
+  assert.equal(listing.image.src, "/product-structure/76487-51-9-2627.png");
   assert.equal(listing.image.alt, structureAlt(offering()));
   assert.match(listing.image.alt, /CAS 76487-51-9/);
 });
@@ -167,4 +172,31 @@ test("the meta description is cut at a word, not mid-name", () => {
 
 test("the card URL is the one the image route serves", () => {
   assert.equal(cardSrc("some-slug"), cardImageSrc("some-slug"));
+});
+
+test("a drawing is named by its CAS number, or by the compound name when the CAS is not real", () => {
+  assert.equal(structureSrc(offering()), "/product-structure/76487-51-9.png");
+  assert.equal(structureSrc(offering({ cas: "NA" })),
+    "/product-structure/neuraminic-acid-n-acetyl-9-azido-9-deoxy.png");
+  // A name another listing already holds gets the catalogue number, so two
+  // compounds sharing one CAS number never overwrite each other's drawing.
+  assert.equal(
+    structureFileName(offering(), { taken: new Set(["76487-51-9.png"]) }),
+    "76487-51-9-2627.png",
+  );
+  assert.doesNotMatch(structureSrc(offering()), /mindsynth/i);
+});
+
+test("every committed drawing in the manifest is on disk, under a neutral name", () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(root, "lib", "data", "glycomindsynth-structures.json"), "utf-8"),
+  );
+  const entries = Object.entries(manifest.images ?? {});
+  assert.ok(entries.length > 0, "no drawings in the manifest");
+  for (const [id, image] of entries) {
+    assert.match(image.src, /^\/product-structure\/[^/]+\.(png|jpg|webp|svg)$/, `${id} has an unexpected src`);
+    assert.doesNotMatch(image.src, /synvenio|mindsynth/i, `${id} names the supplier in its URL`);
+    assert.ok(fs.existsSync(path.join(root, "public", image.src)), `${image.src} is missing`);
+  }
 });

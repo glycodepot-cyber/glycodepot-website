@@ -4,10 +4,11 @@
  *
  * Two things happen here, both run by hand and committed:
  *
- *   public/products/synvenio/syn-<id>.<ext>   the supplier's own structure figure,
- *                                             downloaded so the page never hotlinks
- *   lib/data/synvenio-structures.json         which drawing, plus formula and
- *                                             molecular weight per CAS number
+ *   public/product-structure/<file>.<ext>   the structure drawing, named by the
+ *                                          compound's CAS number — or by its
+ *                                          name when the CAS is not real
+ *   lib/data/synvenio-structures.json      which drawing, plus formula and
+ *                                          molecular weight per CAS number
  *
  * The chemistry is not taken from the supplier's page: it is read from PubChem
  * and only kept when PubChem's formula for that CAS matches the formula the
@@ -27,18 +28,33 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { STRUCTURE_DIR, structureFileName } from "./synvenio-listings.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOGUE_PATH = path.join(ROOT, "lib", "data", "synvenio-catalogue.json");
 const MANIFEST_PATH = path.join(ROOT, "lib", "data", "synvenio-structures.json");
-const IMAGE_DIR = path.join(ROOT, "public", "products", "synvenio");
-
-export const STRUCTURE_SRC_PREFIX = "/products/synvenio";
+const OTHER_MANIFEST_PATH = path.join(ROOT, "lib", "data", "glycomindsynth-structures.json");
+const IMAGE_DIR = path.join(ROOT, "public", "product-structure");
 
 const log = (...args) => console.log("[synvenio-structures]", ...args);
 
+/**
+ * The drawing names already committed for other listings, so a run never writes
+ * over one of them. Both catalogues share the folder.
+ */
+function takenNames(manifests, skipId) {
+  const taken = new Set();
+  for (const manifest of manifests) {
+    for (const [id, image] of Object.entries(manifest?.images ?? {})) {
+      if (String(id) === String(skipId)) continue;
+      if (image?.src) taken.add(path.basename(image.src));
+    }
+  }
+  return taken;
+}
+
 /** Where the drawing for one supplier id lives, given the file it was saved as. */
-export const structureSrc = (supplierId, extension) =>
-  `${STRUCTURE_SRC_PREFIX}/syn-${String(supplierId).trim()}.${extension}`;
+export const structureSrc = (file) => `${STRUCTURE_DIR}/${file}`;
 
 /** Element counts from a formula such as C18H32O16, so two formulas can be compared. */
 export function formulaCounts(formula) {
@@ -135,6 +151,13 @@ async function main() {
   } catch {
     // No manifest yet; this run writes the first one.
   }
+  // The other catalogue's drawings live in the same folder.
+  let other = null;
+  try {
+    other = JSON.parse(await fs.readFile(OTHER_MANIFEST_PATH, "utf-8"));
+  } catch {
+    // Not fetched yet.
+  }
 
   const report = { drawn: 0, noDrawing: [], chemistry: 0, noChemistry: [] };
 
@@ -157,14 +180,14 @@ async function main() {
     const url = chemistry
       ? `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${chemistry.cid}/PNG?record_type=2d&image_size=large`
       : product.image || product.structureImage;
-    const source = chemistry ? "pubchem" : "synvenio";
+    const source = chemistry ? "pubchem" : "supplier";
     const extension = chemistry ? "png" : extensionOf(url ?? "");
     if (url && /^https:\/\//.test(url)) {
-      const file = path.join(IMAGE_DIR, `syn-${product.id}.${extension}`);
+      const file = structureFileName(product, { extension, taken: takenNames([manifest, other], product.id) });
       try {
-        const size = await downloadImage(url, file);
+        const size = await downloadImage(url, path.join(IMAGE_DIR, file));
         manifest.images[String(product.id)] = {
-          src: structureSrc(product.id, extension),
+          src: structureSrc(file),
           source,
           bytes: size,
         };

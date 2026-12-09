@@ -34,10 +34,28 @@ const CATALOG_PATH = path.join(ROOT, "lib", "data", "catalog.json");
 const STRUCTURES_PATH = path.join(ROOT, "lib", "data", "glycomindsynth-structures.json");
 
 export const ID_PREFIX = "gms_";
-export const STRUCTURE_DIR = "/products/glycomindsynth";
+export const STRUCTURE_DIR = "/product-structure";
+
+/**
+ * The file name of one listing's drawing: its CAS number, or the compound name
+ * when the catalogue's CAS is not a real registry number. Neither names the
+ * supplier, so the URL the page serves says nothing about where it came from.
+ *
+ * A CAS number can answer to more than one listing — two anomers of one name,
+ * the same compound under two catalogues, or one catalogue reusing a number on
+ * two rows — so a name already taken gets the catalogue number appended and one
+ * drawing never overwrites another.
+ */
+export function structureFileName(offering, { extension = "png", taken = new Set() } = {}) {
+  const stem = isValidCas(offering?.cas)
+    ? String(offering.cas)
+    : slugify(asDisplayName(offering?.name)).slice(0, 100);
+  const file = `${stem}.${extension}`;
+  return taken.has(file) ? `${stem}-${String(offering?.id ?? "").trim()}.${extension}` : file;
+}
 
 /** Where the compound's structure drawing lives once scripts/fetch-glycomindsynth-structures.mjs has run. */
-export const structureSrc = (supplierId) => `${STRUCTURE_DIR}/gms-${supplierId}.png`;
+export const structureSrc = (offering, options) => `${STRUCTURE_DIR}/${structureFileName(offering, options)}`;
 
 /**
  * The supplier's catalogue name as it should read on the page: the anomer it

@@ -6,8 +6,10 @@
  * Run by hand, committed with its output, because a build must not depend on
  * PubChem being up:
  *
- *   public/products/glycomindsynth/gms-<supplier id>.png   one drawing per listing
- *   lib/data/glycomindsynth-structures.json                which drawing, and its formula/weight
+ *   public/product-structure/<file>.<ext>   one drawing per listing, named by
+ *                                          the compound's CAS number — or by
+ *                                          its name when the CAS is not real
+ *   lib/data/glycomindsynth-structures.json  which drawing, and its formula/weight
  *
  * Where each drawing comes from:
  *  1. PubChem's 2D depiction — a clean, coloured, 500×500 structure on white,
@@ -31,12 +33,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { splitCsvLine } from "./match-glycomindsynth.mjs";
-import { isValidCas, readListings, structureSrc } from "./glycomindsynth-listings.mjs";
+import { isValidCas, readListings, structureFileName, STRUCTURE_DIR } from "./glycomindsynth-listings.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSV_PATH = path.join(ROOT, "docs", "glycomindsynth-products.csv");
-const IMAGE_DIR = path.join(ROOT, "public", "products", "glycomindsynth");
+const IMAGE_DIR = path.join(ROOT, "public", "product-structure");
 const MANIFEST_PATH = path.join(ROOT, "lib", "data", "glycomindsynth-structures.json");
+const OTHER_MANIFEST_PATH = path.join(ROOT, "lib", "data", "synvenio-structures.json");
 
 const USER_AGENT = "GlycoDepot/1.0 (catalogue structure images; ops@glycodepot.com)";
 const PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug";
@@ -45,6 +48,21 @@ const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 const log = (...args) => console.log("[glycomindsynth-structures]", ...args);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * The drawing names already committed for other listings, so a run never writes
+ * over one of them. Both catalogues share the folder.
+ */
+function takenNames(manifests, skipId) {
+  const taken = new Set();
+  for (const manifest of manifests) {
+    for (const [id, image] of Object.entries(manifest?.images ?? {})) {
+      if (String(id) === String(skipId)) continue;
+      if (image?.src) taken.add(path.basename(image.src));
+    }
+  }
+  return taken;
+}
 
 const arg = (flag) => {
   const index = process.argv.indexOf(flag);
@@ -135,6 +153,24 @@ async function main() {
 
   await fs.mkdir(IMAGE_DIR, { recursive: true });
 
+  // A partial run must not drop what an earlier run fetched.
+  let previousImages = {};
+  let previousChemistry = {};
+  let otherManifest = null;
+  try {
+    const payload = JSON.parse(await fs.readFile(MANIFEST_PATH, "utf-8"));
+    previousImages = payload?.images && typeof payload.images === "object" ? payload.images : {};
+    previousChemistry = payload?.chemistry && typeof payload.chemistry === "object" ? payload.chemistry : {};
+  } catch {
+    previousImages = {};
+  }
+  // The other catalogue's drawings live in the same folder.
+  try {
+    otherManifest = JSON.parse(await fs.readFile(OTHER_MANIFEST_PATH, "utf-8"));
+  } catch {
+    // Not fetched yet.
+  }
+
   const images = {};
   const chemistry = {};
   const resolved = new Map(); // cas → PubChem record, so two anomers sharing a number ask once
@@ -144,7 +180,8 @@ async function main() {
 
   for (const [index, listing] of targets.entries()) {
     const supplierId = String(listing.id).trim();
-    const file = `gms-${supplierId}.png`;
+    const extension = "png";
+    const file = structureFileName(listing, { extension, taken: takenNames([previousImages && { images: previousImages }, otherManifest], supplierId) });
     let bytes = null;
     let source = null;
 
@@ -176,7 +213,7 @@ async function main() {
 
     if (bytes) {
       await fs.writeFile(path.join(IMAGE_DIR, file), bytes);
-      images[supplierId] = { src: structureSrc(supplierId), source, file };
+      images[supplierId] = { src: `${STRUCTURE_DIR}/${file}`, source, file };
       if (source === "pubchem") fromPubChem += 1;
       else fromSupplier += 1;
     } else {
@@ -190,18 +227,6 @@ async function main() {
   }
 
   // A partial run must not drop what an earlier run fetched.
-  let previousImages = {};
-  let previousChemistry = {};
-  try {
-    const payload = JSON.parse(await fs.readFile(MANIFEST_PATH, "utf-8"));
-    if (only || limit) {
-      previousImages = payload?.images && typeof payload.images === "object" ? payload.images : {};
-      previousChemistry = payload?.chemistry && typeof payload.chemistry === "object" ? payload.chemistry : {};
-    }
-  } catch {
-    previousImages = {};
-  }
-
   const manifest = {
     generatedAt: new Date().toISOString(),
     source: "PubChem 2D depictions, with the supplier's own images for records PubChem does not hold",
