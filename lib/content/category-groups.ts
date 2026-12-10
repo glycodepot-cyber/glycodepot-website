@@ -79,6 +79,7 @@ export const categoryGroups: CategoryGroup[] = [
       "enzyme-expressed-in-eukaryote",
       "glycosaminoglycans-gags",
       "polysaccharides",
+      "glycolipids",
       "human-milk-oligosaccharides",
       "marine-oligos",
       "oligosaccharides",
