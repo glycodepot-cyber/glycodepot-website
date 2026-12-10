@@ -60,6 +60,7 @@ export const categoryGroups: CategoryGroup[] = [
       "alkyl-maltoside",
       "alkyl-b-d-glucopyranoside",
       "alkyl-1-thio-glycosides",
+      "cyclodextrins",
     ],
   },
   {
@@ -99,7 +100,7 @@ export const categoryGroups: CategoryGroup[] = [
     slug: GROUP_GLYCOANALYSIS,
     name: "Glycoanalysis",
     description: "Analytical standards, diagnostic reagents and reference materials.",
-    categorySlugs: ["glycoanalysis", "diagnostics"],
+    categorySlugs: ["glycoanalysis", "diagnostics", "fluorogenic-substrates"],
   },
   {
     slug: GROUP_BULK,
