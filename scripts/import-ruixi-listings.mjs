@@ -13,6 +13,10 @@
  *   product_categories a link to the sugar-nucleotides category
  *   vendors            the vendor record the listing is owned by
  *
+ * One more thing runs once: the first build wrote its own About copy, and the
+ * listings now use the Glyco MindSynth template, so that copy is rewritten once
+ * (recorded in catalog_imports). A later edit made in /admin/products wins.
+ *
  * Prices stay back-office. The published USD figures go into the internal
  * "supplier price" attribute, which lib/seo/product-text.ts filters out of the
  * page and lib/vendors/requests.ts reads when it drafts an enquiry; price_cents
@@ -51,6 +55,8 @@ export const VENDOR = {
     "list prices are held against the listings it supplies.",
 };
 
+const COPY_REFRESH_RUN = "ruixi-listing-copy-2026-12-10";
+
 const describe = (error) =>
   `${error && typeof error === "object" && "code" in error ? `${String(error.code)} ` : ""}` +
   `${error instanceof Error ? error.message : String(error)}`;
@@ -87,6 +93,44 @@ export async function ensureVendor(sql) {
       country = COALESCE(NULLIF(country, ''), ${VENDOR.country}),
       updated_at = now()
     WHERE id = ${VENDOR.id}`;
+}
+
+/**
+ * The first build wrote its own About copy. The listings now follow the same
+ * template as the Glyco MindSynth ones, so the customer-facing copy and the
+ * attributes are rewritten once, and only on rows still carrying the first
+ * version's opening line. The run is recorded in catalog_imports, so a later
+ * edit made in /admin/products is never overwritten by a rebuild.
+ */
+export async function refreshListingCopy(sql) {
+  const done = await sql`SELECT 1 FROM catalog_imports WHERE source_filename = ${COPY_REFRESH_RUN} LIMIT 1`;
+  if (done.length) return 0;
+
+  let updated = 0;
+  for (const listing of LISTINGS) {
+    // Only the copy this importer wrote first is replaced; a description already
+    // edited in the admin form no longer carries that opening line and stays.
+    const rows = await sql`UPDATE products SET
+        short_description = ${listing.shortDescription},
+        description = ${listing.description},
+        seo_title = ${listing.seoTitle},
+        seo_description = ${listing.seoDescription},
+        focus_keyword = ${listing.focusKeyword},
+        attributes = ${JSON.stringify(listing.attributes)}::jsonb,
+        updated_at = now()
+      WHERE id = ${listing.id} AND vendor_id = ${VENDOR.id}
+        AND description LIKE ${'% is supplied to order by GlycoDepot for laboratory research.%'}
+      RETURNING id`;
+    updated += rows.length;
+  }
+
+  // Recorded only when something was rewritten, so a deployment that reaches a
+  // database without these rows yet does not use the one run up.
+  if (!updated) return 0;
+  await sql`INSERT INTO catalog_imports (source_filename, source_sha256, imported_products, notes)
+    VALUES (${COPY_REFRESH_RUN}, ${"one-shot"}, ${updated},
+            ${JSON.stringify({ copyRefreshed: updated })}::jsonb)`;
+  return updated;
 }
 
 /**
@@ -180,6 +224,9 @@ export async function runImport(sql, { dryRun = false } = {}) {
       report.failed.push(`${listing.id}: ${describe(error)}`);
     }
   }
+
+  const refreshed = await refreshListingCopy(sql);
+  if (refreshed) log(`copy refreshed on ${refreshed} listings`);
 
   log(
     `created ${report.created}, already present ${report.kept}, ` +
