@@ -8,12 +8,17 @@
  *
  *   docs/glyconovo-content.csv       → short description, description, SEO fields
  *   lib/data/glyconovo-images.json   → product_images rows (src, alt, position)
- *   public/products/glyconovo/*.jpg  → the files those rows point at
+ *   public/product-photos/*.jpg     → the files those rows point at
  *
  * The images ship with the repository instead of Vercel Blob: the deployment
  * then needs no read-write token, nothing is hotlinked from the supplier, and
  * the files are served as ordinary static assets. next.config sets
  * images.unoptimized, so this also costs no Image Optimization requests.
+ *
+ * The folder is named after the photos, not after the supplier: the file path
+ * is public in every image URL. Rows still pointing at the old
+ * /products/glyconovo/ folder are rewritten in place, so no URL on the
+ * storefront and no Blob key carries a supplier name.
  *
  * Safety rules:
  *  - Rows are matched by GlycoDepot SKU. Nothing is created; unknown SKUs are
@@ -37,8 +42,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const COPY_CSV = path.join(ROOT, "docs", "glyconovo-content.csv");
 const IMAGE_MANIFEST = path.join(ROOT, "lib", "data", "glyconovo-images.json");
-const PUBLIC_IMAGE_DIR = path.join(ROOT, "public", "products", "glyconovo");
-const IMAGE_SRC_PREFIX = "/products/glyconovo";
+const PUBLIC_IMAGE_DIR = path.join(ROOT, "public", "product-photos");
+const IMAGE_SRC_PREFIX = "/product-photos";
+// Supplier-named path used by the first import; rewritten to IMAGE_SRC_PREFIX.
+const LEGACY_IMAGE_SRC_PREFIX = "/products/glyconovo";
 const SKU_PREFIX = "GDA-30-SUP-";
 const LOGO_SRC = "/Glycodepot_Logo.jpeg";
 // Supplier identity is internal. Any customer-visible string that still names a
@@ -124,7 +131,7 @@ export async function runImport(sql, { dryRun = false } = {}) {
   log(`${copyRows.length} copy rows, ${entries.length} image entries`);
   if (missing.length) {
     log(
-      `WARNING ${missing.length} manifest images are absent from public/products/glyconovo: ${missing.slice(0, 5).join(", ")}`,
+      `WARNING ${missing.length} manifest images are absent from public/product-photos: ${missing.slice(0, 5).join(", ")}`,
     );
   }
 
@@ -145,6 +152,19 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
   // Each phase reports on its own: a failure while attaching images must not
   // leave the copy half-written, and vice versa.
+  // The photos first lived in a folder named after the supplier, so every image
+  // URL showed that name. The files are now under /product-photos; rows are
+  // rewritten in place and keep their position instead of being inserted again.
+  const repointReport = { repointed: 0 };
+  try {
+    await repointLegacyImagePaths(sql, repointReport);
+  } catch (error) {
+    log(`image path repoint failed: ${describe(error)}`);
+  }
+  if (repointReport.repointed) {
+    log(`images: ${repointReport.repointed} rows repointed off the old supplier-named folder`);
+  }
+
   const copyReport = { written: 0, kept: 0, missing: [] };
   try {
     await applyCopy(sql, copyRows, productBySku, copyReport);
@@ -299,6 +319,19 @@ async function insertImage(sql, productId, src, alt, position) {
     await repairImageIdSequence(sql);
     await insert();
   }
+}
+
+/**
+ * Move every stored image path off the supplier-named folder. Matching on the
+ * path keeps this safe: only our own /products/glyconovo/ URLs are touched,
+ * whether they are static paths or Vercel Blob URLs.
+ */
+async function repointLegacyImagePaths(sql, report) {
+  const updated = await sql`UPDATE product_images
+    SET src = replace(src, ${`${LEGACY_IMAGE_SRC_PREFIX}/`}, ${`${IMAGE_SRC_PREFIX}/`})
+    WHERE src LIKE ${`%${LEGACY_IMAGE_SRC_PREFIX}/%`}
+    RETURNING id`;
+  report.repointed = updated.length;
 }
 
 async function attachImages(sql, entries, productBySku, report) {

@@ -7,7 +7,8 @@
  * fills in real images, and the catalogue's old *.supabase.co URLs render as
  * placeholders too (see the guard in lib/cart/client.ts). So this does two jobs:
  *
- *   1. uploads every JPEG in --dir to Blob under products/glyconovo/
+ *   1. uploads every JPEG in --dir to Blob under product-photos/ (a neutral
+ *      key: the file path is public in the image URL)
  *   2. replaces the placeholder product_images rows of SKUs GDA-30-SUP-* with
  *      those Blob URLs, main image first, then data1..N in position order
  *
@@ -143,7 +144,7 @@ const uploadList = [...grouped.entries()]
 for (const [, entry] of uploadList) {
   const files = [...(entry.main ? [entry.main] : []), ...entry.data.map((d) => d.file)];
   for (const file of files) {
-    const key = `products/glyconovo/${file}`;
+    const key = `product-photos/${file}`;
     if (!APPLY) {
       console.log(`   would upload ${file} → ${key}`);
       continue;
@@ -171,7 +172,7 @@ const rows = [];
 for (const [, entry, sku] of uploadList) {
   const files = [...(entry.main ? [entry.main] : []), ...entry.data.map((d) => d.file)];
   files.forEach((file, position) => {
-    const src = APPLY ? urlMap[file] : `https://<store>.public.blob.vercel-storage.com/products/glyconovo/${file}`;
+    const src = APPLY ? urlMap[file] : `https://<store>.public.blob.vercel-storage.com/product-photos/${file}`;
     if (APPLY && !src) throw new Error(`No Blob URL recorded for ${file}`);
     rows.push({ sku, src, position, alt: `${sku} product image ${position + 1}` });
   });

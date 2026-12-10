@@ -96,7 +96,8 @@ export async function attachProductImages(files: File[]) {
       continue;
     }
     try {
-      const blob = await put(`products/glyconovo/${file.name}`, file, {
+      // Neutral Blob key: the URL is public, so it must not name a supplier.
+      const blob = await put(`product-photos/${file.name}`, file, {
         access: "public",
         addRandomSuffix: false,
         allowOverwrite: true,
