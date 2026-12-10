@@ -36,7 +36,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { LISTINGS } from "./ruixi-listings.mjs";
+import { CATEGORIES, LISTINGS } from "./ruixi-listings.mjs";
 
 const log = (...args) => console.log("[ruixi-listings]", ...args);
 
@@ -108,6 +108,37 @@ export async function ensureVendor(sql) {
 }
 
 /**
+ * Every category a listing sits in. The existing ones are left as the admin made
+ * them; `polysaccharides` is created when it is not there, under Glycobiology in
+ * lib/content/category-groups.ts, because agarose, dextran sulfate and glucans
+ * had no home.
+ */
+export async function ensureCategories(sql) {
+  await sql`CREATE TABLE IF NOT EXISTS categories (
+    id text PRIMARY KEY,
+    slug text NOT NULL UNIQUE,
+    name text NOT NULL,
+    description text,
+    parent_id text REFERENCES categories(id) ON DELETE SET NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+  )`;
+  const ids = new Map();
+  for (const [slug, category] of Object.entries(CATEGORIES)) {
+    const rows = await sql`INSERT INTO categories (id, slug, name, description)
+      VALUES (${`cat_${slug.replace(/-/g, "_")}`}, ${slug}, ${category.name}, ${category.description ?? null})
+      ON CONFLICT (slug) DO NOTHING
+      RETURNING id`;
+    if (rows.length) log(`created category ${slug}`);
+  }
+  const rows = await sql`SELECT id, slug FROM categories`;
+  for (const row of rows) {
+    if (row.slug in CATEGORIES) ids.set(String(row.slug), String(row.id));
+  }
+  return ids;
+}
+
+/**
  * The first build wrote its own About copy. The listings now follow the same
  * template as the Glyco MindSynth ones, so the customer-facing copy and the
  * attributes are rewritten once, and only on rows still carrying the first
@@ -169,9 +200,10 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
   await ensureVendor(sql);
 
-  const categoryRows = await sql`SELECT id, slug FROM categories WHERE slug = ${"sugar-nucleotides"}`;
-  const categoryId = categoryRows.length ? String(categoryRows[0].id) : null;
-  if (!categoryId) log("WARNING the sugar-nucleotides category is missing; listings get no category link");
+  const categoryIds = await ensureCategories(sql);
+  for (const slug of Object.keys(CATEGORIES)) {
+    if (!categoryIds.has(slug)) log(`WARNING the ${slug} category is missing; those listings get no category link`);
+  }
 
   const existingSlugs = new Set((await sql`SELECT slug FROM products`).map((row) => String(row.slug)));
   log(`${existingSlugs.size} existing slugs read`);
@@ -180,6 +212,8 @@ export async function runImport(sql, { dryRun = false } = {}) {
 
   for (const listing of listings) {
     try {
+      const categoryId = categoryIds.get(listing.categorySlug) ?? null;
+
       let slug = listing.slug;
       for (let suffix = 2; existingSlugs.has(slug); suffix += 1) {
         slug = `${listing.slug.slice(0, 76)}-${suffix}`;
