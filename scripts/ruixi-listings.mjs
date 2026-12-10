@@ -2,9 +2,10 @@
 /**
  * The shape of a Ruixi Biotech nucleotide-sugar listing on the storefront.
  *
- * Ruixi publishes a family of UDP-sugars. This module holds the five compounds
- * from it that the catalogue did not yet carry, and is the one place that
- * decides what one of them becomes:
+ * Ruixi publishes a family of nucleotide sugars. This module holds the eleven
+ * compounds from it that the catalogue did not yet carry — the UDP-sugars first,
+ * then the GDP- and CDP-sugars found by the full-catalogue scan — and is the one
+ * place that decides what one of them becomes:
  *
  *   name          the compound name, which is also how the catalogue names them
  *   slug          the name, plus `-cas-<number>` when a real CAS is known
@@ -81,6 +82,70 @@ export const PRODUCTS = [
     purity: "",
     catalogs: ["R-C-7113"],
     packs: [{ label: "10 mg", usd: 950 }],
+    image: null,
+  },
+  {
+    key: "R-L-037",
+    name: "UDP-L-arabinose",
+    cas: "",
+    purity: ">90%",
+    catalogs: ["R-L-037"],
+    packs: [{ label: "10 mg", usd: 985 }],
+    image: null,
+  },
+  {
+    key: "R-R-0070",
+    name: "UDP-6-azido-glucose",
+    cas: "537039-67-1",
+    purity: ">90%",
+    catalogs: ["R-R-0070"],
+    packs: [
+      { label: "5 mg", usd: 385 },
+      { label: "10 mg", usd: 580 },
+      { label: "20 mg", usd: 1045 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-R-0226",
+    name: "GDP-L-galactose",
+    cas: "",
+    purity: ">90%",
+    catalogs: ["R-R-0226"],
+    packs: [{ label: "4 mg", usd: 410 }],
+    image: null,
+  },
+  {
+    key: "R-R-0266",
+    name: "GDP-4-keto-6-deoxymannose",
+    cas: "18186-48-6",
+    purity: ">90%",
+    catalogs: ["R-R-0266"],
+    packs: [{ label: "10 mg", usd: 630 }],
+    image: null,
+  },
+  {
+    key: "R-C-7539",
+    name: "GDP-glucose",
+    cas: "103301-72-0",
+    purity: "",
+    catalogs: ["R-C-7539"],
+    packs: [
+      { label: "10 mg", usd: 620 },
+      { label: "25 mg", usd: 965 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-7540",
+    name: "CDP-glucose",
+    cas: "102601-30-9",
+    purity: "",
+    catalogs: ["R-C-7540"],
+    packs: [
+      { label: "10 mg", usd: 625 },
+      { label: "25 mg", usd: 960 },
+    ],
     image: null,
   },
 ];

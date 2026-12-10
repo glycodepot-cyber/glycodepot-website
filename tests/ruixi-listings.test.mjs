@@ -28,23 +28,44 @@ import { VENDOR } from "../scripts/import-ruixi-listings.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("the five missing UDP-sugars are listed once each", () => {
-  assert.equal(PRODUCTS.length, 5);
-  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 5);
+test("the missing nucleotide sugars are listed once each", () => {
+  assert.equal(PRODUCTS.length, 11);
+  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 11);
   assert.deepEqual(
     PRODUCTS.map((product) => product.name).sort(),
-    ["UDP-2-allyl-GlcNAc", "UDP-6-biotinyl-GlcNAc", "UDP-fucose", "UDP-glucosamine", "UDP-mannose"],
+    [
+      "CDP-glucose",
+      "GDP-4-keto-6-deoxymannose",
+      "GDP-L-galactose",
+      "GDP-glucose",
+      "UDP-2-allyl-GlcNAc",
+      "UDP-6-azido-glucose",
+      "UDP-6-biotinyl-GlcNAc",
+      "UDP-L-arabinose",
+      "UDP-fucose",
+      "UDP-glucosamine",
+      "UDP-mannose",
+    ],
   );
-  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 5);
-  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 5);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 11);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 11);
 });
 
-test("a listing's slug is its name, because no compound here has a valid CAS", () => {
+test("a slug is the compound name, plus its CAS number when one is valid", () => {
   for (const product of PRODUCTS) {
-    assert.equal(listingSlug(product), product.name.toLowerCase());
+    const expected = `${product.name.toLowerCase()}${product.cas ? `-cas-${product.cas}` : ""}`;
+    assert.equal(listingSlug(product), expected);
   }
-  const listing = LISTINGS.find((entry) => entry.name === "UDP-6-biotinyl-GlcNAc");
-  assert.equal(listing.slug, "udp-6-biotinyl-glcnac");
+  assert.equal(listingSlug(PRODUCTS.find((p) => p.name === "UDP-6-biotinyl-GlcNAc")), "udp-6-biotinyl-glcnac");
+  assert.equal(
+    listingSlug(PRODUCTS.find((p) => p.name === "GDP-glucose")),
+    "gdp-glucose-cas-103301-72-0",
+  );
+  // Every published CAS number is a real registry number, so the URL and the
+  // card file name carry a number that checks out.
+  for (const listing of LISTINGS) {
+    if (listing.cas) assert.match(listing.slug, new RegExp(`-cas-${listing.cas}$`));
+  }
 });
 
 test("every listing is filed under sugar-nucleotides", () => {
@@ -120,7 +141,7 @@ test("short description, SEO fields and pack wording follow the same pattern", (
   for (const listing of LISTINGS) {
     assert.ok(listing.seoDescription.length <= 158, listing.seoDescription);
     assert.ok(listing.seoDescription.endsWith("Request a quote with a lot-specific CoA from GlycoDepot."));
-    assert.ok(listing.description.startsWith(`${listing.name} is a nucleotide sugar`));
+    assert.match(listing.description, new RegExp(`^${listing.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( \\(CAS [\\d-]+\\))? is a nucleotide sugar`));
   }
   assert.doesNotMatch(describeListing(product), /ruixi|supplier/i);
 });
