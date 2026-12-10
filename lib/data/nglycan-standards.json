@@ -1,0 +1,2262 @@
+[
+ {
+  "gtc": "G29905OR",
+  "common": "G0-N [3]",
+  "oxford": "A1[3]",
+  "synonyms": [
+   "A1",
+   "A1 [3]",
+   "G0-N",
+   "G0-GlcNAc",
+   "G0-GN",
+   "NGA1"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29185"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G94156YI",
+  "common": "G0-N [6]",
+  "oxford": "A1[6]",
+  "synonyms": [
+   "A1",
+   "A1[6]",
+   "G0-N",
+   "G0-GlcNAc",
+   "G0-GN",
+   "NGA1"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29013"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "2231807-28-4"
+   }
+  ]
+ },
+ {
+  "gtc": "G39213VZ",
+  "common": "G0",
+  "oxford": "A2",
+  "synonyms": [
+   "A2",
+   "G0",
+   "NGA2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25023"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "195260-97-0"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38023"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "68418-91-7"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39023"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "1094063-66-7"
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37023"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "1186583-29-8"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29023"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "959159-21-8"
+   }
+  ]
+ },
+ {
+  "gtc": "G59471TH",
+  "common": "G0B",
+  "oxford": "A2B",
+  "synonyms": [
+   "A2B",
+   "G0B",
+   "NGA2B"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29266"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "308284-38-0"
+   }
+  ]
+ },
+ {
+  "gtc": "G52934AK",
+  "common": "G2B",
+  "oxford": "A2BG2",
+  "synonyms": [
+   "A2BG2",
+   "NA2B",
+   "G2B"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29267"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G72718TT",
+  "common": "G1B",
+  "oxford": "A2B[3]G1",
+  "synonyms": [
+   "A2B[3]G1",
+   "A2BG1",
+   "NA1B",
+   "G1B"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29329"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G11535IB",
+  "common": "G1B",
+  "oxford": "A2B[6]G1",
+  "synonyms": [
+   "A2B[6]G1",
+   "A2BG1",
+   "NA1B",
+   "G1B"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29328"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G36191CD",
+  "common": "G2",
+  "oxford": "A2G2",
+  "synonyms": [
+   "A2G2",
+   "G2",
+   "NA2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25022"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "204715-69-5"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38022"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "67299-24-5"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39022"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "1094063-65-6"
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37022"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "1118943-57-9"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29022"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "263902-58-5"
+   }
+  ]
+ },
+ {
+  "gtc": "G77252PU",
+  "common": "G2S2 α(2, 3)",
+  "oxford": "A2G2S(3)2",
+  "synonyms": [
+   "A2G2S2",
+   "G2S2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25025"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "717922-27-5"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38025"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "69414-09-1"
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37025"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29025"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "395070-72-1"
+   }
+  ]
+ },
+ {
+  "gtc": "G51793MY",
+  "common": "G2S2(3,6)",
+  "oxford": "A2G2S(3,6)2",
+  "synonyms": [
+   "A2G2S2",
+   "G2S2",
+   "disialo glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29034"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G84467IZ",
+  "common": "G2S2 α(2, 6)",
+  "oxford": "A2G2S(6)2",
+  "synonyms": [
+   "A2G2S2",
+   "disialo glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25001",
+     "GT-25050"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491844-97-4"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38001",
+     "GT-38050"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "68141-38-8"
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37001",
+     "GT-37050"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "1059180-16-3"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29001"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1107646-22-9"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39050"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G29895LZ",
+  "common": "G2S2(6,3)",
+  "oxford": "A2G2S(6,3)2",
+  "synonyms": [
+   "A2G2S2",
+   "G2S2",
+   "disialo glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29035"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G45560HM",
+  "common": "G2S1 [3] α(2,3)",
+  "oxford": "A2G2[3]S(3)1",
+  "synonyms": [
+   "A2G2S1",
+   "A2G2[3]S1",
+   "G2S1",
+   "A1 glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29030"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G91365ZQ",
+  "common": "G2S1 [3] α(2, 6)",
+  "oxford": "A2G2[3]S(6)1",
+  "synonyms": [
+   "A2G2S1",
+   "A2G2[3]S1",
+   "A1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25006",
+     "GT-25340"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491845-01-3"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38006",
+     "GT-38340"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "71227-19-5"
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37006",
+     "GT-37340"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29006"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39340"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G07995VK",
+  "common": "G2S1 [6] α(2,3)",
+  "oxford": "A2G2[6]S(3)1",
+  "synonyms": [
+   "A2G2S1",
+   "A2G2[6]S1",
+   "G2S1",
+   "A1 glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29026"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G75850OP",
+  "common": "G2S1 [6] α(2, 6)",
+  "oxford": "A2G2[6]S(6)1",
+  "synonyms": [
+   "A2G2S1",
+   "A2G2[6]S1",
+   "A1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25002",
+     "GT-25339"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491844-98-5"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38002",
+     "GT-38339"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "68935-87-5"
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37002",
+     "GT-37339"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29002"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39339"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G66937TJ",
+  "common": "G1 [3]",
+  "oxford": "A2[3]G1",
+  "synonyms": [
+   "A2G1",
+   "A2[3]G1",
+   "G1 N-glycan",
+   "NA2G1"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25016"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491845-06-8"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38016"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491845-29-5"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39016"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37016"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29016"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G16759KR",
+  "common": "G1S1 [3] α(2,3)",
+  "oxford": "A2[3]G1S(3)1",
+  "synonyms": [
+   "A2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29019"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G04791QM",
+  "common": "G1S1 [3] α(2,6)",
+  "oxford": "A2[3]G1S(6)1",
+  "synonyms": [
+   "A2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29007"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G89993FE",
+  "common": "G1 [6]",
+  "oxford": "A2[6]G1",
+  "synonyms": [
+   "A2G1",
+   "A2[6]G1",
+   "G1 N-glycan",
+   "NA2G1"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25010"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491845-04-6"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38010"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491845-25-1"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39010"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37010"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29010"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G81528UX",
+  "common": "G1S1 [6] α(2,3)",
+  "oxford": "A2[6]G1S(3)1",
+  "synonyms": [
+   "A2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29027"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G90725ZC",
+  "common": "G1S1 [6] α(2 6)",
+  "oxford": "A2[6]G1S(6)1",
+  "synonyms": [
+   "A2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29003"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G29011JC",
+  "common": "NGA3",
+  "oxford": "A3",
+  "synonyms": [
+   "A3",
+   "NGA3"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25045"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G29857RC",
+  "common": "G3 / NA3",
+  "oxford": "A3G3",
+  "synonyms": [
+   "G3",
+   "A3G3",
+   "NA3"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25042"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": "204715-70-8"
+   }
+  ]
+ },
+ {
+  "gtc": "G66665YI",
+  "common": "G3S3 α(2, 6)",
+  "oxford": "A3G3S(6)3",
+  "synonyms": [
+   "A3G3S3",
+   "G3S3"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25036"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": "719288-48-9"
+   }
+  ]
+ },
+ {
+  "gtc": "G20030CU",
+  "common": "NGA4",
+  "oxford": "A4",
+  "synonyms": [
+   "A4",
+   "NGA4"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25047"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G18938DW",
+  "common": "G4 / NA4",
+  "oxford": "A4G4",
+  "synonyms": [
+   "A4G4",
+   "G4",
+   "NA4"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25044"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G15998WM",
+  "common": "G4S4 α(2, 6)",
+  "oxford": "A4G4S(6)4",
+  "synonyms": [
+   "A4G4S4",
+   "G4S4"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25038"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G07483YN",
+  "common": "G0F-N [3]",
+  "oxford": "FA1[3]",
+  "synonyms": [
+   "FA1",
+   "F[3]A1",
+   "G0F-N",
+   "G0F-GlcNAc",
+   "G0F-GN"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25187"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38187"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "70308-37-1"
+   }
+  ]
+ },
+ {
+  "gtc": "G45889JQ",
+  "common": "G0F-N [6]",
+  "oxford": "FA1[6]",
+  "synonyms": [
+   "FA1",
+   "F[6]A1",
+   "G0F-N",
+   "G0F-GlcNAc",
+   "G0F-GN"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25144"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38144"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G80858MF",
+  "common": "G0F",
+  "oxford": "FA2",
+  "synonyms": [
+   "FA2",
+   "G0F",
+   "NGA2F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25154"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "2088923-61-7"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38154"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "70308-36-0"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39154"
+    ],
+    "packs": [
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29154"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1107646-20-7"
+   }
+  ]
+ },
+ {
+  "gtc": "G30159WR",
+  "common": "G0FB",
+  "oxford": "FA2B",
+  "synonyms": [
+   "G0FB",
+   "NGA2FB"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29321"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1107646-28-5"
+   }
+  ]
+ },
+ {
+  "gtc": "G25520XG",
+  "common": "G2FB",
+  "oxford": "FA2BG2",
+  "synonyms": [
+   "FA2BG2",
+   "NA2FB",
+   "G2FB"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29322"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1108190-32-4"
+   }
+  ]
+ },
+ {
+  "gtc": "G71013KY",
+  "common": "G1FB",
+  "oxford": "FA2B[3]G1",
+  "synonyms": [
+   "FA2B[3]G1",
+   "FA2BG1",
+   "NA1FB",
+   "G1FB"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29325"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G85767HW",
+  "common": "G1FB",
+  "oxford": "FA2B[6]G1",
+  "synonyms": [
+   "FA2B[6]G1",
+   "FA2BG1",
+   "NA1FB",
+   "G1FB"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29324"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1107646-31-0"
+   }
+  ]
+ },
+ {
+  "gtc": "G78059CC",
+  "common": "G2F",
+  "oxford": "FA2G2",
+  "synonyms": [
+   "FA2G2",
+   "G2F",
+   "NA2F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25153"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38153"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "70308-33-7"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39153"
+    ],
+    "packs": [
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29153"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "263902-57-4"
+   }
+  ]
+ },
+ {
+  "gtc": "G70708LW",
+  "common": "G2F w/2 α-gal",
+  "oxford": "FA2G2Ga2",
+  "synonyms": [
+   "G2FGa2",
+   "FA2G2Ga2",
+   "G2F with 2 alpha-gal",
+   "NA2Ga2F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25182"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38182"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39182"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29182"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G43507KQ",
+  "common": "G2FS2 α(2, 3)",
+  "oxford": "FA2G2S(3)2",
+  "synonyms": [
+   "FA2G2S2",
+   "G2FS2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25156"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38156"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "71806-99-0"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29156"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G56749GV",
+  "common": "G2FS2 α(2, 6)",
+  "oxford": "FA2G2S(6)2",
+  "synonyms": [
+   "FA2G2S2",
+   "G2FS2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25132",
+     "GT-25181"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "1308872-08-3"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38132",
+     "GT-38181"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "70348-72-0"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29132"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39181"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G74675FC",
+  "common": "G2F w/1 α-gal [3]",
+  "oxford": "FA2G2[3]Ga1",
+  "synonyms": [
+   "G2FGa1",
+   "FA2G2Ga1",
+   "G2F with 1 alpha-gal"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25184"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38184"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39184"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G53752TA",
+  "common": "G2FS1 [3] α(2,3)",
+  "oxford": "FA2G2[3]S(3)1",
+  "synonyms": [
+   "FA2G2S1",
+   "FA2G2[3]S1",
+   "G2FS1",
+   "A1F glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29161"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G11041DA",
+  "common": "G2FS1 [3] α(2, 6)",
+  "oxford": "FA2G2[3]S(6)1",
+  "synonyms": [
+   "FA2G2S1",
+   "FA2G2[3]S1",
+   "A1F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25137"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38137"
+    ],
+    "packs": [
+     "1 mg"
+    ],
+    "cas": "70330-56-2"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29137"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G70511VE",
+  "common": "G2FSa(3)1Sg(3)1",
+  "oxford": "FA2G2[3]Sa(3)1[6]Sg(3)1",
+  "synonyms": [
+   "FA2G2[3]Sa1[6]Sg1",
+   "FA2G2Sa1Sg1",
+   "G2FSa1Sg1"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29191"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G37022BP",
+  "common": "G2FSg(3)1Sa(3)1",
+  "oxford": "FA2G2[3]Sg(3)1[6]Sa(3)1",
+  "synonyms": [
+   "FA2G2[3]Sg1[6]Sa1",
+   "FA2G2Sg1Sa1",
+   "G2FSg1Sa1"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29192"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G26949IX",
+  "common": "G2F w/1 α-gal [6]",
+  "oxford": "FA2G2[6]Ga1",
+  "synonyms": [
+   "G2FGa1",
+   "FA2G2Ga1",
+   "G2F with 1 alpha-gal"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25183"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38183"
+    ],
+    "packs": [],
+    "cas": ""
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39183"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G30460NZ",
+  "common": "G2FS1 [6] α(2,3)",
+  "oxford": "FA2G2[6]S(3)1",
+  "synonyms": [
+   "FA2G2S1",
+   "FA2G2[6]S1",
+   "G2FS1",
+   "A1F glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29157"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "856255-52-2"
+   }
+  ]
+ },
+ {
+  "gtc": "G07392QY",
+  "common": "G2FS1 [6] α(2, 6)",
+  "oxford": "FA2G2[6]S(6)1",
+  "synonyms": [
+   "FA2G2S1",
+   "FA2G2[6]S1",
+   "A1F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25133"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38133"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29133"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "2231807-30-8"
+   }
+  ]
+ },
+ {
+  "gtc": "G58667NI",
+  "common": "G1F [3]",
+  "oxford": "FA2[3]G1",
+  "synonyms": [
+   "FA2[3]G1",
+   "FA2G1",
+   "G1F",
+   "NA2G1F N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25147"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38147"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29147"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1107646-30-9"
+   }
+  ]
+ },
+ {
+  "gtc": "G68937TM",
+  "common": "G1FS1 [3] α(2,3)",
+  "oxford": "FA2[3]G1S(3)1",
+  "synonyms": [
+   "FA2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29150"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G43694RQ",
+  "common": "G1FS1 [3] α(2,6)",
+  "oxford": "FA2[3]G1S(6)1",
+  "synonyms": [
+   "FA2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29138"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G27919IH",
+  "common": "G1F [6]",
+  "oxford": "FA2[6]G1",
+  "synonyms": [
+   "FA2[6]G1",
+   "FA2G1",
+   "G1F",
+   "NA2G1F N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25141"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38141"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "70308-40-6 / 2307234-52-0"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29141"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1107646-29-6"
+   }
+  ]
+ },
+ {
+  "gtc": "G63787RZ",
+  "common": "G1FS1 [6] α(2,3)",
+  "oxford": "FA2[6]G1S(3)1",
+  "synonyms": [
+   "FA2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29158"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "2231807-29-5"
+   }
+  ]
+ },
+ {
+  "gtc": "G23295TF",
+  "common": "G1FS1 [6] α(2,6)",
+  "oxford": "FA2[6]G1S(6)1",
+  "synonyms": [
+   "FA2G1S1 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29134"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G45209NR",
+  "common": "G3FS3 α(2,3)",
+  "oxford": "FA3G3S(3)3",
+  "synonyms": [
+   "FA3G3S3",
+   "G3FS3"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29171"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G16529MG",
+  "common": "G3FS2 [2',6'] α(2, 3)",
+  "oxford": "FA3G3[2',6']S(3)2",
+  "synonyms": [
+   "FA3G3[2'",
+   "FA3G3S2",
+   "G3FS2 [2'",
+   "G3FS2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29194"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G91905FJ",
+  "common": "G3FS2 [2,2'] α(2, 3)",
+  "oxford": "FA3G3[2,2']S(3)2",
+  "synonyms": [
+   "FA3G3[2",
+   "FA3G3S2",
+   "G3FS2 [2",
+   "G3FS2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29193"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G80537QW",
+  "common": "G3FS2 [2,6'] α(2,3)",
+  "oxford": "FA3G3[2,6']S(3)2",
+  "synonyms": [
+   "FA3G3[2",
+   "FA3G3S2",
+   "G3FS2 [2",
+   "G3FS2"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29195"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G29197GH",
+  "common": "NGA3F [2,2',6']",
+  "oxford": "FA3[2,2',6']",
+  "synonyms": [
+   "FA3[2",
+   "2'",
+   "6']",
+   "FA3",
+   "NGA3F [2",
+   "NGA3F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29177"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G61207RZ",
+  "common": "NGA3F [2,4,2']",
+  "oxford": "FA3[2,4,2']",
+  "synonyms": [
+   "FA3[2",
+   "4",
+   "2']",
+   "FA3",
+   "NGA3F [2",
+   "NGA3F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29176"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "G82348BZ",
+  "common": "Man3F",
+  "oxford": "FM3",
+  "synonyms": [
+   "Man3F",
+   "FM3",
+   "M3N2F"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25155"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "1308872-05-0"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38155"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg"
+    ],
+    "cas": "70308-38-2"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39155"
+    ],
+    "packs": [
+     "10 mg"
+    ],
+    "cas": ""
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29155"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "959159-11-6"
+   }
+  ]
+ },
+ {
+  "gtc": "G22768VO",
+  "common": "Man3",
+  "oxford": "M3",
+  "synonyms": [
+   "Man3 N-glycan",
+   "M3 N-glycan",
+   "M3N2 N-glycan"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Asn-Fmoc",
+    "catalogs": [
+     "GT-25024"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "491845-15-9"
+   },
+   {
+    "form": "Asn",
+    "catalogs": [
+     "GT-38024"
+    ],
+    "packs": [
+     "1 mg",
+     "10 mg",
+     "100 mg",
+     "1000 mg"
+    ],
+    "cas": "67739-90-6"
+   },
+   {
+    "form": "AcBr",
+    "catalogs": [
+     "GT-39024"
+    ],
+    "packs": [
+     "10 mg",
+     "100 mg"
+    ],
+    "cas": "1094063-67-8"
+   },
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37024"
+    ],
+    "packs": [],
+    "cas": "861695-58-1"
+   },
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29024"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "1108190-40-4"
+   }
+  ]
+ },
+ {
+  "gtc": "G55220VL",
+  "common": "Man5",
+  "oxford": "M5",
+  "synonyms": [
+   "Man5",
+   "M5"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29203"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "263902-60-9"
+   }
+  ]
+ },
+ {
+  "gtc": "G60230HH",
+  "common": "Man9",
+  "oxford": "M9",
+  "synonyms": [
+   "Man9",
+   "M9"
+  ],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29202"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": "263902-59-6"
+   }
+  ]
+ },
+ {
+  "gtc": "",
+  "common": "G2 w/2 α-gal",
+  "oxford": "A2G2Ga2",
+  "synonyms": [],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37049"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "",
+  "common": "G2 w/1 α-gal [3]",
+  "oxford": "A2G2[3]Ga1",
+  "synonyms": [],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37467"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "",
+  "common": "G2 w/1 α-gal [6]",
+  "oxford": "A2G2[6]Ga1",
+  "synonyms": [],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "Oxazoline",
+    "catalogs": [
+     "GT-37466"
+    ],
+    "packs": [],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "",
+  "common": "G2FSg1 [3] α(2,3)",
+  "oxford": "FA2G2[3]Sg(3)1",
+  "synonyms": [],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29190"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ },
+ {
+  "gtc": "",
+  "common": "G2FSg1 [6] α(2,3)",
+  "oxford": "FA2G2[6]Sg(3)1",
+  "synonyms": [],
+  "purity": "≥ 90% (HPLC)",
+  "forms": [
+   {
+    "form": "2-AB",
+    "catalogs": [
+     "GT-29189"
+    ],
+    "packs": [
+     "20 pmol"
+    ],
+    "cas": ""
+   }
+  ]
+ }
+]
