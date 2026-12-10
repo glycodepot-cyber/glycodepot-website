@@ -44,9 +44,11 @@ export const VENDOR = {
   id: "vnd_ruixi",
   slug: "ruixi-biotech",
   name: "Ruixi Biotech",
-  legalName: "Ruixi Biotech Inc.",
-  contactEmail: "",
-  phone: "",
+  legalName: "Ruixi Biotech Co., Ltd.",
+  // Published on the supplier's own site: the address its quotation desk reads
+  // and the switchboard its number reaches.
+  contactEmail: "sales@ruixibiotech.com",
+  phone: "+86 29 8881 1435",
   website: "https://www.ruixibiotech.com",
   country: "China",
   notes:
@@ -82,17 +84,27 @@ export async function ensureVendor(sql) {
   await sql`ALTER TABLE products
     ADD COLUMN IF NOT EXISTS vendor_id text REFERENCES vendors(id) ON DELETE SET NULL`;
   await sql`INSERT INTO vendors
-      (id, slug, name, legal_name, website, country, notes)
+      (id, slug, name, legal_name, contact_email, phone, website, country, notes)
     VALUES (${VENDOR.id}, ${VENDOR.slug}, ${VENDOR.name}, ${VENDOR.legalName},
-            ${VENDOR.website}, ${VENDOR.country}, ${VENDOR.notes})
+            ${VENDOR.contactEmail}, ${VENDOR.phone}, ${VENDOR.website},
+            ${VENDOR.country}, ${VENDOR.notes})
     ON CONFLICT (id) DO NOTHING`;
   // Only empty fields are filled: a correction made in /admin/vendors wins.
   await sql`UPDATE vendors SET
       website = COALESCE(NULLIF(website, ''), ${VENDOR.website}),
       legal_name = COALESCE(NULLIF(legal_name, ''), ${VENDOR.legalName}),
+      contact_email = COALESCE(NULLIF(contact_email, ''), ${VENDOR.contactEmail}),
+      phone = COALESCE(NULLIF(phone, ''), ${VENDOR.phone}),
       country = COALESCE(NULLIF(country, ''), ${VENDOR.country}),
       updated_at = now()
     WHERE id = ${VENDOR.id}`;
+  // The record was first written as "Ruixi Biotech Inc."; the supplier's own
+  // site writes Co., Ltd. Corrected once, and only where that old value is
+  // still there, so a later edit in /admin/vendors stays.
+  await sql`UPDATE vendors SET legal_name = ${VENDOR.legalName}, updated_at = now()
+    WHERE id = ${VENDOR.id} AND legal_name = ${"Ruixi Biotech Inc."}`;
+  await sql`UPDATE products SET vendor = ${VENDOR.legalName}
+    WHERE vendor_id = ${VENDOR.id} AND vendor = ${"Ruixi Biotech Inc."}`;
 }
 
 /**
