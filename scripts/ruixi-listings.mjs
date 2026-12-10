@@ -2,10 +2,10 @@
 /**
  * The shape of a Ruixi Biotech nucleotide-sugar listing on the storefront.
  *
- * Ruixi publishes a family of nucleotide sugars. This module holds the eleven
- * compounds from it that the catalogue did not yet carry — the UDP-sugars first,
- * then the GDP- and CDP-sugars found by the full-catalogue scan — and is the one
- * place that decides what one of them becomes:
+ * Ruixi publishes a wide catalogue. This module holds the compounds from it that
+ * our catalogue did not yet carry: the nucleotide sugars, then a batch of
+ * polysaccharides, oligosaccharides and building blocks found by the
+ * full-catalogue scan. It is the one place that decides what one of them becomes:
  *
  *   name          the compound name, which is also how the catalogue names them
  *   slug          the name, plus `-cas-<number>` when a real CAS is known
@@ -28,6 +28,25 @@
 import { STRUCTURE_DIR, cardSrc, isValidCas, slugify } from "./synvenio-listings.mjs";
 
 export const ID_PREFIX = "rxi_";
+
+/**
+ * The categories a listing can sit in. Three already exist on the storefront;
+ * `polysaccharides` is added because agarose, dextran sulfate and glucans had
+ * no home (the closest one, glycosaminoglycans, is a different family).
+ * Each noun is what the compound is called in the opening line of its copy.
+ */
+export const CATEGORIES = {
+  "sugar-nucleotides": { name: "Sugar Nucleotides", noun: "nucleotide sugar" },
+  "oligosaccharides": { name: "Oligosaccharides", noun: "oligosaccharide" },
+  "building-blocks": { name: "Building Blocks", noun: "building block" },
+  polysaccharides: {
+    name: "Polysaccharides",
+    noun: "polysaccharide",
+    description:
+      "Agarose, dextran sulfate and glucans supplied to order for laboratory research, with a lot-specific CoA.",
+  },
+};
+
 export const CATEGORY_SLUG = "sugar-nucleotides";
 
 /**
@@ -148,6 +167,158 @@ export const PRODUCTS = [
     ],
     image: null,
   },
+  // Polysaccharides. None of the storefront categories carried agarose, dextran
+  // sulfate or a glucan, so they go into the new `polysaccharides` category.
+  {
+    key: "R-C-5520",
+    name: "Agarose",
+    cas: "9012-36-6",
+    purity: "",
+    category: "polysaccharides",
+    catalogs: ["R-C-5520"],
+    packs: [{ label: "100 g", usd: 450 }],
+    image: null,
+  },
+  {
+    key: "R-C-5521",
+    name: "CNBr-activated agarose",
+    cas: "68987-32-6",
+    purity: "",
+    category: "polysaccharides",
+    catalogs: ["R-C-5521"],
+    packs: [{ label: "5 g", usd: 790 }],
+    image: null,
+  },
+  {
+    key: "R-C-4872",
+    name: "Dextran sulfate sodium salt",
+    cas: "9011-18-1",
+    purity: "",
+    category: "polysaccharides",
+    catalogs: ["R-C-4872"],
+    packs: [
+      { label: "100 mg", usd: 440 },
+      { label: "250 mg", usd: 920 },
+      { label: "500 mg", usd: 1785 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-4935",
+    name: "Glucan",
+    cas: "9012-72-0",
+    purity: "",
+    category: "polysaccharides",
+    catalogs: ["R-C-4935"],
+    packs: [
+      { label: "500 mg", usd: 160 },
+      { label: "5 g", usd: 582 },
+      { label: "25 g", usd: 1090 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-7300",
+    name: "β-D-Glucan (barley)",
+    slugSource: "beta-D-Glucan (barley)",
+    cas: "9041-22-9",
+    purity: "80%",
+    category: "polysaccharides",
+    catalogs: ["R-C-7300"],
+    packs: [
+      { label: "1 g", usd: 320 },
+      { label: "5 g", usd: 856 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-R-0262",
+    name: "Yeast glucan sulfate",
+    cas: "",
+    purity: ">90%",
+    category: "polysaccharides",
+    catalogs: ["R-R-0262"],
+    packs: [{ label: "1 g", usd: 1000 }],
+    image: null,
+  },
+  // Oligosaccharides: one N-glycan standard and two hyaluronate oligomers.
+  {
+    key: "R-C-7998",
+    name: "G2 glycan",
+    cas: "71496-53-2",
+    purity: "95%",
+    category: "oligosaccharides",
+    catalogs: ["R-C-7998"],
+    packs: [
+      { label: "1 mg", usd: 650 },
+      { label: "2 mg", usd: 1095 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-8038",
+    name: "Hyaluronate decasaccharide",
+    cas: "57282-62-9",
+    purity: "",
+    category: "oligosaccharides",
+    catalogs: ["R-C-8038"],
+    packs: [
+      { label: "1 mg", usd: 685 },
+      { label: "2 mg", usd: 1085 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-8039",
+    name: "Hyaluronate octasaccharide",
+    cas: "57323-43-0",
+    purity: "",
+    category: "oligosaccharides",
+    catalogs: ["R-C-8039"],
+    packs: [
+      { label: "1 mg", usd: 655 },
+      { label: "2 mg", usd: 1085 },
+    ],
+    image: null,
+  },
+  // Building blocks: a phosphate, an azide-free click precursor and a glycosylated amino acid.
+  {
+    key: "R-C-4893",
+    name: "Glucose-6-phosphate disodium salt",
+    cas: "3671-99-6",
+    purity: "98%",
+    category: "building-blocks",
+    catalogs: ["R-C-4893"],
+    packs: [
+      { label: "5 g", usd: 450 },
+      { label: "25 g", usd: 1738 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-M-2008",
+    name: "N-(4-pentynoyl)-glucosamine tetraacetate",
+    cas: "1361993-37-4",
+    purity: "",
+    category: "building-blocks",
+    catalogs: ["R-M-2008"],
+    packs: [
+      { label: "100 mg", usd: 619 },
+      { label: "250 mg", usd: 1100 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-M-1749",
+    name: "Fmoc-Thr(GalNAc(Ac)3-α-D)-OH",
+    slugSource: "Fmoc-Thr(GalNAc(Ac)3-alpha-D)-OH",
+    cas: "116783-35-8",
+    purity: "",
+    category: "building-blocks",
+    catalogs: ["R-M-1749"],
+    packs: [{ label: "100 mg", usd: 500 }],
+    image: null,
+  },
 ];
 
 const usd = (amount) => `$${Number(amount).toFixed(2)}`;
@@ -166,11 +337,18 @@ export function packSentence(packs) {
 }
 
 /** What the compound is, in one word, for the first line of the About copy. */
-export const FAMILY_NOUN = "nucleotide sugar";
+export const nounFor = (categorySlug) => CATEGORIES[categorySlug]?.noun ?? "carbohydrate";
 
-/** The slug: the compound name, plus the CAS number when one is real. */
+export const FAMILY_NOUN = CATEGORIES[CATEGORY_SLUG].noun;
+
+/**
+ * The slug: the compound name, plus the CAS number when one is real. Where the
+ * display name uses a Greek letter, `slugSource` spells it so the URL keeps it
+ * (β becomes `beta`, α becomes `alpha`).
+ */
 export const listingSlug = (product) =>
-  `${slugify(product.name).slice(0, 80).replace(/-+$/, "")}${isValidCas(product.cas) ? `-cas-${product.cas}` : ""}`;
+  `${slugify(product.slugSource ?? product.name).slice(0, 80).replace(/-+$/, "")}` +
+  `${isValidCas(product.cas) ? `-cas-${product.cas}` : ""}`;
 
 /** The public URL of the compound's drawing, or null when none was published. */
 export const structureSrc = (product) => (product.image ? `${STRUCTURE_DIR}/${product.image}` : null);
@@ -190,8 +368,9 @@ export function attributesFor(product) {
 export function describeListing(product, { packs } = {}) {
   const packList = packs ?? product.packs;
   const purity = String(product.purity ?? "").trim();
+  const noun = nounFor(product.category ?? CATEGORY_SLUG);
   return [
-    `${product.name}${isValidCas(product.cas) ? ` (CAS ${product.cas})` : ""} is a ${FAMILY_NOUN} ` +
+    `${product.name}${isValidCas(product.cas) ? ` (CAS ${product.cas})` : ""} is a ${noun} ` +
       `supplied to order by GlycoDepot for laboratory research.`,
     `${purity ? `Purity ${purity} as specified. ` : ""}Supplied in ${packSentence(packList)}. ` +
       `Every quotation is confirmed against the batch on hand, and the lot-specific certificate of analysis — identity, ` +
@@ -256,7 +435,7 @@ export function buildListing(product) {
     name: product.name,
     slug,
     cas: isValidCas(product.cas) ? product.cas : "",
-    categorySlug: CATEGORY_SLUG,
+    categorySlug: product.category ?? CATEGORY_SLUG,
     packs: product.packs,
     attributes: attributesFor(product),
     shortDescription: shortDescriptionFor(product),

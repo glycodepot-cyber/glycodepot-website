@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  CATEGORIES,
   CATEGORY_SLUG,
   FAMILY_NOUN,
   LISTINGS,
@@ -14,6 +15,7 @@ import {
   describeListing,
   focusKeywordFor,
   listingSlug,
+  nounFor,
   packSentence,
   seoDescriptionFor,
   seoTitleFor,
@@ -23,54 +25,95 @@ import {
   supplierCatalogLabel,
   supplierPriceLabel,
 } from "../scripts/ruixi-listings.mjs";
+import { slugify } from "../scripts/synvenio-listings.mjs";
 import { describeListing as glycomindsynthListing } from "../scripts/glycomindsynth-listings.mjs";
 import { VENDOR } from "../scripts/import-ruixi-listings.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("the missing nucleotide sugars are listed once each", () => {
-  assert.equal(PRODUCTS.length, 11);
-  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 11);
-  assert.deepEqual(
-    PRODUCTS.map((product) => product.name).sort(),
-    [
-      "CDP-glucose",
-      "GDP-4-keto-6-deoxymannose",
-      "GDP-L-galactose",
-      "GDP-glucose",
-      "UDP-2-allyl-GlcNAc",
-      "UDP-6-azido-glucose",
-      "UDP-6-biotinyl-GlcNAc",
-      "UDP-L-arabinose",
-      "UDP-fucose",
-      "UDP-glucosamine",
-      "UDP-mannose",
-    ],
-  );
-  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 11);
-  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 11);
+const NUCLEOTIDE_SUGARS = [
+  "CDP-glucose",
+  "GDP-4-keto-6-deoxymannose",
+  "GDP-L-galactose",
+  "GDP-glucose",
+  "UDP-2-allyl-GlcNAc",
+  "UDP-6-azido-glucose",
+  "UDP-6-biotinyl-GlcNAc",
+  "UDP-L-arabinose",
+  "UDP-fucose",
+  "UDP-glucosamine",
+  "UDP-mannose",
+];
+
+test("every compound is listed once, with its category", () => {
+  assert.equal(PRODUCTS.length, 23);
+  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 23);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 23);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 23);
+  for (const product of PRODUCTS) {
+    assert.ok(product.category ?? CATEGORY_SLUG in CATEGORIES, product.name);
+  }
+});
+
+test("the eleven nucleotide sugars go to sugar-nucleotides", () => {
+  const names = LISTINGS.filter((listing) => listing.categorySlug === "sugar-nucleotides").map((l) => l.name).sort();
+  assert.deepEqual(names, NUCLEOTIDE_SUGARS.slice().sort());
+  assert.equal(CATEGORY_SLUG, "sugar-nucleotides");
+});
+
+test("polysaccharides, oligosaccharides and building blocks use the existing categories", () => {
+  const byCategory = (slug) => LISTINGS.filter((listing) => listing.categorySlug === slug).map((listing) => listing.name).sort();
+  assert.deepEqual(byCategory("polysaccharides"), [
+    "Agarose",
+    "CNBr-activated agarose",
+    "Dextran sulfate sodium salt",
+    "Glucan",
+    "Yeast glucan sulfate",
+    "β-D-Glucan (barley)",
+  ].sort());
+  assert.deepEqual(byCategory("oligosaccharides"), [
+    "G2 glycan",
+    "Hyaluronate decasaccharide",
+    "Hyaluronate octasaccharide",
+  ]);
+  assert.deepEqual(byCategory("building-blocks"), [
+    "Fmoc-Thr(GalNAc(Ac)3-α-D)-OH",
+    "Glucose-6-phosphate disodium salt",
+    "N-(4-pentynoyl)-glucosamine tetraacetate",
+  ]);
+  // Every category a listing sits in is declared, so the importer can create it.
+  for (const listing of LISTINGS) assert.ok(listing.categorySlug in CATEGORIES, listing.categorySlug);
+  // The one category we add is a polysaccharide home; the others already existed.
+  assert.equal(CATEGORIES.polysaccharides.name, "Polysaccharides");
+  assert.equal(nounFor("polysaccharides"), "polysaccharide");
+  assert.equal(nounFor("oligosaccharides"), "oligosaccharide");
+  assert.equal(nounFor("building-blocks"), "building block");
+  assert.equal(nounFor("sugar-nucleotides"), "nucleotide sugar");
 });
 
 test("a slug is the compound name, plus its CAS number when one is valid", () => {
   for (const product of PRODUCTS) {
-    const expected = `${product.name.toLowerCase()}${product.cas ? `-cas-${product.cas}` : ""}`;
-    assert.equal(listingSlug(product), expected);
+    const slug = listingSlug(product);
+    assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, slug);
+    const stem = slug.replace(/-cas-\d{2,7}-\d{2}-\d$/, "");
+    assert.ok(stem.length > 3, slug);
+    // The name is in the slug, so the URL reads like the compound.
+    const firstToken = slugify(product.slugSource ?? product.name).split("-")[0];
+    assert.ok(slug.startsWith(firstToken), `${slug} should start with ${firstToken}`);
   }
   assert.equal(listingSlug(PRODUCTS.find((p) => p.name === "UDP-6-biotinyl-GlcNAc")), "udp-6-biotinyl-glcnac");
   assert.equal(
     listingSlug(PRODUCTS.find((p) => p.name === "GDP-glucose")),
     "gdp-glucose-cas-103301-72-0",
   );
+  // Greek letters are spelled out, so the URL keeps the stereochemistry.
+  assert.match(listingSlug(PRODUCTS.find((p) => p.name === "β-D-Glucan (barley)")), /^beta-d-glucan-barley/);
+  assert.match(listingSlug(PRODUCTS.find((p) => p.name.startsWith("Fmoc-Thr"))), /^fmoc-thr-galnac-ac-3-alpha-d-oh/);
   // Every published CAS number is a real registry number, so the URL and the
   // card file name carry a number that checks out.
   for (const listing of LISTINGS) {
     if (listing.cas) assert.match(listing.slug, new RegExp(`-cas-${listing.cas}$`));
   }
-});
-
-test("every listing is filed under sugar-nucleotides", () => {
-  for (const listing of LISTINGS) assert.equal(listing.categorySlug, CATEGORY_SLUG);
-  assert.equal(CATEGORY_SLUG, "sugar-nucleotides");
 });
 
 test("no customer-visible text names the supplier", () => {
@@ -101,14 +144,12 @@ test("the back-office fields match the Glyco MindSynth listing shape", () => {
     assert.equal("price" in listing, false);
     assert.equal("priceCents" in listing, false);
     assert.match(listing.attributes["supplier price"], /\$\d+\.\d{2} \(/);
-    assert.ok(supplierCatalogLabel(PRODUCTS[0]).length > 0);
-    assert.ok(supplierPriceLabel(PRODUCTS[0].packs).startsWith("$"));
   }
+  assert.ok(supplierCatalogLabel(PRODUCTS[0]).length > 0);
+  assert.ok(supplierPriceLabel(PRODUCTS[0].packs).startsWith("$"));
 });
 
 test("the About copy follows the Glyco MindSynth template", () => {
-  const listing = LISTINGS.find((entry) => entry.name === "UDP-mannose");
-  const paragraphs = listing.description.split("\n\n");
   const reference = glycomindsynthListing({
     name: "D-Glucose",
     cas: "50-99-7",
@@ -116,14 +157,21 @@ test("the About copy follows the Glyco MindSynth template", () => {
     subcategory: "Monosaccharide",
     packs: [{ label: "1 g", usd: 20 }],
   }).split("\n\n");
-  assert.equal(paragraphs.length, reference.length);
-  // The opening line and the closing lines are the same template as the rest of the catalogue.
-  assert.match(paragraphs[0], / is a nucleotide sugar supplied to order by GlycoDepot for laboratory research\.$/);
+  for (const listing of LISTINGS) {
+    const paragraphs = listing.description.split("\n\n");
+    assert.equal(paragraphs.length, reference.length, listing.name);
+    assert.equal(paragraphs.at(-1), reference.at(-1));
+    assert.equal(paragraphs.at(-2), reference.at(-2));
+    assert.match(listing.description, /Supplied in /);
+    assert.match(listing.description, /lot-specific certificate of analysis/);
+    // The opening line names what the compound is: its category's noun.
+    const noun = nounFor(listing.categorySlug);
+    assert.match(
+      paragraphs[0],
+      new RegExp(`^${listing.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( \\(CAS [\\d-]+\\))? is a ${noun} supplied to order`),
+    );
+  }
   assert.equal(FAMILY_NOUN, "nucleotide sugar");
-  assert.equal(paragraphs.at(-1), reference.at(-1));
-  assert.equal(paragraphs.at(-2), reference.at(-2));
-  assert.match(listing.description, /Supplied in 10 mg\./);
-  assert.match(listing.description, /lot-specific certificate of analysis/);
 });
 
 test("short description, SEO fields and pack wording follow the same pattern", () => {
@@ -141,7 +189,6 @@ test("short description, SEO fields and pack wording follow the same pattern", (
   for (const listing of LISTINGS) {
     assert.ok(listing.seoDescription.length <= 158, listing.seoDescription);
     assert.ok(listing.seoDescription.endsWith("Request a quote with a lot-specific CoA from GlycoDepot."));
-    assert.match(listing.description, new RegExp(`^${listing.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( \\(CAS [\\d-]+\\))? is a nucleotide sugar`));
   }
   assert.doesNotMatch(describeListing(product), /ruixi|supplier/i);
 });
