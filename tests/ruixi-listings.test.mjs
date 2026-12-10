@@ -6,18 +6,24 @@ import { fileURLToPath } from "node:url";
 
 import {
   CATEGORY_SLUG,
+  FAMILY_NOUN,
   LISTINGS,
   PRODUCTS,
   attributesFor,
   buildListing,
   describeListing,
+  focusKeywordFor,
   listingSlug,
+  packSentence,
   seoDescriptionFor,
   seoTitleFor,
   shortDescriptionFor,
+  structureAlt,
+  structureSrc,
   supplierCatalogLabel,
   supplierPriceLabel,
 } from "../scripts/ruixi-listings.mjs";
+import { describeListing as glycomindsynthListing } from "../scripts/glycomindsynth-listings.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -62,13 +68,13 @@ test("no customer-visible text names the supplier", () => {
   }
 });
 
-test("the supplier fields stay internal and carry a USD figure per pack", () => {
+test("the back-office fields match the Glyco MindSynth listing shape", () => {
   const product = PRODUCTS.find((entry) => entry.name === "UDP-fucose");
   const attributes = attributesFor(product);
+  assert.deepEqual(Object.keys(attributes).sort(), ["Purity", "supplier catalog number", "supplier price"]);
   assert.equal(attributes["supplier catalog number"], "R-R-0220; R-C-7163");
   assert.equal(attributes["supplier price"], "$735.00 (5 mg); $950.00 (10 mg)");
   assert.equal(attributes.Purity, ">90%");
-  assert.equal(attributes["Molecular formula"], "C15H24N2O16P2");
   for (const listing of LISTINGS) {
     assert.equal("price" in listing, false);
     assert.equal("priceCents" in listing, false);
@@ -76,6 +82,46 @@ test("the supplier fields stay internal and carry a USD figure per pack", () => 
     assert.ok(supplierCatalogLabel(PRODUCTS[0]).length > 0);
     assert.ok(supplierPriceLabel(PRODUCTS[0].packs).startsWith("$"));
   }
+});
+
+test("the About copy follows the Glyco MindSynth template", () => {
+  const listing = LISTINGS.find((entry) => entry.name === "UDP-mannose");
+  const paragraphs = listing.description.split("\n\n");
+  const reference = glycomindsynthListing({
+    name: "D-Glucose",
+    cas: "50-99-7",
+    purity: ">98%",
+    subcategory: "Monosaccharide",
+    packs: [{ label: "1 g", usd: 20 }],
+  }).split("\n\n");
+  assert.equal(paragraphs.length, reference.length);
+  // The opening line and the closing lines are the same template as the rest of the catalogue.
+  assert.match(paragraphs[0], / is a nucleotide sugar supplied to order by GlycoDepot for laboratory research\.$/);
+  assert.equal(FAMILY_NOUN, "nucleotide sugar");
+  assert.equal(paragraphs.at(-1), reference.at(-1));
+  assert.equal(paragraphs.at(-2), reference.at(-2));
+  assert.match(listing.description, /Supplied in 10 mg\./);
+  assert.match(listing.description, /lot-specific certificate of analysis/);
+});
+
+test("short description, SEO fields and pack wording follow the same pattern", () => {
+  const product = PRODUCTS.find((entry) => entry.name === "UDP-fucose");
+  assert.equal(
+    shortDescriptionFor(product),
+    "UDP-fucose — >90% purity, 5 mg and 10 mg. Quote-based pricing with a lot-specific CoA.",
+  );
+  assert.equal(packSentence(product.packs), "5 mg and 10 mg");
+  assert.equal(packSentence([{ label: "10 mg" }]), "10 mg");
+  assert.equal(seoTitleFor(product), "UDP-fucose | GlycoDepot");
+  assert.equal(focusKeywordFor(product), "UDP-fucose");
+  assert.equal(structureSrc(product), "/product-structure/udp-fucose.png");
+  assert.equal(structureAlt(product), "UDP-fucose — chemical structure");
+  for (const listing of LISTINGS) {
+    assert.ok(listing.seoDescription.length <= 158, listing.seoDescription);
+    assert.ok(listing.seoDescription.endsWith("Request a quote with a lot-specific CoA from GlycoDepot."));
+    assert.ok(listing.description.startsWith(`${listing.name} is a nucleotide sugar`));
+  }
+  assert.doesNotMatch(describeListing(product), /ruixi|supplier/i);
 });
 
 test("each listing has its pack sizes, a card image and its structure drawing", () => {
@@ -93,21 +139,5 @@ test("each listing has its pack sizes, a card image and its structure drawing", 
     assert.ok(fs.existsSync(file), `${file} is missing`);
     assert.match(listing.images[1].alt, /chemical structure$/);
   }
-});
-
-test("copy and meta descriptions stay in the storefront's voice and length", () => {
-  for (const listing of LISTINGS) {
-    assert.ok(listing.shortDescription.length > 60);
-    assert.ok(listing.seoDescription.length <= 158, listing.seoDescription);
-    assert.ok(listing.seoTitle.endsWith("| GlycoDepot"));
-    assert.ok(listing.description.includes("For research use only"));
-    assert.ok(listing.description.includes("lot-specific certificate of analysis"));
-    assert.doesNotMatch(listing.description, /https?:\/\//);
-  }
-  const product = PRODUCTS[0];
-  assert.equal(seoTitleFor(product), "UDP-mannose | GlycoDepot");
-  assert.match(shortDescriptionFor(product), /Quote-based pricing/);
-  assert.match(describeListing(product), /supplied to order by GlycoDepot/);
-  assert.ok(seoDescriptionFor(product).includes("UDP-mannose"));
-  assert.equal(buildListing(product).id, "rxi_R-R-0219");
+  assert.equal(buildListing(PRODUCTS[0]).id, "rxi_R-R-0219");
 });
