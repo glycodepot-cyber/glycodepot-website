@@ -36,26 +36,29 @@ const NUCLEOTIDE_SUGARS = [
   "GDP-4-keto-6-deoxymannose",
   "GDP-L-galactose",
   "GDP-glucose",
+  "TDP-glucose",
   "UDP-2-allyl-GlcNAc",
+  "UDP-2-azido-glucose",
   "UDP-6-azido-glucose",
   "UDP-6-biotinyl-GlcNAc",
   "UDP-L-arabinose",
   "UDP-fucose",
   "UDP-glucosamine",
   "UDP-mannose",
+  "UDP-xylose disodium salt",
 ];
 
 test("every compound is listed once, with its category", () => {
-  assert.equal(PRODUCTS.length, 37);
-  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 37);
-  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 37);
-  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 37);
+  assert.equal(PRODUCTS.length, 100);
+  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 100);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 100);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 100);
   for (const product of PRODUCTS) {
     assert.ok(product.category ?? CATEGORY_SLUG in CATEGORIES, product.name);
   }
 });
 
-test("the eleven nucleotide sugars go to sugar-nucleotides", () => {
+test("the fourteen nucleotide sugars go to sugar-nucleotides", () => {
   const names = LISTINGS.filter((listing) => listing.categorySlug === "sugar-nucleotides").map((l) => l.name).sort();
   assert.deepEqual(names, NUCLEOTIDE_SUGARS.slice().sort());
   assert.equal(CATEGORY_SLUG, "sugar-nucleotides");
@@ -63,24 +66,79 @@ test("the eleven nucleotide sugars go to sugar-nucleotides", () => {
 
 test("polysaccharides, oligosaccharides and building blocks use the existing categories", () => {
   const byCategory = (slug) => LISTINGS.filter((listing) => listing.categorySlug === slug).map((listing) => listing.name).sort();
-  assert.deepEqual(byCategory("polysaccharides"), [
+  const has = (slug, names) => {
+    const present = byCategory(slug);
+    for (const name of names) assert.ok(present.includes(name), `${name} is not in ${slug}`);
+  };
+  has("polysaccharides", [
     "Agarose",
     "CNBr-activated agarose",
     "Dextran sulfate sodium salt",
     "Glucan",
     "Yeast glucan sulfate",
     "β-D-Glucan (barley)",
-  ].sort());
-  assert.deepEqual(byCategory("oligosaccharides"), [
+    // The second sweep: three polysaccharides and the functionalised ones.
+    "Poria cocos polysaccharide",
+    "Astragalus polysaccharide",
+    "Zymosan A",
+    "Dextran-amine",
+    "Dextran-thiol",
+    "Hyaluronate-amine",
+    "Alginate-amine",
+    "Fucoidan-biotin",
+  ]);
+  assert.equal(byCategory("polysaccharides").length, 28);
+  has("oligosaccharides", [
     "G2 glycan",
     "Hyaluronate decasaccharide",
     "Hyaluronate octasaccharide",
+    "Maltodecaose",
+    "Maltotriose hydrate",
+    "Neoagarotetraose",
+    "Neoagarobiose",
+    "Biotin-neoagarohexaose",
+    "D-(+)-Cellotriose",
   ]);
-  assert.deepEqual(byCategory("building-blocks"), [
+  assert.equal(byCategory("oligosaccharides").length, 9);
+  has("building-blocks", [
     "Fmoc-Thr(GalNAc(Ac)3-α-D)-OH",
     "Glucose-6-phosphate disodium salt",
     "N-(4-pentynoyl)-glucosamine tetraacetate",
+    "Fmoc-Ser(Ac3GalNAcα)-OH",
+    "GalNAz-1-phosphate",
+    "Swainsonine",
+    "N-Nonyldeoxynojirimycin",
+    "Uridine 5′-diphosphate",
   ]);
+  assert.equal(byCategory("building-blocks").length, 16);
+  // Two categories the second sweep added: glycosidase substrates and cyclodextrins.
+  assert.deepEqual(byCategory("fluorogenic-substrates"), [
+    "4-Chloromethyl-6,8-difluoroumbelliferyl β-D-galactopyranoside",
+    "4-Methylumbelliferyl-N-acetyl-α-D-neuraminic acid sodium salt",
+    "4-Nitrophenyl 2-acetamido-2-deoxy-β-D-glucopyranoside",
+    "5-Bromo-4-chloro-3-indolyl N-acetyl-β-D-glucosaminide",
+    "6-Fluoro-3-indoxyl β-D-galactopyranoside",
+    "Fluorescein di-β-D-galactopyranoside",
+    "Indoxyl β-D-glucoside",
+  ]);
+  assert.deepEqual(byCategory("cyclodextrins"), [
+    "CD-NHS",
+    "NHS-β-CD",
+    "PBA-β-CD",
+    "β-CD-CHO",
+    "β-CD-FA",
+    "β-CD-SH",
+  ]);
+  assert.deepEqual(byCategory("monosaccharides"), [
+    "2-Keto-D-gluconic acid hemicalcium salt monohydrate",
+    "5-Ketofructose",
+    "Adonitol",
+    "L-Psicose",
+    "L-Sorbose",
+  ]);
+  assert.equal(nounFor("fluorogenic-substrates"), "glycosidase substrate");
+  assert.equal(nounFor("cyclodextrins"), "cyclodextrin derivative");
+  assert.equal(nounFor("monosaccharides"), "monosaccharide");
   // Every category a listing sits in is declared, so the importer can create it.
   for (const listing of LISTINGS) assert.ok(listing.categorySlug in CATEGORIES, listing.categorySlug);
   // Two categories are new: a polysaccharide home and a glycolipid home.
@@ -110,6 +168,7 @@ test("the sugar-lipid conjugates go to glycolipids, named as one PEG series", ()
     "DSPE-PEG4-Tri-α-GalNAc3",
     "Maltose-cholesterol",
     "Mannose-cholesterol",
+    "Mannose-octadecylamine",
   ]);
   for (const listing of LISTINGS.filter((entry) => entry.categorySlug === "glycolipids")) {
     // None of the conjugates has a registry number, so no slug claims one.
