@@ -24,6 +24,7 @@ import {
   supplierPriceLabel,
 } from "../scripts/ruixi-listings.mjs";
 import { describeListing as glycomindsynthListing } from "../scripts/glycomindsynth-listings.mjs";
+import { VENDOR } from "../scripts/import-ruixi-listings.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -122,6 +123,14 @@ test("short description, SEO fields and pack wording follow the same pattern", (
     assert.ok(listing.description.startsWith(`${listing.name} is a nucleotide sugar`));
   }
   assert.doesNotMatch(describeListing(product), /ruixi|supplier/i);
+});
+
+test("the back-office vendor record carries the contact details", () => {
+  assert.equal(VENDOR.id, "vnd_ruixi");
+  assert.equal(VENDOR.legalName, "Ruixi Biotech Co., Ltd.");
+  assert.equal(VENDOR.website, "https://www.ruixibiotech.com");
+  assert.match(VENDOR.contactEmail, /^[^@\s]+@ruixibiotech\.com$/);
+  assert.match(VENDOR.phone, /^\+86 \d{2} \d{4} \d{4}$/);
 });
 
 test("each listing has its pack sizes, a card image and its structure drawing", () => {
