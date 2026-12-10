@@ -46,10 +46,10 @@ const NUCLEOTIDE_SUGARS = [
 ];
 
 test("every compound is listed once, with its category", () => {
-  assert.equal(PRODUCTS.length, 23);
-  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 23);
-  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 23);
-  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 23);
+  assert.equal(PRODUCTS.length, 37);
+  assert.equal(new Set(PRODUCTS.map((product) => product.key)).size, 37);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.id)).size, 37);
+  assert.equal(new Set(LISTINGS.map((listing) => listing.slug)).size, 37);
   for (const product of PRODUCTS) {
     assert.ok(product.category ?? CATEGORY_SLUG in CATEGORIES, product.name);
   }
@@ -83,12 +83,55 @@ test("polysaccharides, oligosaccharides and building blocks use the existing cat
   ]);
   // Every category a listing sits in is declared, so the importer can create it.
   for (const listing of LISTINGS) assert.ok(listing.categorySlug in CATEGORIES, listing.categorySlug);
-  // The one category we add is a polysaccharide home; the others already existed.
+  // Two categories are new: a polysaccharide home and a glycolipid home.
   assert.equal(CATEGORIES.polysaccharides.name, "Polysaccharides");
   assert.equal(nounFor("polysaccharides"), "polysaccharide");
+  assert.equal(CATEGORIES.glycolipids.name, "Glycolipids");
+  assert.equal(nounFor("glycolipids"), "glycolipid conjugate");
   assert.equal(nounFor("oligosaccharides"), "oligosaccharide");
   assert.equal(nounFor("building-blocks"), "building block");
   assert.equal(nounFor("sugar-nucleotides"), "nucleotide sugar");
+});
+
+test("the sugar-lipid conjugates go to glycolipids, named as one PEG series", () => {
+  const names = LISTINGS.filter((listing) => listing.categorySlug === "glycolipids").map((listing) => listing.name).sort();
+  assert.deepEqual(names, [
+    "DSPE-Galactosamine",
+    "DSPE-Mannose",
+    "DSPE-PEG350-Glucose",
+    "DSPE-PEG350-Lactosyl",
+    "DSPE-PEG350-Maltose",
+    "DSPE-PEG350-Maltotriose hydrate",
+    "DSPE-PEG350-Mannose",
+    "DSPE-PEG350-Rhamnose",
+    "DSPE-PEG350-Sialic acid",
+    "DSPE-PEG350-Sucrose",
+    "DSPE-PEG350-β-CD",
+    "DSPE-PEG4-Tri-α-GalNAc3",
+    "Maltose-cholesterol",
+    "Mannose-cholesterol",
+  ]);
+  for (const listing of LISTINGS.filter((entry) => entry.categorySlug === "glycolipids")) {
+    // None of the conjugates has a registry number, so no slug claims one.
+    assert.equal(listing.cas, "");
+    assert.doesNotMatch(listing.slug, /-cas-/);
+    assert.ok(listing.packs.length >= 1);
+  }
+  const galactosamine = PRODUCTS.find((product) => product.name === "DSPE-Galactosamine");
+  assert.deepEqual(attributesFor(galactosamine), {
+    Purity: ">90%",
+    "supplier catalog number": "R-C-6961",
+    "supplier price": "$695.00 (500 mg); $1250.00 (1 g)",
+  });
+  const galnac = PRODUCTS.find((product) => product.name === "DSPE-PEG4-Tri-α-GalNAc3");
+  assert.equal(galnac.purity, "");
+  assert.equal("Purity" in attributesFor(galnac), false);
+  assert.equal(listingSlug(galnac), "dspe-peg4-tri-alpha-galnac3");
+  // Greek letters become words in the URL, so no percent-encoding appears.
+  assert.equal(
+    listingSlug(PRODUCTS.find((product) => product.name === "DSPE-PEG350-β-CD")),
+    "dspe-peg350-beta-cd",
+  );
 });
 
 test("a slug is the compound name, plus its CAS number when one is valid", () => {

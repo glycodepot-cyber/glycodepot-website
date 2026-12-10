@@ -3,9 +3,10 @@
  * The shape of a Ruixi Biotech nucleotide-sugar listing on the storefront.
  *
  * Ruixi publishes a wide catalogue. This module holds the compounds from it that
- * our catalogue did not yet carry: the nucleotide sugars, then a batch of
- * polysaccharides, oligosaccharides and building blocks found by the
- * full-catalogue scan. It is the one place that decides what one of them becomes:
+ * our catalogue did not yet carry: the nucleotide sugars, a batch of
+ * polysaccharides, oligosaccharides and building blocks, then the sugar-lipid
+ * conjugates, all found by the full-catalogue scan. It is the one place that
+ * decides what one of them becomes:
  *
  *   name          the compound name, which is also how the catalogue names them
  *   slug          the name, plus `-cas-<number>` when a real CAS is known
@@ -30,9 +31,10 @@ import { STRUCTURE_DIR, cardSrc, isValidCas, slugify } from "./synvenio-listings
 export const ID_PREFIX = "rxi_";
 
 /**
- * The categories a listing can sit in. Three already exist on the storefront;
+ * The categories a listing can sit in. Two already exist on the storefront;
  * `polysaccharides` is added because agarose, dextran sulfate and glucans had
- * no home (the closest one, glycosaminoglycans, is a different family).
+ * no home (the closest one, glycosaminoglycans, is a different family), and
+ * `glycolipids` because a sugar linked to a lipid is a family of its own.
  * Each noun is what the compound is called in the opening line of its copy.
  */
 export const CATEGORIES = {
@@ -44,6 +46,13 @@ export const CATEGORIES = {
     noun: "polysaccharide",
     description:
       "Agarose, dextran sulfate and glucans supplied to order for laboratory research, with a lot-specific CoA.",
+  },
+  glycolipids: {
+    name: "Glycolipids",
+    noun: "glycolipid conjugate",
+    description:
+      "DSPE, DOPE and cholesterol conjugates of mannose, glucose, lactose, sialic acid and other sugars, " +
+      "supplied to order for targeted liposome and nanoparticle work.",
   },
 };
 
@@ -317,6 +326,196 @@ export const PRODUCTS = [
     category: "building-blocks",
     catalogs: ["R-M-1749"],
     packs: [{ label: "100 mg", usd: 500 }],
+    image: null,
+  },
+  // Sugar-lipid conjugates: a targeting sugar on a DSPE or cholesterol anchor.
+  // None has a registry number, so the slug is the name alone. The PEG350 series
+  // is the chain length the supplier quotes for every sugar; longer PEG chains
+  // exist for some of them and can follow later.
+  {
+    key: "R-C-4207",
+    name: "DSPE-PEG350-Mannose",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-4207"],
+    packs: [
+      { label: "100 mg", usd: 750 },
+      { label: "500 mg", usd: 1350 },
+      { label: "1 g", usd: 2200 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-4255",
+    name: "DSPE-PEG350-Glucose",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-4255"],
+    packs: [
+      { label: "100 mg", usd: 750 },
+      { label: "250 mg", usd: 1250 },
+      { label: "500 mg", usd: 1975 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-4493",
+    name: "DSPE-PEG350-Rhamnose",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-4493"],
+    packs: [
+      { label: "100 mg", usd: 650 },
+      { label: "500 mg", usd: 1350 },
+      { label: "1 g", usd: 2200 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-44601",
+    name: "DSPE-PEG350-Lactosyl",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-44601"],
+    packs: [
+      { label: "50 mg", usd: 650 },
+      { label: "100 mg", usd: 1150 },
+      { label: "500 mg", usd: 2100 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-4490",
+    name: "DSPE-PEG350-Maltose",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-4490"],
+    packs: [
+      { label: "100 mg", usd: 650 },
+      { label: "500 mg", usd: 1350 },
+      { label: "1 g", usd: 2200 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-5722",
+    name: "DSPE-PEG350-Maltotriose hydrate",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-5722"],
+    packs: [
+      { label: "50 mg", usd: 550 },
+      { label: "250 mg", usd: 1150 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-3817",
+    name: "DSPE-PEG350-Sialic acid",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-3817"],
+    packs: [
+      { label: "100 mg", usd: 1200 },
+      { label: "250 mg", usd: 2050 },
+      { label: "500 mg", usd: 2500 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-3985",
+    name: "DSPE-PEG350-Sucrose",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-3985"],
+    packs: [
+      { label: "50 mg", usd: 850 },
+      { label: "100 mg", usd: 1450 },
+      { label: "200 mg", usd: 2100 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-3832",
+    name: "DSPE-PEG350-β-CD",
+    slugSource: "DSPE-PEG350-beta-CD",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-3832"],
+    packs: [
+      { label: "100 mg", usd: 800 },
+      { label: "200 mg", usd: 1450 },
+      { label: "500 mg", usd: 2450 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-5479",
+    name: "DSPE-Mannose",
+    cas: "",
+    purity: ">95%",
+    category: "glycolipids",
+    catalogs: ["R-C-5479"],
+    packs: [
+      { label: "100 mg", usd: 685 },
+      { label: "250 mg", usd: 1150 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-6961",
+    name: "DSPE-Galactosamine",
+    cas: "",
+    purity: ">90%",
+    category: "glycolipids",
+    catalogs: ["R-C-6961"],
+    packs: [
+      { label: "500 mg", usd: 695 },
+      { label: "1 g", usd: 1250 },
+    ],
+    image: null,
+  },
+  {
+    key: "R-C-6660",
+    name: "Mannose-cholesterol",
+    cas: "",
+    purity: ">90%",
+    category: "glycolipids",
+    catalogs: ["R-C-6660"],
+    packs: [{ label: "100 mg", usd: 675 }],
+    image: null,
+  },
+  {
+    key: "R-R-0044",
+    name: "Maltose-cholesterol",
+    cas: "",
+    purity: ">90%",
+    category: "glycolipids",
+    catalogs: ["R-R-0044"],
+    packs: [{ label: "100 mg", usd: 900 }],
+    image: null,
+  },
+  {
+    key: "R-C-7820",
+    name: "DSPE-PEG4-Tri-α-GalNAc3",
+    slugSource: "DSPE-PEG4-Tri-alpha-GalNAc3",
+    cas: "",
+    purity: "",
+    category: "glycolipids",
+    catalogs: ["R-C-7820"],
+    packs: [
+      { label: "1 mg", usd: 720 },
+      { label: "2 mg", usd: 1350 },
+    ],
     image: null,
   },
 ];
