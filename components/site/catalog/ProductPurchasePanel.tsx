@@ -29,6 +29,11 @@ export function ProductPurchasePanel({ product }: PurchasePanelProps) {
   const variant: ProductVariant | undefined = variants.find(
     (v) => v.id === variantId,
   );
+  // Glycan standards are bought by form (free reducing, Asn, 2-AB …) as well as
+  // by pack size, so the picker is labelled for both.
+  const offersForms = variants.some((v) =>
+    /free reducing|labelled|\basn\b|oxazoline|bromoacetamide/i.test(v.name ?? ""),
+  );
   const activePrice = variant ? variant.price : product.price;
   // A concrete price always wins over the legacy product-level RFQ flag.
   // Some imported products retain isRfq=true even after variant prices are set.
@@ -70,7 +75,7 @@ export function ProductPurchasePanel({ product }: PurchasePanelProps) {
       {variants.length > 1 ? (
         <div className="space-y-2.5">
           <p className="text-[13px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-            Size
+            {offersForms ? "Size / form" : "Size"}
           </p>
           <div className="flex flex-wrap gap-2">
             {variants.map((v) => {
