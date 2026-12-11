@@ -20,6 +20,7 @@ import {
   listRelatedProducts,
 } from "@/lib/cart/client";
 import { productReferences } from "@/lib/content/product-enrichment";
+import { structureLinks } from "@/lib/seo/glycan-links";
 import { productBaseName, productChemistry, productDescription, productBreadcrumbs, productSpecs, productTitle, serializeJsonLd } from "@/lib/seo/product-data";
 import { cn } from "@/lib/utils";
 
@@ -169,7 +170,9 @@ export default async function ProductPage({ params }: PageProps) {
   // Glyco MindSynth listings carry their structure drawing behind the card, so
   // the chemistry is on the page and not only in the specification table.
   const structure = product.images[1];
-  const references = productReferences(product.id);
+  // Curated chemistry references, then the public structure records for a
+  // glycan listing (GlyTouCan, GlyGen, GlyCosmos), keyed by its accession.
+  const references = [...productReferences(product.id), ...structureLinks(product)];
   const canonical = canonicalSiteUrl(product.canonicalUrl, `/products/${cat.slug}/${product.slug}`);
   const seo = isUdpGalnaz(product.slug) ? udpGalnazSeo : null;
   const bulk = bulkContentFor(product.id);

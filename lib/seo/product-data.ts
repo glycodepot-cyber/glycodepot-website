@@ -2,6 +2,7 @@ import type { Product } from "../cart/types";
 import { SITE_URL } from "../site-url";
 import { isQuotePriceCents } from "../cart/price-policy";
 import { productDescription, productSpecs } from "./product-text";
+import { structureUrls } from "./glycan-links";
 
 export {
   isValidCas,
@@ -25,6 +26,7 @@ export function productStructuredData(product: Product, url: string) {
     "@type": "Offer", url, priceCurrency: product.price.currency, price: product.price.amount.toFixed(2),
     seller: { "@type": "Organization", name: "GlycoDepot", url: SITE_URL },
   }] : undefined;
+  const sameAs = structureUrls(product);
   return {
     "@context": "https://schema.org", "@type": "Product", "@id": `${url}#product`, url,
     name: product.name, description: product.shortDescription || product.description || productDescription(product),
@@ -34,6 +36,9 @@ export function productStructuredData(product: Product, url: string) {
     // productSpecs already carries the verified CAS, formula and MW, so the
     // structured data matches what a reader sees in the table on the page.
     additionalProperty: Object.entries(productSpecs(product)).map(([name,value])=>({"@type":"PropertyValue",name,value})),
+    // Glycan listings: the GlyTouCan entry and the databases that index the same
+    // accession describe this structure, so the crawler can join them.
+    ...(sameAs.length ? { sameAs } : {}),
     ...(offers ? { offers } : {}),
   };
 }
