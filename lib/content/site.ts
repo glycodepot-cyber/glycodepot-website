@@ -31,11 +31,10 @@ export const site = {
     honorificSuffix: "PhD",
     jobTitle: "Founder & CEO",
     credential: "Shukkoor M Kondengaden, Founder and CEO at GlycoDepot LLC",
-    // Public research profile. Set this to his Google Scholar citations URL and the
-    // blog's author markup picks it up as a sameAs link, which is what lets an
-    // assistant connect the person behind the posts to the published literature
-    // rather than to a faceless brand. Left empty on purpose rather than guessed.
-    scholar: "",
+    // His public Google Scholar profile, used as a sameAs link in the author and
+    // publisher markup. This is what lets an assistant connect the person behind
+    // the posts to the published literature rather than to a faceless brand.
+    scholar: "https://scholar.google.com/citations?hl=en&user=IFymm4AAAAAJ",
   },
   social: {
     linkedin: "https://www.linkedin.com/company/glycodepot",
