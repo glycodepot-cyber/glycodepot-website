@@ -5,6 +5,7 @@ import { ArrowLeft, Clock, Tag } from "lucide-react";
 import { Section, Container, BrandButton } from "@/components/primitives";
 import { blogPosts, getBlogPost, type ContentBlock } from "@/lib/content/blog";
 import { SITE_URL } from "@/lib/site-url";
+import { site } from "@/lib/content/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getBlogPost(slug);
   if (!post) return {};
 
+  const share = heroImage(post.body);
   return {
     alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },
     title: post.title,
@@ -31,6 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedAt,
       authors: [post.author],
       tags: post.tags,
+      images: share ? [{ url: share, alt: post.title }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: share ? [share] : undefined,
     },
   };
 }
@@ -80,6 +89,40 @@ function inline(text: string, keyPrefix = ""): React.ReactNode {
     }
     return token;
   });
+}
+
+/**
+ * The Q&A pairs already written in a post's FAQ section, pulled out as structured
+ * data. Posts mark FAQ questions as H3s under an H2 that says "FAQ", so the markup
+ * can be derived from what a reader sees rather than maintained twice.
+ */
+function faqPairs(body: ContentBlock[]): { q: string; a: string }[] {
+  const pairs: { q: string; a: string }[] = [];
+  let inFaq = false;
+  let pending: string | null = null;
+  for (const block of body) {
+    if (block.type === "h2") {
+      inFaq = /faq|frequently asked/i.test(block.text);
+      pending = null;
+      continue;
+    }
+    if (!inFaq) continue;
+    if (block.type === "h3") {
+      pending = block.text;
+    } else if (block.type === "p" && pending) {
+      pairs.push({ q: pending, a: block.text });
+      pending = null;
+    }
+  }
+  return pairs;
+}
+
+/** First figure in the post, used as the share image. */
+function heroImage(body: ContentBlock[]): string | null {
+  for (const block of body) {
+    if (block.type === "image") return block.src;
+  }
+  return null;
 }
 
 function renderBlock(block: ContentBlock, i: number) {
@@ -171,12 +214,37 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: post.publishedAt,
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "GlycoDepot",
       url: SITE_URL,
+      // Naming the founder inside the publisher is what ties the brand to a
+      // person an assistant can verify. The scholar link is only emitted once it
+      // is set in lib/content/site.ts, so nothing is claimed before it is real.
+      founder: {
+        "@type": "Person",
+        name: site.founder.name,
+        honorificSuffix: site.founder.honorificSuffix,
+        jobTitle: site.founder.jobTitle,
+        description: site.founder.credential,
+        ...(site.founder.scholar ? { sameAs: [site.founder.scholar] } : {}),
+      },
     },
     url: `${SITE_URL}/blog/${post.slug}`,
     keywords: post.tags.join(", "),
   };
+
+  const faqs = faqPairs(post.body);
+  const faqLd = faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
 
   return (
     <>
@@ -184,6 +252,12 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {faqLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        />
+      ) : null}
 
       {/* Header band */}
       <div className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
