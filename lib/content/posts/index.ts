@@ -1,5 +1,8 @@
 import type { BlogPost } from "../blog";
 import { antibodyGlycanProfiling } from "./antibody-glycan-profiling";
+import { sialicAcidDonor } from "./sialic-acid-donor";
+import { sialylation } from "./sialylation";
+import { whatIsAGlycan } from "./what-is-a-glycan";
 
 /**
  * Posts published on the site, newest first.
@@ -8,4 +11,9 @@ import { antibodyGlycanProfiling } from "./antibody-glycan-profiling";
  * unreadable. Adding a post here is what puts it live: a file that is written
  * but not listed stays out of the build, which is how drafts are held back.
  */
-export const publishedPosts: BlogPost[] = [antibodyGlycanProfiling];
+export const publishedPosts: BlogPost[] = [
+  sialicAcidDonor,
+  sialylation,
+  whatIsAGlycan,
+  antibodyGlycanProfiling,
+];
